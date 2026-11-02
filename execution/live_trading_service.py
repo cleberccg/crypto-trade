@@ -62,6 +62,7 @@ class LivePositionState:
     dust_reason: str = ""
     last_evaluated_candle: str = ""
     exit_pending: bool = False
+    manual_close_pending: str = ""  # Durable accounting fence; never an order intent.
 
     @property
     def context_key(self) -> tuple[str, str, str]:
@@ -131,6 +132,7 @@ class _LivePositionStore:
                     dust_reason=str(data.get("dust_reason", "")),
                     last_evaluated_candle=str(data.get("last_evaluated_candle", "")),
                     exit_pending=bool(data.get("exit_pending", False)),
+                    manual_close_pending=str(data.get("manual_close_pending", "")),
                 )
                 logger.info("LivePositionStore.load_all -> loaded legacy single state")
                 return [state]
@@ -166,6 +168,7 @@ class _LivePositionStore:
                             dust_reason=str(item.get("dust_reason", "")),
                             last_evaluated_candle=str(item.get("last_evaluated_candle", "")),
                             exit_pending=bool(item.get("exit_pending", False)),
+                            manual_close_pending=str(item.get("manual_close_pending", "")),
                         )
                     )
             logger.info("LivePositionStore.load_all -> loaded %d position(s)", len(states))
@@ -879,6 +882,8 @@ class LiveTradingService:
     ) -> dict[tuple[str, str, str], LivePositionState]:
         """Restaura posições abertas após falha/reinicialização, verificando o banco e a Binance."""
         self._store_load_positions(store)
+        if any(getattr(p, "manual_close_pending", "") for p in self._saved_positions.values()):
+            raise RuntimeError("MANUAL_CLOSE_JSON_RECOVERY_REQUIRED")
         db_states = self._db_load_all_open_trade_states_with_retry(cfg=cfg)
         states = dict(db_states)
         for trade_id, saved in self._saved_positions.items():
