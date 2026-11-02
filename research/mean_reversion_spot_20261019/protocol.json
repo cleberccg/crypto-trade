@@ -1,0 +1,32 @@
+{
+  "bb": [
+    20,
+    2,
+    0
+  ],
+  "adx_period": 14,
+  "adx_max_exclusive": 20,
+  "stop_atr": 2,
+  "timeout_bars": 20,
+  "confirmation": "previous close below previous lower; current close >= current lower and <= upper",
+  "bear_veto": "close < SMA200 AND SMA200 < SMA200.shift(20)",
+  "mean_exit": "closed close >= current middle; next open",
+  "entry": "next open after confirmation; no entry if already >= last known middle",
+  "stop": "fixed entry minus 2 ATR14 confirmation; gap min(open,stop); intrabar stop precedes mean/timeout next open",
+  "capital": [
+    28,
+    37
+  ],
+  "costs_per_side": [
+    0.0013,
+    0.0019
+  ],
+  "splits": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "promotion": "all splits and stress net>0; OOS>=30; OOS net excluding best3>0; no exit filter failures; independent unseen evidence required",
+  "variant_count": 1,
+  "position_limit": 1
+}

@@ -16,7 +16,9 @@ from exchange.binance_spot_readonly_audit import BinanceSpotReadOnlyAuditClient
 from webapi.live_monitor import ROOT, process_snapshot, read_log_activity
 
 UTC = timezone.utc
-KNOWN_EXTERNAL_BNB = 0.00030331  # Documented ownership, never inferred from a wallet balance.
+# 2026-11-02: authorized external allocation of 0.00000946 BNB ETH sale fee
+# (order 50637570185, fill 4449775966); trade 3081 DUST ownership unchanged.
+KNOWN_EXTERNAL_BNB = 0.00029385  # Documented ownership, never inferred from a wallet balance.
 
 
 class PlatformStartError(RuntimeError):

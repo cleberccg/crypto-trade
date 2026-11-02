@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import json
+import asyncio
+import httpx
 import socket
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 
 import webapi.live_monitor as monitor
@@ -16,11 +17,18 @@ from webapi.security import create_access_token
 
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
+    # Windows creates a loopback socketpair when constructing the event loop.
+    # Construct it before denying connects; all HTTP uses ASGITransport below.
+    loop = asyncio.new_event_loop()
     def blocked(*args, **kwargs):
         pytest.fail('Real network forbidden in dashboard tests')
     monkeypatch.setattr(socket.socket, 'connect', blocked)
     monkeypatch.setattr(socket.socket, 'connect_ex', blocked)
     monkeypatch.setattr(socket, 'create_connection', blocked)
+    try:
+        yield loop
+    finally:
+        loop.close()
 
 
 @pytest.fixture
@@ -78,18 +86,20 @@ def test_exchange_unavailable_is_not_historical_cash(fixture_reader, monkeypatch
     assert result['sources']['binance']['status'] == 'unavailable'
 
 
-def test_auth_required_and_no_operational_endpoints(monkeypatch):
+def test_auth_required_and_no_operational_endpoints(monkeypatch, offline):
     app = create_app(read_only=True)
     monkeypatch.setattr('webapi.live_routes.reader.snapshot', lambda: {'mode':'LIVE','read_only':True})
-    with TestClient(app) as client:
-        assert client.get('/api/v1/dashboard').status_code == 401
-        headers = {'Authorization': 'Bearer ' + create_access_token('admin','administrator')}
-        assert client.get('/api/v1/dashboard', headers=headers).json()['mode'] == 'LIVE'
-        assert 'database_url' not in client.get('/health').text
-        for path in ['/api/v1/orders', '/api/v1/config', '/api/v1/executions/start', '/api/v1/emergency-close']:
-            assert client.post(path, json={}, headers=headers).status_code in (404,405)
-        assert client.get('/api/v1/jobs', headers=headers).status_code == 404
-        assert client.get('/health', headers={'host':'evil.example'}).status_code == 400
+    async def check():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://testserver') as client:
+            assert (await client.get('/api/v1/dashboard')).status_code == 401
+            headers = {'Authorization': 'Bearer ' + create_access_token('admin','administrator')}
+            assert (await client.get('/api/v1/dashboard', headers=headers)).json()['mode'] == 'LIVE'
+            assert 'database_url' not in (await client.get('/health')).text
+            for path in ['/api/v1/orders', '/api/v1/config', '/api/v1/executions/start', '/api/v1/emergency-close']:
+                assert (await client.post(path, json={}, headers=headers)).status_code in (404,405)
+            assert (await client.get('/api/v1/jobs', headers=headers)).status_code == 404
+            assert (await client.get('/health', headers={'host':'evil.example'})).status_code == 400
+    offline.run_until_complete(check())
     methods = [(r.path, r.methods) for r in app.routes if hasattr(r,'methods')]
     assert all(not ({'POST','PUT','DELETE','PATCH'} & m) or path in {'/api/v1/auth/login','/api/v1/platform/start'} for path,m in methods)
 
@@ -228,10 +238,12 @@ def test_brl_quote_rejects_invalid_prices(monkeypatch,price):
     assert fx.get_brl_quote()['rate'] is None
 
 
-def test_brl_quote_requires_authentication():
-    app=create_app(read_only=True)
-    with TestClient(app) as client:
-        assert client.get('/api/v1/live/brl-quote').status_code==401
+def test_brl_quote_requires_authentication(offline):
+    app = create_app(read_only=True)
+    async def check():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://testserver') as client:
+            assert (await client.get('/api/v1/live/brl-quote')).status_code == 401
+    offline.run_until_complete(check())
 
 
 @pytest.mark.parametrize('side,quantity,price,fee,expected',[

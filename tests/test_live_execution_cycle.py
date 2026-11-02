@@ -1622,3 +1622,51 @@ def test_summary_formatter_marks_unavailable_balance_without_invented_pnl():
         "capital_free_usdt=UNKNOWN balance_status=UNAVAILABLE", (), None))
     assert "INDISPONIVEL (consulta atual falhou)" in text
     assert "resultado=" not in text
+
+
+def test_deployment_hold_prevents_strategy_cycles_until_explicit_release(tmp_path):
+    from dataclasses import replace
+    hold = tmp_path/'deployment.hold'
+    hold.write_text('HOLD')
+    exchange = _ScriptedExchange(candles=[_candle(100,0),_candle(110,1)])
+    strategy = _ScriptedStrategy(entry_seq=[SignalType.BUY],stop_loss=50,take_profit=200)
+    lrs = _FakeLRS()
+    oe = _FakeOE()
+    store = _InMemoryPositionStore()
+    service = _service(exchange,strategy,lrs,oe,store)
+    waited=[]
+    def wait(_):
+        receipt=json.loads(hold.with_suffix('.hold.ready.json').read_text())
+        assert receipt['reconciled'] and receipt['operational_cycles']==0
+        assert not receipt['legacy_close_enabled']
+        assert lrs.calls==[] and strategy._ei==0
+        waited.append(True)
+        hold.write_text('RELEASE')
+    service._sleep_fn=wait
+    service.run(replace(_cfg(1),startup_hold_file=hold))
+    assert waited and len(lrs.calls)==1
+
+
+@pytest.mark.parametrize('value',[None,'RELEASE','bad'])
+def test_deployment_hold_missing_or_not_armed_blocks(tmp_path,value):
+    hold=tmp_path/'deployment.hold'
+    if value is not None:hold.write_text(value)
+    service=LiveTradingService(base_dir=tmp_path)
+    with pytest.raises(RuntimeError,match='DEPLOYMENT_HOLD_NOT_ARMED'):
+        service._wait_for_startup_release(replace(_cfg(1),startup_hold_file=hold),{})
+    assert not hold.with_suffix('.hold.ready.json').exists()
+
+
+def test_deployment_hold_disappearance_does_not_release(tmp_path):
+    from dataclasses import replace
+    hold=tmp_path/'deployment.hold';hold.write_text('HOLD')
+    service=LiveTradingService(base_dir=tmp_path,sleep_fn=lambda _:hold.unlink())
+    with pytest.raises(FileNotFoundError):
+        service._wait_for_startup_release(replace(_cfg(1),startup_hold_file=hold),{})
+
+
+def test_deployment_hold_rejects_enabled_legacy_coordinator(tmp_path):
+    hold=tmp_path/'deployment.hold';hold.write_text('HOLD')
+    service=LiveTradingService(base_dir=tmp_path,legacy_close_coordinator=object())
+    with pytest.raises(RuntimeError,match='DEPLOYMENT_HOLD_REQUIRES_LEGACY_CLOSE_DISABLED'):
+        service._wait_for_startup_release(replace(_cfg(1),startup_hold_file=hold),{})

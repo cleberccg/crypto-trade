@@ -40,6 +40,8 @@ class BacktestConfig:
     warmup_bars: int = 50
     use_prepared_dataset: bool = True
     progress_log_interval_bars: int = 5_000
+    # Opt-in: long stops in gaps cannot fill above the observable opening price.
+    conservative_stop_gaps: bool = False
 
 
 @dataclass
@@ -245,6 +247,8 @@ class BacktestEngine:
                 if stop_hit:
                     close_reason = "stop_loss"
                     close_price = position.stop_loss
+                    if self._config.conservative_stop_gaps:
+                        close_price = min(close_price, float(current_bar["open"]))
                 elif tp_hit:
                     close_reason = "take_profit"
                     close_price = position.take_profit

@@ -301,6 +301,7 @@ def _parse_args() -> argparse.Namespace:
     live.add_argument("--max-cycles", type=int, default=0, help="0 means run continuously until interrupted")
     live.add_argument("--output-prefix", default="live")
     live.add_argument("--no-resume", action="store_true")
+    live.add_argument("--startup-hold-file", default=None, help="Deployment HOLD/RELEASE file; reconcile before permitting strategy cycles")
     live.add_argument(
         "--enable-real-orders",
         action="store_true",
@@ -1246,6 +1247,7 @@ def cmd_live(args: argparse.Namespace) -> None:
             max_cycles=max(0, int(args.max_cycles)),
             resume=not bool(args.no_resume),
             output_prefix=str(args.output_prefix),
+            startup_hold_file=Path(args.startup_hold_file) if getattr(args, "startup_hold_file", None) else None,
         )
     )
 

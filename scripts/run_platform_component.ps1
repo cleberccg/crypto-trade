@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory=$true)][ValidateSet('worker','daemon')][string]$Component)
+﻿param([Parameter(Mandatory=$true)][ValidateSet('worker','daemon')][string]$Component, [string]$StartupHoldFile='')
 $ErrorActionPreference='Stop'
 $platformRoot=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $platformRoot
@@ -13,7 +13,9 @@ try {
     $existing=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^python(w)?\.exe$' -and $_.CommandLine -match ('main\.py\s+'+$subcommand+'(\s|$)') })
     if ($existing.Count) { throw 'An existing process was found; no duplicate launched.' }
     if($Component -eq 'worker') {
-        & 'C:\Python313\python.exe' main.py live --strategy-name Sma200RegimeGated --strategy-version v1 --symbol BNB/USDT --timeframe 4h --poll-seconds 15 --bootstrap-bars 1500 --bootstrap-replay-bars 350 --enable-real-orders
+        $holdArguments = @()
+        if ($StartupHoldFile) { $holdArguments = @('--startup-hold-file',$StartupHoldFile) }
+        & 'C:\Python313\python.exe' main.py live --strategy-name Sma200RegimeGated --strategy-version v1 --symbol BNB/USDT --timeframe 4h --poll-seconds 15 --bootstrap-bars 1500 --bootstrap-replay-bars 350 --enable-real-orders @holdArguments
     } else {
         & 'C:\Python313\python.exe' main.py market-data-daemon --symbols BNB/USDT --timeframes 4h --polling-interval-seconds 30 --context-delay-seconds 0.2 --batch-size 1000 --retry-count 5 --retry-delay-seconds 2 --bootstrap-days 7 --recent-gap-bars 2000 --report-every-cycles 1 --max-cycles 0 --output-prefix market_data_daemon
     }

@@ -145,7 +145,7 @@ def test_worker_audit_validates_pending_intents_and_saves_only_metadata(tmp_path
         def close(self):pass
     monkeypatch.setattr(platform,'BinanceSpotReadOnlyAuditClient',Client)
     def reconcile(*args,**kwargs):
-        assert kwargs['known_external_bnb']==.00030331
+        assert kwargs['known_external_bnb']==.00029385
         return {'decision':'LIBERADO PARA REIN\u00cdCIO','blockers':[],'audited_to_utc':datetime.now(timezone.utc).isoformat()}
     monkeypatch.setattr(platform,'reconcile',reconcile)
     assert ctrl._audit()['decision']=='LIBERADO'

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict, dataclass, replace
 from decimal import Decimal, ROUND_DOWN
 from datetime import datetime, timezone
@@ -212,6 +213,7 @@ class LiveTradingConfig:
     state_dir: Path | None = None
     max_frame_bars: int = 3000
     hypothesis_config: dict[str, Any] | None = None
+    startup_hold_file: Path | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -233,6 +235,7 @@ class LiveTradingService:
         order_executor_factory: Callable | None = None,
         asset_ranking_monitor_factory: Callable[..., Any] | None = None,
         db_ops: dict[str, Callable] | None = None,
+        legacy_close_coordinator: Any | None = None,
     ) -> None:
         self._base_dir = base_dir
         self._exchange_factory = exchange_factory or BinanceClient
@@ -244,6 +247,8 @@ class LiveTradingService:
         self._order_executor_factory = order_executor_factory
         self._asset_ranking_monitor_factory = asset_ranking_monitor_factory or AssetRankingMonitor
         self._db_ops: dict[str, Callable] = db_ops or {}
+        # Deliberately opt-in; existing LIVE processes/configuration are unchanged.
+        self._legacy_close_coordinator = legacy_close_coordinator
         self._dust_positions: dict[int, LivePositionState] = {}
         self._preserved_positions: dict[int, LivePositionState] = {}
         self._saved_positions: dict[int, LivePositionState] = {}
@@ -309,6 +314,7 @@ class LiveTradingService:
                 target_contexts=target_contexts,
             )
             self._store_save_positions(store=store, positions=open_positions)
+            self._wait_for_startup_release(cfg, open_positions)
 
             context_frames: dict[tuple[str, str, str], pd.DataFrame] = {
                 primary_ctx: base_frame
@@ -334,6 +340,11 @@ class LiveTradingService:
 
             while True:
                 cycles += 1
+                if self._legacy_close_coordinator is not None:
+                    try:
+                        self._legacy_close_coordinator.tick(self, exchange, target_contexts)
+                    except Exception as exc:
+                        logger.error("Legacy close coordination unavailable: %s", type(exc).__name__)
                 contexts_to_poll = set(open_positions.keys()) | set(target_contexts)
                 cycle_logs: list[tuple[tuple[str, str, str], str]] = []
 
@@ -951,6 +962,36 @@ class LiveTradingService:
 
         logger.info("Reconciliacao: %d posicao(oes) restaurada(s).", len(deduped))
         return deduped
+
+    def _wait_for_startup_release(self, cfg, open_positions):
+        """Optional deployment barrier after reconciliation, before any order loop.
+
+        HOLD must exist before startup. Missing/invalid content fails closed;
+        only an explicit RELEASE allows the unchanged strategy loop to begin.
+        """
+        if cfg.startup_hold_file is None:
+            return
+        path = Path(cfg.startup_hold_file)
+        if self._legacy_close_coordinator is not None:
+            raise RuntimeError("DEPLOYMENT_HOLD_REQUIRES_LEGACY_CLOSE_DISABLED")
+        if not path.is_file() or path.read_text(encoding="utf-8").strip() != "HOLD":
+            raise RuntimeError("DEPLOYMENT_HOLD_NOT_ARMED")
+        states = {**self._preserved_positions, **self._dust_positions}
+        states.update({p.trade_id: p for p in open_positions.values()})
+        receipt = {"pid": os.getpid(), "at_utc": datetime.now(timezone.utc).isoformat(),
+                   "reconciled": True, "operational_cycles": 0,
+                   "legacy_close_enabled": False, "positions": [asdict(p) for p in states.values()]}
+        atomic_write_text(path.with_suffix(path.suffix + ".ready.json"), json.dumps(receipt, default=str))
+        logger.info("DEPLOYMENT_HOLD_READY pid=%s legacy_close_enabled=false operational_cycles=0", os.getpid())
+        while True:
+            # Disappearance does not release the worker.
+            value = path.read_text(encoding="utf-8").strip()
+            if value == "RELEASE":
+                logger.info("DEPLOYMENT_HOLD_RELEASED pid=%s", os.getpid())
+                return
+            if value != "HOLD":
+                raise RuntimeError("DEPLOYMENT_HOLD_INVALID_STATE")
+            self._sleep_fn(1.0)
 
     # ------------------------------------------------------------------
     # Entrada na posição
@@ -1861,6 +1902,10 @@ class LiveTradingService:
         store: Any,
         positions: dict[tuple[str, str, str], LivePositionState],
     ) -> None:
+        if self._legacy_close_coordinator is not None:
+            # Refresh before EVERY save, including the startup snapshot. If the
+            # authoritative DB cannot be read, never publish stale legacy state.
+            self._legacy_close_coordinator.refresh(self)
         by_trade = {**self._preserved_positions, **self._dust_positions}
         by_trade.update({p.trade_id: p for p in positions.values()})
         states = list(by_trade.values())

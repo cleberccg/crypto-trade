@@ -127,7 +127,12 @@ O processo filho carrega o `.env` original, sem herdar overrides acidentais de p
 
 A auditoria reutiliza o cliente isolado de quatro rotas GET e consultas MySQL SELECT/READ ONLY. Históricos maiores são divididos em janelas adjacentes de até 24h, conforme os limites Binance.
 O primeiro início pelo painel cobre desde a abertura persistida do contexto BNB; os seguintes usam a última auditoria válida com sobreposição de cinco minutos. Lacunas acima de 90 dias, referência temporal inválida, intenção pendente ou divergência exigem revisão manual.
-O ownership externo documentado continua 0,00030331 BNB; discrepâncias bloqueiam em vez de atribuir saldo ao bot.
+O ownership externo documentado é 0,00029385 BNB; discrepâncias bloqueiam em vez de atribuir saldo ao bot.
+
+Em 02/11/2026, por autorização explícita do usuário, a comissão de 0,00000946 BNB da venda manual ETHUSDT de 19/10/2026 foi atribuída contabilmente à parcela externa: 0,00030331 - 0,00000946 = 0,00029385 BNB. Identificadores Binance: ordem 50637570185, fill 4449775966, execução 19/10/2026 às 13:17:46.217 UTC. Este ajuste altera somente a referência externa da auditoria; não insere outra comissão, não modifica fills, PnL, MySQL ou JSON e não comprova proveniência histórica adicional. O ownership e o estado DUST do trade 3081 permanecem integralmente preservados. O encerramento contábil do trade ETH 3080 continua pendente de procedimento produtivo seguro; a aprovação desta atribuição externa não autoriza sua importação nem a retomada LIVE com posição inconsistente.
+
+Backup anterior ao ajuste, com SHA256 conferido: `optimization/results/bnb_external_adjustment_20261102/`, preservando os caminhos de `webapi/platform_control.py`, `docs/LIVE_DASHBOARD.md` e `tests/test_platform_control.py`. Nenhum registro de banco é modificado por este ajuste. Um backend já em execução pode conservar a constante anterior em memória; esta etapa não reinicia serviços nem inicia o worker.
+
 `optimization/results/platform_last_audit.json` contém somente o horário da auditoria válida para cobertura futura. Não altera positions JSON, trades ou valores financeiros.
 
 Novos arquivos: `iniciar_dashboard.bat`, `scripts/open_live_dashboard.ps1`, `scripts/run_platform_component.ps1`, `webapi/platform_control.py`, `frontend/src/components/PlatformControls.tsx`, `tests/test_platform_control.py`.
