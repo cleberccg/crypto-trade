@@ -56,6 +56,7 @@ def test_realized_dust_and_legacy_are_not_active_capital(fixture_reader):
     reader, db = fixture_reader
     result = reader.snapshot()
     assert result['mode'] == 'LIVE' and result['read_only']
+    assert result['system_state'] == 'STOPPED'
     assert result['open_positions'] == []
     assert [r['id'] for r in result['dust_positions']] == [3081]
     assert [r['id'] for r in result['preserved_positions']] == [3080]
@@ -157,11 +158,11 @@ def test_process_scan_excludes_shell_parent(tmp_path, monkeypatch):
     assert [p['pid'] for p in result['daemon']] == [17832]
 
 
-def test_worker_polling_is_fresh_activity_without_frequent_summary(tmp_path):
+def test_shared_exchange_log_is_not_proof_of_worker_health(tmp_path):
     file=tmp_path/'app.log'
     file.write_text('2026-10-17 20:48:00 | INFO | exchange.binance_client | MainProcess | fetch_ohlcv - symbol=BNB/USDT\n')
     result=monitor.read_log_activity(file,{'worker':[{'started_at':'2026-10-17T23:45:00+00:00'}],'daemon':[]},datetime(2026,10,17,23,48,tzinfo=timezone.utc))
-    assert result['worker_at'] == '2026-10-17T23:48:00+00:00'
+    assert result['worker_at'] is None
     assert result['state_at'] is None
 
 
@@ -281,3 +282,208 @@ def test_transaction_costs_do_not_treat_other_quote_as_usdt():
                               'price':700,'fee_usdt':1})
     assert result['executed_value_usdt'] is None
     assert result['buy_cost_equivalent_usdt'] is None
+
+
+@pytest.mark.parametrize('price,sma,old,adx,expected', [
+    (110,100,90,25,[True,True,True]),
+    (110,100,90,19,[True,True,False]),
+    (90,100,110,25,[False,False,True]),
+    (110,float('nan'),90,float('nan'),[None,None,None]),
+])
+def test_engine_observes_existing_values_without_recalculating(price,sma,old,adx,expected):
+    import pandas as pd
+    from monitoring.live_diagnostics import evaluation
+    class Strategy:
+        name='Sma200RegimeGated'
+        _slope_lookback=20
+        _adx_threshold=20
+        def calculate(self, *args): pytest.fail('Must not recalculate')
+        def entry_signal(self, *args): pytest.fail('Must not generate signals')
+    frame=pd.DataFrame({'close':[price]*21,'sma':[old]*20+[sma], 'adx':[adx]*21,
+                        'regime_bull':[False]*21},index=pd.date_range('2026-01-01',periods=21,freq='4h',tz='UTC'))
+    result=evaluation(Strategy(),frame,symbol='BNB/USDT',timeframe='4h',version='v1',signal='HOLD')
+    assert [c['passed'] for c in result['entry_conditions']] == expected
+    assert result['signal']=='HOLD'
+    json.dumps(result,allow_nan=False)
+
+
+def test_engine_history_retained_when_worker_stopped(tmp_path):
+    import pandas as pd
+    from monitoring.live_diagnostics import record_evaluation
+    class Strategy: name='OtherStrategy'
+    frame=pd.DataFrame({'close':[100]}, index=pd.date_range('2026-01-01',periods=1,tz='UTC'))
+    for i in range(205):
+        record_evaluation(tmp_path,Strategy(),frame,symbol='BNB/USDT',timeframe='4h',version='v1',signal='BUY')
+    reader=monitor.LiveDashboardReader(tmp_path)
+    result=reader.diagnostics(strategy='OtherStrategy')
+    assert len(result['history'])==200 and result['latest']['signal']=='BUY'
+    assert result['historical'] is True
+    assert reader.diagnostics(symbol='ETH/USDT',strategy='OtherStrategy')['latest'] is None
+    (tmp_path/'optimization/results/live_engine_diagnostics.json').write_text('{broken')
+    assert reader.diagnostics()['latest'] is None
+
+
+def test_instrumentation_failure_is_isolated(tmp_path, monkeypatch):
+    import pandas as pd
+    import monitoring.live_diagnostics as diagnostic
+    monkeypatch.setattr(diagnostic,'evaluation',lambda *a,**k: (_ for _ in ()).throw(RuntimeError('disk unavailable')))
+    assert diagnostic.record_evaluation(tmp_path,object(),pd.DataFrame()) is None
+
+
+def test_exit_diagnostic_observes_stop_takeprofit_and_regime():
+    import pandas as pd
+    from types import SimpleNamespace
+    from monitoring.live_diagnostics import evaluation
+    frame=pd.DataFrame({'close':[80]*21,'sma':[100]*21,'adx':[10]*21,'regime_bull':[False]*21},index=pd.date_range('2026-01-01',periods=21,freq='4h',tz='UTC'))
+    strategy=SimpleNamespace(name='Sma200RegimeGated')
+    position=SimpleNamespace(stop_loss=90,take_profit=150,status='OPEN',trade_id=42,exit_pending=True)
+    result=evaluation(strategy,frame,symbol='BNB/USDT',timeframe='4h',version='v1',signal='SELL',position=position,reason='stop_loss')
+    assert [r['passed'] for r in result['exit_conditions']]==[True,False,True]
+    assert result['signal']=='SELL' and result['reason']=='stop_loss'
+    assert result['exit_pending']
+
+
+@pytest.mark.parametrize('processes,at,expected', [([],None,'STOPPED'),
+    ([{'pid':1,'started_at':'2026-01-01T00:00:00+00:00'}],None,'UNKNOWN'),
+    ([{'pid':1,'started_at':'2026-01-01T00:00:00+00:00'}],'2026-01-01T00:00:00+00:00','STALE'),
+    ([{'pid':1,'started_at':'2026-01-01T00:00:00+00:00'},{'pid':2,'started_at':'2026-01-01T00:00:00+00:00'}],None,'ERROR')])
+def test_operational_services_do_not_infer_health(tmp_path,monkeypatch,processes,at,expected):
+    monkeypatch.setattr(monitor,'process_snapshot',lambda root:{'worker':processes,'daemon':[]})
+    monkeypatch.setattr(monitor,'read_log_activity',lambda *a:{'worker_at':at,'daemon_at':None,'worker_last_known':at,'daemon_last_known':None,'errors':[]})
+    result=monitor.LiveDashboardReader(tmp_path).operational()
+    assert result['services'][0]['state']==expected
+    assert result['standby'] is None
+
+
+def test_operational_recent_worker_and_discovery_failure(tmp_path,monkeypatch):
+    monkeypatch.setattr(monitor,'process_snapshot',lambda root:{'worker':[{'pid':1,'started_at':'2026-01-01T00:00:00+00:00'}],'daemon':[]})
+    at=datetime.now(timezone.utc).isoformat()
+    monkeypatch.setattr(monitor,'read_log_activity',lambda *a:{'worker_at':at,'daemon_at':None,'worker_last_known':at,'daemon_last_known':None,'errors':[]})
+    reader=monitor.LiveDashboardReader(tmp_path)
+    assert reader.operational()['services'][0]['state']=='RUNNING'
+    monkeypatch.setattr(monitor,'process_snapshot',lambda root: (_ for _ in ()).throw(OSError()))
+    assert reader.operational()['services'][0]['state']=='UNKNOWN'
+
+
+def test_historical_decisions_survive_worker_stop(tmp_path):
+    path=tmp_path/'app.log'
+    path.write_text('2026-01-01 00:00:00 | INFO | execution.live_trading_service | MainProcess | Sinal gerado - symbol=BNB/USDT strategy=Sma200RegimeGated signal=HOLD score=0 price=100 reason=no_entry\n')
+    result=monitor.read_log_activity(path,{'worker':[],'daemon':[]},datetime.now(timezone.utc))
+    assert result['worker_at'] is None
+    assert result['signal']['signal']=='HOLD'
+    assert result['signal_at']=='2026-01-01T03:00:00+00:00'
+
+
+@pytest.mark.parametrize('opened_delta,expected_state',[(1,'CLOSED'),(0,'OPEN')])
+def test_market_candles_readonly_cached_inventory(tmp_path,monkeypatch,opened_delta,expected_state):
+    from datetime import timedelta
+    engine=create_engine('sqlite://')
+    now=datetime.now(timezone.utc).replace(tzinfo=None)
+    opened=now-timedelta(hours=4*opened_delta)
+    with engine.begin() as c:
+        c.execute(text('CREATE TABLE candles (symbol TEXT,timeframe TEXT,open_time TIMESTAMP,close_time TIMESTAMP,open FLOAT,high FLOAT,low FLOAT,close FLOAT,volume FLOAT,created_at TIMESTAMP)'))
+        for stamp in [opened,opened-timedelta(hours=8)]:
+            c.execute(text('INSERT INTO candles VALUES (:symbol,:timeframe,:opened,NULL,100,110,90,105,1,:created)'),{'symbol':'BNB/USDT','timeframe':'4h','opened':stamp,'created':now})
+    calls=[]
+    class Connection:
+        def __enter__(self): self.conn=engine.connect(); return self
+        def __exit__(self,*args): self.conn.close()
+        def exec_driver_sql(self,sql): assert sql=='SET SESSION TRANSACTION READ ONLY'
+        def commit(self): self.conn.commit()
+        def begin(self): return self.conn.begin()
+        def execute(self,sql,*args):
+            assert str(sql).startswith('SELECT ')
+            calls.append(str(sql))
+            return self.conn.execute(sql,*args)
+    class Database:
+        def connect(self): return Connection()
+    reader=monitor.LiveDashboardReader(tmp_path)
+    monkeypatch.setattr(reader,'_database',lambda:Database())
+    result=reader.market()
+    assert result['inventory']['count']==2
+    assert result['latest']['state']==expected_state
+    assert result['gaps_in_recent_sample']==1
+    reader.market()
+    assert len([sql for sql in calls if 'COUNT(*)' in sql])==1
+    assert len([sql for sql in calls if 'LIMIT 2000' in sql])==2
+    assert reader.market('ETH/USDT')['latest'] is None
+    with pytest.raises(ValueError): reader.market(timeframe='invalid')
+    engine.dispose()
+
+
+def test_observability_endpoints_auth_and_safe_failure(monkeypatch,offline):
+    app=create_app(read_only=True)
+    monkeypatch.setattr('webapi.live_routes.reader.market',lambda *a: (_ for _ in ()).throw(RuntimeError('secret')))
+    monkeypatch.setattr('webapi.live_routes.reader.diagnostics',lambda *a:{'latest':None,'history':[]})
+    monkeypatch.setattr('webapi.live_routes.reader.operational',lambda:{'services':[]})
+    async def check():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://testserver') as client:
+            for path in ['/live/market','/live/engine','/live/services']:
+                assert (await client.get('/api/v1'+path)).status_code==401
+            headers={'Authorization':'Bearer '+create_access_token('admin','administrator')}
+            response=await client.get('/api/v1/live/market',headers=headers)
+            assert response.status_code==503 and 'secret' not in response.text
+            assert (await client.get('/api/v1/live/engine',headers=headers)).json()['latest'] is None
+            assert (await client.get('/api/v1/live/services',headers=headers)).status_code==200
+    offline.run_until_complete(check())
+
+
+def test_historical_block_events_are_structured_and_sanitized(tmp_path):
+    path=tmp_path/'app.log'
+    path.write_text('2026-01-01 00:00:00 | WARNING | execution.live_trading_service | MainProcess | SELL_BLOCKED trade_id=3081 symbol=BNB/USDT qty=0.001 reason=STALE_CLOSED_CANDLE\n'
+                    '2026-01-01 00:00:01 | WARNING | execution.live_trading_service | MainProcess | secret signed-url\n')
+    result=monitor.read_log_activity(path,{'worker':[],'daemon':[]},datetime.now(timezone.utc))
+    assert len(result['events'])==1
+    assert 'STALE_CLOSED_CANDLE' in result['events'][0]['detail']
+    assert 'secret' not in json.dumps(result)
+
+
+def test_current_pending_fences_are_readonly_projection(fixture_reader):
+    reader,db=fixture_reader
+    path=reader.root/'optimization/results/live_positions.json'
+    states=json.loads(path.read_text())
+    states[0]['manual_close_pending']='fixture-fence'
+    path.write_text(json.dumps(states))
+    before=path.read_bytes()
+    result=reader.snapshot()
+    assert result['operational_blocks'][0]['state']=='BLOCKED'
+    assert result['system_state']=='BLOCKED'
+    assert result['dust_positions'][0]['reconciliation']=='MATCH'
+    assert path.read_bytes()==before
+    assert 'reconciliation' not in db['positions'][0]
+
+
+def test_errors_group_categories_without_claiming_current_failure(tmp_path):
+    path=tmp_path/'app.log'
+    path.write_text('2026-11-02 14:07:42 | ERROR | execution.live_trading_service | MainProcess | [LIVE] BUY bloqueado: saldo BNB/USDT nao rastreado na Binance above limit\n'
+                    '2026-11-02 14:12:49 | ERROR | execution.live_trading_service | MainProcess | [LIVE] BUY bloqueado: saldo BNB/USDT nao rastreado na Binance secret-url\n'
+                    '2026-11-02 14:12:52 | ERROR | execution.live_trading_service | MainProcess | private exception secret-url\n',encoding='utf-8')
+    result=monitor.read_log_activity(path,{'worker':[],'daemon':[]},datetime(2026,11,3,12,tzinfo=timezone.utc))
+    assert len(result['errors'])==2
+    blocked=result['errors'][0]
+    assert blocked['code']=='UNTRACKED_BALANCE_BLOCK'
+    assert blocked['count']==2
+    assert blocked['first_at']=='2026-11-02T17:07:42+00:00'
+    assert blocked['at']=='2026-11-02T17:12:49+00:00'
+    assert all(e['historical'] and e['provenance']=='UNVERIFIED' for e in result['errors'])
+    assert result['worker_at'] is None
+    assert 'secret-url' not in json.dumps(result)
+
+
+def test_pytest_logger_writes_outside_operational_log():
+    import time
+    from config.settings import settings
+    from logging_service.logger_manager import get_logger, get_logging_status
+    logger=get_logger('test.dashboard.logging_isolation')
+    destination=Path(get_logging_status()['log_dir']).resolve()
+    assert destination != (monitor.ROOT/'logs').resolve()
+    assert settings.logging.log_dir.resolve() != (monitor.ROOT/'logs').resolve()
+    marker='dashboard-test-log-isolation-marker'
+    logger.error(marker)
+    for _ in range(100):
+        path=destination/'application.log'
+        if path.exists() and marker in path.read_text(encoding='utf-8'):
+            break
+        time.sleep(.01)
+    else:
+        pytest.fail('Test logger did not write to its isolated destination')

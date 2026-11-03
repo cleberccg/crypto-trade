@@ -21,6 +21,7 @@ from execution.hypothesis_runtime import hypothesis_gate_config_from_payload, wr
 from execution.live_risk_service import LiveRiskService
 from execution.order_executor import OrderExecutor
 from monitoring.asset_ranking import AssetRankingMonitor
+from monitoring.live_diagnostics import record_evaluation
 from risk.portfolio_value_provider import BinancePortfolioValueProvider
 from risk.position_sizer import PositionSizer
 from risk.risk_manager import RiskManager
@@ -474,6 +475,9 @@ class LiveTradingService:
                             strategy=strategy_obj,
                         )
                         position.last_evaluated_candle = candle_key
+                        record_evaluation(self._base_dir, strategy_obj, frame_for_signal,
+                                          symbol=symbol, timeframe=timeframe, version=cfg.strategy_version,
+                                          signal="SELL" if should_exit else "HOLD", position=position, reason=exit_reason)
                         if should_exit:
                             close_price = float(frame_for_signal["close"].iloc[-1])
                             success = self._try_close_position(
@@ -533,6 +537,9 @@ class LiveTradingService:
                         last_signals[context_key] = "HOLD"
                         continue
                     signal = self._entry_signal(strategy=strategy_obj, frame=frame_for_signal)
+                    record_evaluation(self._base_dir, strategy_obj, frame_for_signal,
+                                      symbol=symbol, timeframe=timeframe, version=cfg.strategy_version,
+                                      signal=signal.signal.value if signal is not None else "NO_SIGNAL")
                     if signal is None:
                         last_signals[context_key] = "HOLD"
                         cycle_logs.append((context_key, "HOLD"))

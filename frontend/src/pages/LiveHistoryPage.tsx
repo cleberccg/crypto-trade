@@ -14,7 +14,7 @@ export function LiveHistoryPage() {
   if(applied.symbol) params.set("symbol",applied.symbol);
   if(applied.since) params.set("since",`${applied.since}T00:00:00-03:00`);
   if(applied.until) params.set("until",`${applied.until}T23:59:59-03:00`);
-  const query=useQuery({queryKey:["live-history",params.toString()],queryFn:()=>apiGet<{trades:Row[];orders:Row[];at:string}>(`/live/history?${params}`),refetchInterval:15000,refetchIntervalInBackground:true});
+  const query=useQuery({queryKey:["live-history",params.toString()],queryFn:()=>apiGet<{trades:Row[];orders:Row[];at:string}>(`/live/history?${params}`),refetchInterval:30000});
   const fx=useQuery({queryKey:["usdt-brl-quote"],queryFn:()=>apiGet<{rate:number|null;at:string|null}>("/live/brl-quote"),refetchInterval:60000});
   const rate=fx.isError ? null : fx.data?.rate ?? null;
   const equivalent=(value:unknown)=>`${money(value)}\n${brl(value == null ? null : Number(value),rate)}`;

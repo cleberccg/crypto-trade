@@ -1,3 +1,115 @@
+# Painel de monitoramento e diagnóstico — etapa final (02/11/2026)
+
+Correção de 03/11/2026: o pytest inicializava o logger de aplicação no diretório operacional,
+misturando cenários simulados ao histórico exibido. `tests/conftest.py` agora redireciona a
+configuração de logging do processo de testes para um diretório temporário antes de importar
+as estratégias. A configuração operacional e o .env permanecem intactos.
+O painel agrupa erros por categoria sanitizada, informa quantidade e primeiro/último registro,
+e identifica o log compartilhado como histórico de procedência não comprovada. Esses registros
+não comprovam falha atual ou ordens reais; o log original foi preservado, sem exclusão de linhas.
+
+O frontend existente foi mantido: React 18, Vite, TypeScript, Material UI e React Query.
+A API existente permanece FastAPI, com autenticação JWT. Nenhum segundo frontend foi criado.
+
+## Uso atual em standby
+
+Abra http://127.0.0.1:5173/ e entre com a conta admin já configurada.
+Se apenas o dashboard estiver desligado, execute na raiz:
+
+```powershell
+.\scripts\start_live_dashboard.ps1
+```
+
+Esse launcher existente abre somente backend/API e frontend. Não inicia worker LIVE nem daemon.
+Nenhum processo foi iniciado ou reiniciado durante esta entrega. Processos já carregados não recebem
+as alterações Python automaticamente: esta tarefa preserva as instâncias existentes.
+A instrumentação ficará disponível em uma futura execução autorizada do worker; não o inicie apenas para obter indicadores.
+Não é necessário worker ativo para consultar histórico, posições, candles ou diagnósticos já persistidos.
+
+O painel tem cinco abas:
+
+- **Visão Geral:** fontes, saldo confiável, capital comprometido, OPEN/DUST/legado, alertas com origem e horário de detecção, reconciliação MySQL/JSON e bloqueios persistidos.
+- **Mercado e Candles:** seleção entre contextos presentes no banco, inventário, primeiro/último candle, OHLCV, abertura e fechamento previsto, estado temporal, defasagem e gaps na amostra recente.
+- **Diagnóstico do Motor:** última avaliação real instrumentada, comparações numéricas de entrada/saída, sinal, posição na avaliação, regime, SMA, diferença da SMA e ADX. Linha do tempo com avaliações e eventos financeiros persistidos.
+- **Operações e Posições:** histórico existente de OPEN/CLOSED/DUST e ordens/fills, custos e comissões, com filtros.
+- **Serviços e Logs:** estado de worker/daemon, PID, início, última atividade e erros disponíveis; último relatório histórico de sincronização por símbolo/timeframe.
+
+A interface não oferece controles para iniciar, reiniciar ou encerrar serviços. O componente anterior
+PlatformControls não é montado. As instruções antigas de retomada abaixo são registro histórico.
+O endpoint legado de início de processos não foi modificado nesta etapa e não é chamado pela interface.
+
+RUNNING exige processo único e atividade recente; STOPPED indica ausência na descoberta; STALE indica atividade antiga;
+ERROR indica duplicidade; UNKNOWN indica evidência insuficiente. BLOCKED sinaliza fences persistidos de saída/encerramento.
+STANDBY não é inferido pelo frontend: não há configuração explícita desse estado no backend atual.
+Processo com PID e sem atividade confiável permanece UNKNOWN. Logs genéricos da exchange não comprovam saúde do worker.
+API respondendo e conexão MySQL são apresentados separadamente da saúde dos processos.
+
+## Endpoints e fontes
+
+Reutilizados: `GET /api/v1/dashboard`, `/live/overview`, `/live/history`, `/live/brl-quote`.
+Novos, autenticados e somente leitura:
+
+- `GET /api/v1/live/market?symbol=BNB%2FUSDT&timeframe=4h`
+- `GET /api/v1/live/engine?symbol=BNB%2FUSDT&timeframe=4h&strategy=Sma200RegimeGated`
+- `GET /api/v1/live/services`
+
+Candles vêm de consultas SELECT em transação READ ONLY. Inventário e contextos são cacheados por 5 minutos;
+o detalhe lê no máximo 2.000 candles do contexto pelo índice existente. Gaps se referem apenas a essa amostra.
+`created_at` identifica inserção no banco, não confirmação de atualização pela exchange.
+O fechamento previsto é abertura + duração UTC; o estado temporal não prova finalização pela exchange.
+Não há percentual artificial de download. O relatório existente `market_data_daemon_latest.json` fornece atividade real histórica.
+Erros brutos e credenciais não são publicados.
+
+## Instrumentação do motor
+
+`monitoring/live_diagnostics.py` observa o DataFrame já calculado e o resultado já produzido no ciclo de
+`execution/live_trading_service.py`. Não chama calculate/entry_signal/exit_signal novamente.
+Registra os valores SMA/ADX e parâmetros usados, comparações, candle, timestamp UTC, preço, sinal e estado da posição.
+Entrada Sma200RegimeGated: close > SMA, SMA crescente no lookback configurado, ADX >= limite configurado.
+Saída da estratégia: regime_bull falso; no worker, stop loss e take profit são avaliados antes da saída da estratégia.
+Os resultados são persistidos atomicamente em `optimization/results/live_engine_diagnostics.json`, até 200 avaliações globais.
+Falha de telemetria é isolada e não altera resultado, ordens ou continuidade do ciclo.
+A API apenas lê esse arquivo. A ausência inicial aparece como indisponível. Avaliações antigas sempre exibem horário e aviso histórico;
+um sinal registrado não comprova ordem enviada, liberada ou executada. A timeline financeira mantém status e origem persistidos.
+
+## Limitações reais
+
+Não há heartbeat dedicado de worker/daemon. Atividade de log/relatório é evidência limitada.
+Não são reconstruídos indicadores ou eventos anteriores à instrumentação. Não há métricas persistidas suficientes para
+volatilidade/movimento recente nem marcação a mercado inequívoca para PnL não realizado.
+Não existe progresso percentual total de download. Contadores de falhas/tentativas do daemon são acumulados da execução registrada.
+Reconciliação exibida compara o estado local e MySQL; não substitui auditoria completa de ownership na exchange.
+O horário do alerta é o da detecção na consulta; não se inventa o timestamp original de uma inconsistência.
+
+Polling: 30 segundos na aba ativa, cotação BRL a cada 60 segundos; inventário em cache por 5 minutos.
+Falha de API mantém aviso explícito sobre dados históricos. As abas independentes continuam acessíveis se a visão geral falhar.
+UTC é preservado no backend e Brasília (UTC-03) é indicado na apresentação. Quantidades usam até 12 casas decimais.
+
+## Arquivos alterados e verificação
+
+Páginas: `DashboardPage.tsx`, `LiveHistoryPage.tsx`; layout: `AppLayout.tsx`; novo componente: `OperationalPanels.tsx`;
+formatação/tipos: `frontend/src/api/live.ts`. Backend: `live_monitor.py`, `live_routes.py`;
+instrumentação: `monitoring/live_diagnostics.py` e dois pontos de observação em `live_trading_service.py`.
+Testes: `tests/test_live_dashboard.py`, incluindo mocks offline de rede, banco e processos.
+
+Build local: `$env:VITE_LIVE_MONITOR_ONLY='1'; npm.cmd --prefix frontend run build`.
+Regressão segura: dashboard, ciclo LIVE, serviço LIVE, CLI LIVE, controles existentes e contabilidade manual, usando fixtures.
+A checagem visual pelo navegador integrado ficou indisponível por falha de permissão do sandbox Windows;
+responsividade e polling foram revisados no código, sem validação visual/interação automatizada nesta sessão.
+O verificador existente `verify_live_dashboard.py` foi atualizado para o monitoramento e não exige serviços ativos ou saldos fixos;
+não foi executado nesta sessão. A validação visual permanece pendente.
+
+Resultados: build TypeScript/Vite aprovado; regressão com 158 testes aprovados e 10 ignorados;
+após os testes adicionais de eventos e bloqueios, os 38 testes de dashboard passaram.
+Sete asserções executadas sobre as funções reais de formatação do frontend passaram (Brasília, pequenos valores e indisponibilidade).
+
+Nenhuma regra de estratégia, RiskManager, PositionSizer ou envio de ordens foi modificada.
+Nenhum backtest, holdout, operação financeira, migração produtiva, alteração de .env LIVE ou escrita no inventário/trades foi realizada.
+Os trades 3080 e 3081 permanecem preservados.
+
+---
+
+# Registro anterior do dashboard (referência histórica)
 # Dashboard LIVE local - monitoramento e inicializacao controlada
 
 Frontend aproveitado: `frontend/`, React 18 + Vite + TypeScript + Material UI + React Query.

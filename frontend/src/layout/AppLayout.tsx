@@ -55,7 +55,7 @@ export function AppLayout() {
             <Button component={Link} to="/trades" variant={location.pathname==="/trades"?"contained":"text"}>Operações</Button>
             <Button onClick={()=>{clearAuth();window.location.assign("/");}}>Sair</Button>
           </Stack>
-          <Chip size="small" label={role === "read-only" ? "Somente leitura" : "Controle de processos"} color="success" variant="outlined"/>
+          <Chip size="small" label="Monitoramento · somente leitura" color="success" variant="outlined"/>
         </Stack>
       </Box>
       <Box component="main" sx={{maxWidth:1600,mx:"auto",p:{xs:2,md:4}}}><Outlet/></Box>

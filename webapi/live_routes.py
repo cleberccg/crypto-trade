@@ -51,6 +51,29 @@ def brl_quote(_user=Depends(get_current_user)):
     return get_brl_quote()
 
 
+@router.get('/live/market')
+def market(symbol: str = Query(default='BNB/USDT', max_length=20),
+           timeframe: str = Query(default='4h', max_length=10), _user=Depends(get_current_user)):
+    try:
+        return jsonable_encoder(reader.market(symbol, timeframe))
+    except ValueError:
+        raise HTTPException(422, 'Timeframe não suportado') from None
+    except Exception:
+        raise HTTPException(503, 'Candles indisponíveis; detalhes omitidos') from None
+
+
+@router.get('/live/engine')
+def engine(symbol: str = Query(default='BNB/USDT', max_length=20),
+           timeframe: str = Query(default='4h', max_length=10),
+           strategy: str = Query(default='Sma200RegimeGated', max_length=100), _user=Depends(get_current_user)):
+    return reader.diagnostics(symbol, timeframe, strategy)
+
+
+@router.get('/live/services')
+def services(_user=Depends(get_current_user)):
+    return reader.operational()
+
+
 from pydantic import BaseModel, StrictBool
 from typing import Literal
 from fastapi import Request

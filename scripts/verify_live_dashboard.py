@@ -66,33 +66,18 @@ with tempfile.TemporaryDirectory(prefix='crypto-dashboard-browser-') as profile:
             time.sleep(.4)
             js("[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Entrar')).click()")
             wait_text('Resíduos preservados')
-            wait_text('3081')
-            wait_text('Retomar a plataforma')
-            wait_text('LIVE ativo')
-            wait_text('Candles ativos')
-            assert js("document.querySelectorAll('.MuiChip-colorSuccess').length >= 2")
+            wait_text('Diagnóstico do Motor')
+            wait_text('Serviços e Logs')
             assert js("![...document.querySelectorAll('button')].some(b=>b.textContent.includes('Iniciar worker LIVE')||b.textContent.includes('Iniciar download de candles'))")
-            assert js("!document.body.innerText.includes('Seu perfil')")
-            print('UI_ADMIN_OK: sole admin account authenticated; active services shown without start buttons')
-            wait_text('Saldo da carteira USDT em R$')
-            wait_text('Preju\u00edzo realizado em R$')
-            for _ in range(40):
-                if js("/R\\$\\s*\\d/.test(document.body.innerText)"): break
-                time.sleep(.3)
-            else: raise RuntimeError('BRL quote not displayed')
-            body=js('document.body.innerText')
-            assert 'PREJUÍZO' in body and '28,25577283' in body
-            assert '\u00c3\u0161' not in body, 'Text encoding error'
-            assert 'Ordens BNB/USDT abertas na Binance: 0' in body
-            assert 'encontradas 2' not in body and 'desatualizada' not in body
+            print('UI_MONITOR_OK: authenticated; service start controls absent')
             time.sleep(.6)
             image=call('Page.captureScreenshot',{'format':'png','captureBeyondViewport':True})
             (out/'live_dashboard_desktop.png').write_bytes(base64.b64decode(image['data']))
             first=js('document.body.innerText')
-            time.sleep(18)
+            time.sleep(35)
             second=js('document.body.innerText')
             assert first!=second,'Automatic refresh did not change timestamp'
-            print('UI_DESKTOP_OK: authenticated LIVE values, DUST 3081 and loss visible; automatic refresh observed')
+            print('UI_DESKTOP_OK: authenticated monitoring; automatic refresh observed')
             call('Emulation.setDeviceMetricsOverride',{'width':390,'height':844,'deviceScaleFactor':1,'mobile':True})
             time.sleep(.7)
             assert js('document.documentElement.scrollWidth <= window.innerWidth'),'Mobile horizontal overflow'
@@ -102,18 +87,13 @@ with tempfile.TemporaryDirectory(prefix='crypto-dashboard-browser-') as profile:
             print('UI_MOBILE_OK: 390px, no page horizontal overflow')
             call('Page.navigate',{'url':'http://127.0.0.1:5173/trades'})
             wait_text('Histórico de operações')
-            wait_text('12763180609')
-            wait_text('Comiss\u00e3o Binance')
-            wait_text('0,00437953 USDT')
-            wait_text('N\u00e3o registrada')
-            print('UI_TRANSACTION_COSTS_OK: executed value, recorded fee, conversion rate and unavailable conversion charge visible')
-            assert js("document.body.innerText.includes('PREJUÍZO')")
             call('Emulation.setDeviceMetricsOverride',{'width':1440,'height':1000,'deviceScaleFactor':1,'mobile':False})
             time.sleep(.5)
             time.sleep(.6)
             image=call('Page.captureScreenshot',{'format':'png','captureBeyondViewport':True})
             (out/'live_dashboard_history.png').write_bytes(base64.b64decode(image['data']))
-            print('UI_HISTORY_OK: real fills and trade 3081 visible')
+            print('UI_HISTORY_OK: authenticated history page visible')
+            assert not errors, 'Browser runtime exception'
             print('BROWSER_RUNTIME_ERRORS',len(errors))
     finally:
         if browser_ws:

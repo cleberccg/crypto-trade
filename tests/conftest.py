@@ -4,12 +4,28 @@ Fixtures compartilhadas do pytest usadas em todos os módulos de teste.
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from dataclasses import replace
+from pathlib import Path
+import tempfile
 
 import numpy as np
 import pandas as pd
 import pytest
 
+# Configure before importing project modules: get_logger() initializes eagerly.
+# This override belongs only to the pytest process, never to .env or a running bot.
+from config.settings import settings
+
+_test_logs = tempfile.TemporaryDirectory(prefix="crypto-pytest-logs-", ignore_cleanup_errors=True)
+settings.logging = replace(settings.logging, log_dir=Path(_test_logs.name))
+
 from strategies.trend_v1 import TrendV1Strategy
+
+
+def pytest_unconfigure(config):
+    from logging_service.logger_manager import shutdown_logging_service
+    shutdown_logging_service()
+    _test_logs.cleanup()
 
 
 # ---------------------------------------------------------------------------
