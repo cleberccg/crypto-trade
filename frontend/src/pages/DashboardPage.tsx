@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "../api/client";
 import { MetricGrid } from "../components/MetricGrid";
 import { OperationalPanels } from "../components/OperationalPanels";
+import { PlatformControls } from "../components/PlatformControls";
 import { LiveHistoryPage } from "./LiveHistoryPage";
 import { SimpleTable } from "../components/SimpleTable";
 import { LiveSnapshot, money, stamp, positionRows, brl } from "../api/live";
@@ -15,7 +16,7 @@ export function DashboardPage() {
   const fx = useQuery({queryKey:["usdt-brl-quote"],queryFn:()=>apiGet<{rate:number|null;at:string|null;source:string;status:string}>("/live/brl-quote"),refetchInterval:60000});
   const data = query.data;
   if (!data && query.isPending) return <CircularProgress aria-label="Carregando dados LIVE" />;
-  if (!data) return <><Alert severity="error">Não foi possível consultar a visão geral LIVE. Nenhum valor simulado será exibido.</Alert><Tabs value={section} onChange={(_,value:number)=>setSection(value)} variant="scrollable" scrollButtons="auto">{["Visão Geral","Mercado e Candles","Diagnóstico do Motor","Operações e Posições","Serviços e Logs"].map(label=><Tab key={label} label={label}/>)}</Tabs><OperationalPanels section={section}/>{section===3 && <LiveHistoryPage/>}</>;
+  if (!data) return <><Alert severity="error">Não foi possível consultar a visão geral LIVE. Nenhum valor simulado será exibido.</Alert><Tabs value={section} onChange={(_,value:number)=>setSection(value)} variant="scrollable" scrollButtons="auto">{["Visão Geral","Mercado e Candles","Diagnóstico do Motor","Operações e Posições","Serviços e Logs"].map(label=><Tab key={label} label={label}/>)}</Tabs><OperationalPanels section={section}/>{section===0 && <PlatformControls/>}{section===3 && <LiveHistoryPage/>}</>;
   const pnl = data.capital.realized_pnl;
   const outcome = pnl == null ? "Indisponível" : pnl < 0 ? "PREJUÍZO" : pnl > 0 ? "LUCRO" : "NEUTRO";
   const rate = fx.isError ? null : fx.data?.rate ?? null;
@@ -35,7 +36,12 @@ export function DashboardPage() {
   ];
   const currentActivity = (kind: "worker" | "daemon") => {
     const at = data.activity[`${kind}_at`];
-    return Boolean(at && Date.now() - Date.parse(at) < 90000);
+    const maxAgeMs = (data.activity_sla_seconds?.[kind] ?? 90) * 1000;
+    return Boolean(at && Date.now() - Date.parse(at) < maxAgeMs);
+  };
+  const processChipColor = (kind: "worker" | "daemon") => {
+    if (data.processes[kind].length !== 1) return "error" as const;
+    return currentActivity(kind) ? "success" as const : "warning" as const;
   };
   return <Box className="fade-in">
     <Stack direction={{xs:"column",md:"row"}} justifyContent="space-between" gap={2} sx={{mb:3}}>
@@ -46,6 +52,7 @@ export function DashboardPage() {
       {["Visão Geral","Mercado e Candles","Diagnóstico do Motor","Operações e Posições","Serviços e Logs"].map(label=><Tab key={label} label={label}/>)}
     </Tabs>
     <OperationalPanels section={section} events={[...(data.activity.events || []),...(data.orders || []).map(o=>({at:String(o.timestamp || ""),symbol:String(o.symbol || ""),strategy:String(o.strategy_name || ""),detail:`Ordem/fill persistido · ${o.side} · ${o.status} · trade ${o.trade_id}`})),...(data.history || []).map(t=>({at:String(t.exit_time || t.entry_time || ""),symbol:String(t.symbol || ""),strategy:String(t.strategy_name || ""),detail:`Trade ${t.id} · ${t.status} · ${t.exit_reason || "entrada registrada"}`}))]}/>
+    {section===0 && <PlatformControls/>}
     {section===3 && <LiveHistoryPage/>}
     {query.isError && <Alert severity="warning" sx={{mb:2}}>A última atualização falhou. Os dados abaixo são da consulta anterior: {stamp(data.updated_at)}.</Alert>}
     {data.alerts.map((alert) => <Alert key={alert} severity="warning" sx={{mb:1}}>{alert}<Typography variant="caption" display="block">{data.alert_source} · {stamp(data.updated_at)}</Typography></Alert>)}
@@ -53,8 +60,8 @@ export function DashboardPage() {
     {section===0 && <>
     <Paper sx={{p:2,mb:3}}><Stack direction="row" gap={1} flexWrap="wrap">
       <Chip label={`Estado geral · ${query.isError ? "UNKNOWN" : data.system_state ?? "UNKNOWN"}`} color={!query.isError && data.system_state==="RUNNING"?"success":"warning"}/>
-      <Chip label="Contexto LIVE · monitor somente leitura" color="warning"/>
-      {(["worker", "daemon"] as const).map(kind => <Chip key={kind} color={data.processes[kind].length===1 && currentActivity(kind) ? "success" : "error"} variant="outlined" label={`${kind === "worker" ? "Worker" : "Market-data"} · PID ${data.processes[kind].map(p=>p.pid).join(", ") || "ausente"} · ${currentActivity(kind) ? "atividade recente" : "sem atividade recente"}`}/>)}
+      <Chip label="Ordens reais · início exige confirmação explícita" color="warning"/>
+      {(["worker", "daemon"] as const).map(kind => <Chip key={kind} color={processChipColor(kind)} variant="outlined" label={`${kind === "worker" ? "Worker" : "Market-data"} · PID ${data.processes[kind].map(p=>p.pid).join(", ") || "ausente"} · ${currentActivity(kind) ? "atividade recente" : "sem atividade recente"}`}/>)}
       <Chip label={`MySQL · ${data.sources.mysql.status === "connected" ? "conectado" : "indisponível"}`} variant="outlined"/>
       <Chip label={`Binance · ${data.sources.binance.status === "connected" ? "consultada" : "indisponível"}`} variant="outlined"/>
     </Stack><Typography variant="caption" display="block" color="text.secondary" sx={{mt:1}}>Worker: {stamp(data.activity.worker_at)} · Daemon: {stamp(data.activity.daemon_at)} · MySQL: {stamp(data.sources.mysql.at)}</Typography></Paper>

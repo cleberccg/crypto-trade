@@ -76,7 +76,7 @@ export function OperationalPanels({section,events=[]}:{section:number;events?:Ar
       <SimpleTable columns={["Ativo","Timeframe","Última execução","Último candle persistido","Inseridos no ciclo","Gaps preenchidos","Falhas acumuladas","Tentativas"]} rows={(services.data?.daemon_contexts || []).map(c=>({Ativo:c.symbol,Timeframe:c.timeframe,"Última execução":stamp(c.last_execution),"Último candle persistido":stamp(c.last_candle_persisted),"Inseridos no ciclo":c.last_cycle_inserted,"Gaps preenchidos":c.gaps_filled,"Falhas acumuladas":c.failures,Tentativas:c.retries}))}/>
       <Typography variant="h6" sx={{my:2}}>Erros históricos agrupados · log limitado</Typography>
       <Typography variant="body2" color="text.secondary">Origem da execução não comprovada no log compartilhado; pode conter testes antigos. Não representa o estado atual do worker.</Typography><SimpleTable columns={["Primeiro registro","Último registro","Ocorrências","Origem","Detalhes"]} rows={(services.data?.errors || []).map(e=>({"Primeiro registro":stamp(e.first_at ?? e.at),"Último registro":stamp(e.at),Ocorrências:e.count ?? 1,Origem:e.source,Detalhes:e.message}))}/>
-      <Typography variant="body2" sx={{mt:2}}>Logs brutos e erros sensíveis não são publicados. Não há controles de início, reinício ou encerramento de processos. Todos os horários em Brasília (America/Sao_Paulo).</Typography>
+      <Typography variant="body2" sx={{mt:2}}>Logs brutos e erros sensíveis não são publicados. A inicialização protegida está na Visão Geral e exige permissão; não há controles de reinício ou encerramento. Todos os horários em Brasília (America/Sao_Paulo).</Typography>
     </>}
   </Paper>;
 }

@@ -1,6 +1,7 @@
 export type Row = Record<string, unknown>;
 export interface LiveSnapshot {
   updated_at: string; mode: string; read_only: boolean; system_state?:string;
+  activity_sla_seconds?: Partial<Record<"worker"|"daemon", number>>;
   context: {strategy: string; version: string; symbol: string; timeframe: string};
   processes: {worker: Array<{pid: number}>; daemon: Array<{pid: number}>};
   activity: {events?:Array<{at:string;symbol:string;strategy:string;detail:string}>;worker_at: string | null; daemon_at: string | null; decision: string | null; decision_at: string | null; signal: {signal:string; reason:string} | null; signal_at:string|null; errors: Array<{at:string;first_at?:string;source:string;message:string;count?:number;historical?:boolean;provenance?:string}>};

@@ -19,12 +19,23 @@ from exchange.binance_spot_readonly_audit import BinanceSpotReadOnlyAuditClient
 
 UTC = timezone.utc
 ROOT = Path(__file__).resolve().parents[1]
+ACTIVITY_SLA_SECONDS = {"worker": 600, "daemon": 90}
 
 
 def iso(value):
     if isinstance(value, datetime):
         return value.replace(tzinfo=UTC).isoformat() if value.tzinfo is None else value.astimezone(UTC).isoformat()
     return value
+
+
+def _is_recent_activity(now: datetime, at: str | None, kind: str) -> bool:
+    if not at:
+        return False
+    try:
+        age = (now - datetime.fromisoformat(at)).total_seconds()
+    except ValueError:
+        return False
+    return 0 <= age <= ACTIVITY_SLA_SECONDS.get(kind, 90)
 
 
 def process_snapshot(root=ROOT):
@@ -217,12 +228,14 @@ class LiveDashboardReader:
             if at:
                 try: age = (now-datetime.fromisoformat(at)).total_seconds()
                 except ValueError: pass
-            state = "UNKNOWN" if not discovery else "STOPPED" if not active else "ERROR" if len(active)>1 else "UNKNOWN" if age is None else "RUNNING" if 0 <= age <= 90 else "STALE"
+            max_age = ACTIVITY_SLA_SECONDS.get(kind, 90)
+            state = "UNKNOWN" if not discovery else "STOPPED" if not active else "ERROR" if len(active)>1 else "UNKNOWN" if age is None else "RUNNING" if 0 <= age <= max_age else "STALE"
             services.append({"name":kind,"state":state,"processes":active,"last_activity":at,"age_seconds":age,
                              "last_known_activity":activity[kind+"_last_known"],
                              "heartbeat":None,"note":"Sem heartbeat dedicado; atividade de log/relatório é evidência limitada de saúde."})
         return {"at":now.isoformat(),"services":services,"daemon_contexts":contexts,"daemon_report_at":daemon_at,
                 "errors":activity["errors"],"mode":"MONITORAMENTO", "standby":None,
+                "activity_sla_seconds":ACTIVITY_SLA_SECONDS,
                 "note":"STANDBY não foi configurado no backend. Worker parado é exibido como STOPPED."}
 
     def _database(self):
@@ -381,7 +394,7 @@ class LiveDashboardReader:
                 alerts.append(f"{name}: esperada uma instância; encontradas {len(processes[name])}.")
                 continue
             last = activity[f"{name}_at"]
-            if not last or (now - datetime.fromisoformat(last)).total_seconds() > 90:
+            if not _is_recent_activity(now, last, name):
                 alerts.append(f"Atividade de {name} indisponível ou desatualizada.")
         if not discovery_ok:
             system_state = "UNKNOWN"
@@ -393,7 +406,7 @@ class LiveDashboardReader:
             system_state = "STOPPED"
         elif any(not activity[k+"_at"] for k in ("worker", "daemon")):
             system_state = "UNKNOWN"
-        elif any((now-datetime.fromisoformat(activity[k+"_at"])).total_seconds() > 90 for k in ("worker", "daemon")):
+        elif any(not _is_recent_activity(now, activity[k+"_at"], k) for k in ("worker", "daemon")):
             system_state = "STALE"
         else:
             system_state = "RUNNING"
@@ -402,6 +415,7 @@ class LiveDashboardReader:
             "system_state": system_state,
             "context": {"strategy": strategy, "symbol": symbol, "timeframe": timeframe, "version": "v1"},
             "processes": processes, "activity": activity,
+            "activity_sla_seconds": ACTIVITY_SLA_SECONDS,
             "sources": {"mysql": {"status": "connected" if db else "unavailable", "at": db["at"] if db else None},
                         "binance": {"status": "connected" if account else "unavailable", "at": account_at},
                         "state": {"status": "available" if states is not None else "unavailable"}},

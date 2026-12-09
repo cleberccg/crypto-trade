@@ -49,13 +49,13 @@ export function AppLayout() {
     <Box sx={{minHeight:"100vh"}}>
       <Box component="header" sx={{borderBottom:"1px solid rgba(255,255,255,.08)",background:"#0a1b24",px:{xs:2,md:4},py:2}}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" gap={2} flexWrap="wrap">
-          <Box><Typography variant="h6">Trade CCG <Box component="span" sx={{color:"primary.main"}}>LIVE</Box></Typography><Typography variant="caption" color="text.secondary">Monitoramento da conta Spot</Typography></Box>
+          <Box><Typography variant="h6">Trade CCG <Box component="span" sx={{color:"primary.main"}}>LIVE</Box></Typography><Typography variant="caption" color="text.secondary">Monitoramento Spot · inicialização protegida</Typography></Box>
           <Stack component="nav" direction="row" spacing={1} flexWrap="wrap">
             <Button component={Link} to="/" variant={location.pathname==="/"?"contained":"text"}>Visão geral</Button>
             <Button component={Link} to="/trades" variant={location.pathname==="/trades"?"contained":"text"}>Operações</Button>
             <Button onClick={()=>{clearAuth();window.location.assign("/");}}>Sair</Button>
           </Stack>
-          <Chip size="small" label="Monitoramento · somente leitura" color="success" variant="outlined"/>
+          <Chip size="small" label="Monitoramento · ordens apenas após confirmação" color="warning" variant="outlined"/>
         </Stack>
       </Box>
       <Box component="main" sx={{maxWidth:1600,mx:"auto",p:{xs:2,md:4}}}><Outlet/></Box>

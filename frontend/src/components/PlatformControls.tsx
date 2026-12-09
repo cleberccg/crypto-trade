@@ -12,7 +12,7 @@ interface PlatformStatus {
 }
 export function PlatformControls(){
   const role=getRole();
-  const permitted=role==="administrator";
+  const permitted=role==="administrator"||role==="operator";
   const cache=useQueryClient();
   const [confirmOpen,setConfirmOpen]=useState(false);
   const [confirmed,setConfirmed]=useState(false);
@@ -37,8 +37,9 @@ export function PlatformControls(){
       </Stack>
     </Stack>
     {running("worker")&&running("daemon")&&<Typography variant="body2" color="success.main" sx={{mt:2}}>A plataforma já está em execução. Não é necessário iniciar os serviços novamente.</Typography>}
-    {!permitted&&<Alert severity="info" sx={{mt:2}} action={<Button color="inherit" onClick={()=>{clearAuth();cache.clear();window.dispatchEvent(new Event(AUTH_REQUIRED_EVENT));}}>Entrar como admin</Button>}>Entre com o usuário admin para controlar os serviços.</Alert>}
-    {permitted&&!running("worker")&&!daemonRecent&&<Typography variant="body2" color="warning.main" sx={{mt:1}}>O LIVE será habilitado quando houver exatamente um daemon com atividade recente.</Typography>}
+    {!permitted&&<Alert severity="info" sx={{mt:2}} action={<Button color="inherit" onClick={()=>{clearAuth();cache.clear();window.dispatchEvent(new Event(AUTH_REQUIRED_EVENT));}}>Entrar como usuário autorizado</Button>}>Entre com uma conta admin ou operador para controlar os serviços.</Alert>}
+    {permitted&&!running("worker")&&daemon.length!==1&&<Typography variant="body2" color="warning.main" sx={{mt:1}}>O LIVE exige exatamente um daemon ativo; encontrados: {daemon.length}. Inicie os candles primeiro.</Typography>}
+    {permitted&&!running("worker")&&daemon.length===1&&!daemonRecent&&<Typography variant="body2" color="warning.main" sx={{mt:1}}>Daemon encontrado, mas sem atividade recente comprovada. Aguarde a sincronização antes de iniciar o LIVE.</Typography>}
     {message&&<Alert severity="success" sx={{mt:2}}>{message}</Alert>}
     {(start.isError||status.isError)&&<Alert severity="error" sx={{mt:2}}>{start.isError?start.error.message:"Não foi possível consultar o status dos serviços."}</Alert>}
     <Dialog open={confirmOpen} onClose={()=>{if(!start.isPending)setConfirmOpen(false);}} maxWidth="md" fullWidth>
