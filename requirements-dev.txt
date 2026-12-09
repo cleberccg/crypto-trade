@@ -1,0 +1,3 @@
+# Required by FastAPI/Starlette TestClient and API regression tests.
+-r requirements.txt
+httpx>=0.27,<1.0

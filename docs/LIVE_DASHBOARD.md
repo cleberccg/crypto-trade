@@ -123,7 +123,7 @@ Use somente `admin`, com a senha configurada em `API_PASSWORD` (padrão local: `
 Isso é somente para localhost; não exponha essas credenciais padrão na rede.
 
 ```powershell
-Set-Location 'D:\xampp\htdocs\crypto'
+Set-Location '<project-root>'
 .\scripts\start_live_dashboard.ps1
 ```
 
@@ -146,7 +146,7 @@ C:\Python313\python.exe -B -m uvicorn webapi.app:app --host 127.0.0.1 --port 800
 
 ```powershell
 # Frontend
-Set-Location 'D:\xampp\htdocs\crypto\frontend'
+Set-Location '<project-root>\frontend'
 $env:VITE_LIVE_MONITOR_ONLY='1'
 npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
@@ -222,7 +222,7 @@ Implementação de apresentação em `webapi/transaction_costs.py`, sem alteraç
 
 ## Retomada após reiniciar o Windows
 
-1. Crie um atalho para `D:\xampp\htdocs\crypto\iniciar_dashboard.bat` (botão direito → Enviar para → Área de trabalho).
+1. Crie um atalho para `<project-root>\iniciar_dashboard.bat` (botão direito → Enviar para → Área de trabalho).
 2. Dê dois cliques no atalho. O launcher inicia/reutiliza apenas backend e frontend, espera localhost responder e abre o navegador padrão.
 3. Entre com o único usuário `admin`, usando a senha existente em `API_PASSWORD` (padrão local: `admin`).
 4. No bloco **Retomar a plataforma**, clique **Iniciar download de candles**. Aguarde aparecer o PID e a atividade recente do daemon.

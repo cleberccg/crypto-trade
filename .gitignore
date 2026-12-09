@@ -115,3 +115,20 @@ scientific_readiness_history.json
 
 # Build artifacts
 *.tsbuildinfo
+
+# Private key material and local secret stores
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Local operational exports/backups (do not publish account data)
+backups/
+private_exports/
+*.sql.dump
+*.sql.gz
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm

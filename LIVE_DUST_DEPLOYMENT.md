@@ -23,7 +23,7 @@
 8. Iniciar **um** worker em um PowerShell externo, usando os parâmetros congelados e aprovados para a conta. Exemplo para o contexto validado (a execução exige a autorização LIVE explícita):
 
    ```powershell
-   Set-Location D:\xampp\htdocs\crypto
+   Set-Location <project-root>
    & C:\Python313\python.exe main.py live --symbol BNB/USDT --timeframe 4h --strategy-name Sma200RegimeGated --strategy-version v1 --poll-seconds 15 --bootstrap-bars 1500 --bootstrap-replay-bars 350 --output-prefix live --enable-real-orders
    ```
 

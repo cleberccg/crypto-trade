@@ -257,7 +257,7 @@ Dataset status: READY FOR FEATURE_CACHE
 ## PRONTO PARA COMANDO
 
 ```bash
-cd D:\xampp\htdocs\crypto
+cd <project-root>
 python run_full_research_pipeline.py
 ```
 

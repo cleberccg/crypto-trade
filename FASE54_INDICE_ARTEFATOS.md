@@ -1,5 +1,7 @@
 # 📋 FASE 5.4 — ÍNDICE DE ARTEFATOS
 
+> Nota de portf?lio: os quatro artefatos locais referenciados abaixo n?o est?o inclu?dos no reposit?rio atual. Seus nomes s?o refer?ncias hist?ricas, n?o links para arquivos publicados.
+
 ## 🎯 Resultado Final
 **Status:** ✅ **COMPLETE** — Todas as 7 Etapas Concluídas  
 **Recomendação:** ⭐ **OPÇÃO A — PRONTA PARA IMPLEMENTAÇÃO**  
@@ -9,7 +11,7 @@
 
 ## 📁 Arquivos Gerados
 
-### 1. 📊 [FASE54_EXECUTIVE_SUMMARY.md](FASE54_EXECUTIVE_SUMMARY.md)
+### 1. 📊 FASE54_EXECUTIVE_SUMMARY.md (`FASE54_EXECUTIVE_SUMMARY.md`)
 **Tipo:** Resumo Executivo  
 **Tamanho:** ~4KB  
 **Público:** Executivos / Stakeholders  
@@ -27,7 +29,7 @@
 
 ---
 
-### 2. 📈 [FASE54_H27_ENGINEERING_REPORT.md](FASE54_H27_ENGINEERING_REPORT.md)
+### 2. 📈 FASE54_H27_ENGINEERING_REPORT.md (`FASE54_H27_ENGINEERING_REPORT.md`)
 **Tipo:** Relatório Técnico Completo  
 **Tamanho:** ~10KB  
 **Público:** Traders / Analistas / Desenvolvedores  
@@ -47,7 +49,7 @@
 
 ---
 
-### 3. 💻 [FASE54_IMPLEMENTACAO_CHECKLIST.md](FASE54_IMPLEMENTACAO_CHECKLIST.md)
+### 3. 💻 FASE54_IMPLEMENTACAO_CHECKLIST.md (`FASE54_IMPLEMENTACAO_CHECKLIST.md`)
 **Tipo:** Guia de Implementação  
 **Tamanho:** ~8KB  
 **Público:** Desenvolvedores / Engineers  
@@ -67,7 +69,7 @@
 
 ---
 
-### 4. 📊 [fase54_h27_engineering_completo.json](fase54_h27_engineering_completo.json)
+### 4. 📊 fase54_h27_engineering_completo.json (`fase54_h27_engineering_completo.json`)
 **Tipo:** Dados Estruturados  
 **Tamanho:** ~7KB  
 **Público:** Sistemas / APIs  
@@ -88,25 +90,25 @@
 ## 🔄 Fluxo de Leitura Recomendado
 
 ### Para Executivos / PMs
-1. [FASE54_EXECUTIVE_SUMMARY.md](FASE54_EXECUTIVE_SUMMARY.md) (5 min)
-2. [FASE54_H27_ENGINEERING_REPORT.md](FASE54_H27_ENGINEERING_REPORT.md) — Sections 1-2 (10 min)
+1. FASE54_EXECUTIVE_SUMMARY.md (`FASE54_EXECUTIVE_SUMMARY.md`) (5 min)
+2. FASE54_H27_ENGINEERING_REPORT.md (`FASE54_H27_ENGINEERING_REPORT.md`) — Sections 1-2 (10 min)
 
 **Resultado:** Entender o que é, por que funciona, próximas ações
 
 ---
 
 ### Para Traders / Analistas
-1. [FASE54_EXECUTIVE_SUMMARY.md](FASE54_EXECUTIVE_SUMMARY.md) (5 min)
-2. [FASE54_H27_ENGINEERING_REPORT.md](FASE54_H27_ENGINEERING_REPORT.md) — Completo (20 min)
+1. FASE54_EXECUTIVE_SUMMARY.md (`FASE54_EXECUTIVE_SUMMARY.md`) (5 min)
+2. FASE54_H27_ENGINEERING_REPORT.md (`FASE54_H27_ENGINEERING_REPORT.md`) — Completo (20 min)
 
 **Resultado:** Entender padrão, gestão de risco, dinâmica de trade
 
 ---
 
 ### Para Desenvolvedores
-1. [FASE54_IMPLEMENTACAO_CHECKLIST.md](FASE54_IMPLEMENTACAO_CHECKLIST.md) (10 min)
-2. [FASE54_H27_ENGINEERING_REPORT.md](FASE54_H27_ENGINEERING_REPORT.md) — Section 5 (5 min)
-3. [fase54_h27_engineering_completo.json](fase54_h27_engineering_completo.json) — Reference (as needed)
+1. FASE54_IMPLEMENTACAO_CHECKLIST.md (`FASE54_IMPLEMENTACAO_CHECKLIST.md`) (10 min)
+2. FASE54_H27_ENGINEERING_REPORT.md (`FASE54_H27_ENGINEERING_REPORT.md`) — Section 5 (5 min)
+3. fase54_h27_engineering_completo.json (`fase54_h27_engineering_completo.json`) — Reference (as needed)
 
 **Resultado:** Ter tudo que precisa para codificar
 
@@ -145,7 +147,7 @@
 ## 🚀 Próximas Ações
 
 ### Imediato (0-4 horas)
-1. Revisar [FASE54_EXECUTIVE_SUMMARY.md](FASE54_EXECUTIVE_SUMMARY.md)
+1. Revisar FASE54_EXECUTIVE_SUMMARY.md (`FASE54_EXECUTIVE_SUMMARY.md`)
 2. Decidir: Proceder com implementação? (SIM/NÃO)
 3. Se SIM, atribuir desenvolvedor
 

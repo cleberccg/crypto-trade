@@ -6,7 +6,7 @@ Escopo: restauracao completa do ambiente Scientific Paper Live apos reboot do Wi
 
 ## Regras de Execucao
 
-1. Execute tudo no diretorio do projeto: `d:\xampp\htdocs\crypto`.
+1. Execute tudo no diretorio do projeto: `<project-root>`.
 2. Use PowerShell com permissao para iniciar processos Python.
 3. Nao pule etapas.
 4. Nao avance para a proxima etapa sem validar a etapa atual.
@@ -21,7 +21,7 @@ Escopo: restauracao completa do ambiente Scientific Paper Live apos reboot do Wi
 Diretorio:
 
 ```powershell
-cd d:\xampp\htdocs\crypto
+cd <project-root>
 ```
 
 Comandos de validacao:
@@ -150,7 +150,7 @@ Se qualquer item falhar: pare e execute a secao 6 (Troubleshooting).
 
 ### Variaveis operacionais (definir antes)
 
-Diretorio: `d:\xampp\htdocs\crypto`
+Diretorio: `<project-root>`
 
 1. Descobrir `campaign_id` mais recente (se necessario):
 
@@ -671,7 +671,7 @@ Acao corretiva:
 
 Marque cada item como concluido:
 
-- [ ] Estou no diretorio `d:\xampp\htdocs\crypto`
+- [ ] Estou no diretorio `<project-root>`
 - [ ] Python e dependencias OK (`python --version`, `pip check`)
 - [ ] MySQL running
 - [ ] Banco acessivel (`SELECT 1`)

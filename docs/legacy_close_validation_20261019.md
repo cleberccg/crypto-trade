@@ -107,7 +107,7 @@ depois de ordem concluída; o estado durável local nunca autoriza reenvio autom
 Reprodução, em PowerShell externo:
 
 ```powershell
-Set-Location D:\xampp\htdocs\crypto
+Set-Location <project-root>
 # Init apenas para laboratório ainda inexistente; preserva diretório já existente.
 powershell -NoProfile -File scripts/legacy_close_lab.ps1 -Action Init
 powershell -NoProfile -File scripts/legacy_close_lab.ps1 -Action Start
