@@ -1,4 +1,4 @@
-﻿# POSTGRES MIGRATION — pesquisa isolada
+# POSTGRES MIGRATION — pesquisa isolada
 
 ## Executado
 

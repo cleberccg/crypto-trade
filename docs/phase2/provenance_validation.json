@@ -1,0 +1,10 @@
+{
+  "experiment_hash_chain_verified": true,
+  "events": 8,
+  "last_hash": "21b750dc0eb852d7b5f3e4d92be444220e57e28e862b090b74941d9cf88af1b3",
+  "preregistered_source_hashes_match_current_bytes": true,
+  "original_protocol_bytes_preserved": true,
+  "source_hashes_include_bom_and_line_endings": true,
+  "four_exact_final_equity_reproductions": true,
+  "financial_execution_authorized": false
+}

@@ -1,4 +1,4 @@
-﻿# Matriz de elegibilidade — Brasil
+# Matriz de elegibilidade — Brasil
 
 Verificação documental pública em 13/12/2026. Não foram utilizados login, chaves ou endpoints autenticados da Binance. Regional, API, instrumento e conta são dimensões distintas. Execução financeira bloqueada em todos os casos.
 

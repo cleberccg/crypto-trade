@@ -1,0 +1,8 @@
+﻿{
+    "overwrite_rejected":  true,
+    "financial_credentials_used":  false,
+    "existing_config_preserved":  true,
+    "provisioned":  true,
+    "database_access":  false,
+    "synthetic_temp_only":  true
+}

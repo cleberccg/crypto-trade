@@ -1,4 +1,4 @@
-﻿# DATABASE ROLLBACK
+# DATABASE ROLLBACK
 
 Não houve cutover. MariaDB original e seu diretório permanecem inalterados, assim como ledger SQLite, posições e .env financeiro. Rollback do novo ambiente não exige restaurar dados financeiros.
 

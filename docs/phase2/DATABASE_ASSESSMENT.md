@@ -1,4 +1,4 @@
-﻿# DATABASE ASSESSMENT — antes da migração
+# DATABASE ASSESSMENT — antes da migração
 
 Data: 13/12/2026. HEAD original 7a669043, Git limpo. Etapas 1–8 preservadas; decisão econômica NO-GO mantida. Esta autorização permite somente desenvolvimento/pesquisa/simulação, sem cutover operacional.
 

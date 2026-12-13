@@ -1,0 +1,1419 @@
+{
+  "browser": "Chrome installed, Playwright",
+  "screens": [
+    {
+      "route": "/",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/dashboard-1366x768.png",
+      "page_overflow": false,
+      "h1": "Visão geral"
+    },
+    {
+      "route": "/markets",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/mercados-1366x768.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/markets/BNBUSDT",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/ativo-bnb-1366x768.png",
+      "page_overflow": false,
+      "h1": "BNBUSDT"
+    },
+    {
+      "route": "/portfolio",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/portfolio-1366x768.png",
+      "page_overflow": false,
+      "h1": "Portfólio e carteira"
+    },
+    {
+      "route": "/opportunities",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/oportunidades-1366x768.png",
+      "page_overflow": false,
+      "h1": "Oportunidades"
+    },
+    {
+      "route": "/laboratory",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/laboratorio-1366x768.png",
+      "page_overflow": false,
+      "h1": "Laboratório quantitativo"
+    },
+    {
+      "route": "/comparison",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/comparador-1366x768.png",
+      "page_overflow": false,
+      "h1": "Comparador de estratégias"
+    },
+    {
+      "route": "/arbitrage",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/arbitragem-1366x768.png",
+      "page_overflow": false,
+      "h1": "Arbitragem passiva"
+    },
+    {
+      "route": "/yields",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/rendimentos-1366x768.png",
+      "page_overflow": false,
+      "h1": "Rendimentos e Earn"
+    },
+    {
+      "route": "/macroeconomics",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/macroeconomia-1366x768.png",
+      "page_overflow": false,
+      "h1": "Macroeconomia"
+    },
+    {
+      "route": "/infrastructure",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/infraestrutura-1366x768.png",
+      "page_overflow": false,
+      "h1": "Infraestrutura"
+    },
+    {
+      "route": "/data-quality",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/qualidade-1366x768.png",
+      "page_overflow": false,
+      "h1": "Qualidade dos dados"
+    },
+    {
+      "route": "/experiments",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/experimentos-1366x768.png",
+      "page_overflow": false,
+      "h1": "Experimentos e processamento"
+    },
+    {
+      "route": "/regimes",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/regimes-1366x768.png",
+      "page_overflow": false,
+      "h1": "Regimes de mercado"
+    },
+    {
+      "route": "/ranking",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/ranking-1366x768.png",
+      "page_overflow": false,
+      "h1": "Ranking descritivo de momentum"
+    },
+    {
+      "route": "/crypto",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/cripto-1366x768.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/forex",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/cambio-1366x768.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/gold",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/ouro-1366x768.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/stocks",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/acoes-1366x768.png",
+      "page_overflow": false,
+      "h1": "Ações americanas"
+    },
+    {
+      "route": "/etfs",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/etfs-1366x768.png",
+      "page_overflow": false,
+      "h1": "ETFs"
+    },
+    {
+      "route": "/strategies",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/estrategias-1366x768.png",
+      "page_overflow": false,
+      "h1": "Estratégias e evidências"
+    },
+    {
+      "route": "/correlations",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/correlacoes-1366x768.png",
+      "page_overflow": false,
+      "h1": "Correlações"
+    },
+    {
+      "route": "/risk",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/risco-1366x768.png",
+      "page_overflow": false,
+      "h1": "Gestão de risco"
+    },
+    {
+      "route": "/history",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/historico-1366x768.png",
+      "page_overflow": false,
+      "h1": "Portfólio e carteira"
+    },
+    {
+      "route": "/audit",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/auditoria-1366x768.png",
+      "page_overflow": false,
+      "h1": "Auditoria científica e de acesso"
+    },
+    {
+      "route": "/settings",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/configuracoes-1366x768.png",
+      "page_overflow": false,
+      "h1": "Configurações"
+    },
+    {
+      "route": "/security",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/seguranca-1366x768.png",
+      "page_overflow": false,
+      "h1": "Segurança"
+    },
+    {
+      "route": "/logs",
+      "viewport": [
+        1366,
+        768
+      ],
+      "screenshot": "docs/phase2/screenshots/logs-1366x768.png",
+      "page_overflow": false,
+      "h1": "Auditoria científica e de acesso"
+    },
+    {
+      "route": "/",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/dashboard-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Visão geral"
+    },
+    {
+      "route": "/markets",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/mercados-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/markets/BNBUSDT",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/ativo-bnb-1920x1080.png",
+      "page_overflow": false,
+      "h1": "BNBUSDT"
+    },
+    {
+      "route": "/portfolio",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/portfolio-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Portfólio e carteira"
+    },
+    {
+      "route": "/opportunities",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/oportunidades-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Oportunidades"
+    },
+    {
+      "route": "/laboratory",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/laboratorio-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Laboratório quantitativo"
+    },
+    {
+      "route": "/comparison",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/comparador-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Comparador de estratégias"
+    },
+    {
+      "route": "/arbitrage",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/arbitragem-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Arbitragem passiva"
+    },
+    {
+      "route": "/yields",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/rendimentos-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Rendimentos e Earn"
+    },
+    {
+      "route": "/macroeconomics",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/macroeconomia-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Macroeconomia"
+    },
+    {
+      "route": "/infrastructure",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/infraestrutura-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Infraestrutura"
+    },
+    {
+      "route": "/data-quality",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/qualidade-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Qualidade dos dados"
+    },
+    {
+      "route": "/experiments",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/experimentos-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Experimentos e processamento"
+    },
+    {
+      "route": "/regimes",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/regimes-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Regimes de mercado"
+    },
+    {
+      "route": "/ranking",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/ranking-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Ranking descritivo de momentum"
+    },
+    {
+      "route": "/crypto",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/cripto-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/forex",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/cambio-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/gold",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/ouro-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/stocks",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/acoes-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Ações americanas"
+    },
+    {
+      "route": "/etfs",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/etfs-1920x1080.png",
+      "page_overflow": false,
+      "h1": "ETFs"
+    },
+    {
+      "route": "/strategies",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/estrategias-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Estratégias e evidências"
+    },
+    {
+      "route": "/correlations",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/correlacoes-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Correlações"
+    },
+    {
+      "route": "/risk",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/risco-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Gestão de risco"
+    },
+    {
+      "route": "/history",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/historico-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Portfólio e carteira"
+    },
+    {
+      "route": "/audit",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/auditoria-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Auditoria científica e de acesso"
+    },
+    {
+      "route": "/settings",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/configuracoes-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Configurações"
+    },
+    {
+      "route": "/security",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/seguranca-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Segurança"
+    },
+    {
+      "route": "/logs",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "screenshot": "docs/phase2/screenshots/logs-1920x1080.png",
+      "page_overflow": false,
+      "h1": "Auditoria científica e de acesso"
+    },
+    {
+      "route": "/",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/dashboard-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Visão geral"
+    },
+    {
+      "route": "/markets",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/mercados-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/markets/BNBUSDT",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/ativo-bnb-2560x1440.png",
+      "page_overflow": false,
+      "h1": "BNBUSDT"
+    },
+    {
+      "route": "/portfolio",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/portfolio-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Portfólio e carteira"
+    },
+    {
+      "route": "/opportunities",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/oportunidades-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Oportunidades"
+    },
+    {
+      "route": "/laboratory",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/laboratorio-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Laboratório quantitativo"
+    },
+    {
+      "route": "/comparison",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/comparador-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Comparador de estratégias"
+    },
+    {
+      "route": "/arbitrage",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/arbitragem-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Arbitragem passiva"
+    },
+    {
+      "route": "/yields",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/rendimentos-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Rendimentos e Earn"
+    },
+    {
+      "route": "/macroeconomics",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/macroeconomia-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Macroeconomia"
+    },
+    {
+      "route": "/infrastructure",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/infraestrutura-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Infraestrutura"
+    },
+    {
+      "route": "/data-quality",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/qualidade-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Qualidade dos dados"
+    },
+    {
+      "route": "/experiments",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/experimentos-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Experimentos e processamento"
+    },
+    {
+      "route": "/regimes",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/regimes-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Regimes de mercado"
+    },
+    {
+      "route": "/ranking",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/ranking-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Ranking descritivo de momentum"
+    },
+    {
+      "route": "/crypto",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/cripto-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/forex",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/cambio-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/gold",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/ouro-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/stocks",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/acoes-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Ações americanas"
+    },
+    {
+      "route": "/etfs",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/etfs-2560x1440.png",
+      "page_overflow": false,
+      "h1": "ETFs"
+    },
+    {
+      "route": "/strategies",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/estrategias-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Estratégias e evidências"
+    },
+    {
+      "route": "/correlations",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/correlacoes-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Correlações"
+    },
+    {
+      "route": "/risk",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/risco-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Gestão de risco"
+    },
+    {
+      "route": "/history",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/historico-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Portfólio e carteira"
+    },
+    {
+      "route": "/audit",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/auditoria-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Auditoria científica e de acesso"
+    },
+    {
+      "route": "/settings",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/configuracoes-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Configurações"
+    },
+    {
+      "route": "/security",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/seguranca-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Segurança"
+    },
+    {
+      "route": "/logs",
+      "viewport": [
+        2560,
+        1440
+      ],
+      "screenshot": "docs/phase2/screenshots/logs-2560x1440.png",
+      "page_overflow": false,
+      "h1": "Auditoria científica e de acesso"
+    },
+    {
+      "route": "/",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/dashboard-768x1024.png",
+      "page_overflow": false,
+      "h1": "Visão geral"
+    },
+    {
+      "route": "/markets",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/mercados-768x1024.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/markets/BNBUSDT",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/ativo-bnb-768x1024.png",
+      "page_overflow": false,
+      "h1": "BNBUSDT"
+    },
+    {
+      "route": "/portfolio",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/portfolio-768x1024.png",
+      "page_overflow": false,
+      "h1": "Portfólio e carteira"
+    },
+    {
+      "route": "/opportunities",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/oportunidades-768x1024.png",
+      "page_overflow": false,
+      "h1": "Oportunidades"
+    },
+    {
+      "route": "/laboratory",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/laboratorio-768x1024.png",
+      "page_overflow": false,
+      "h1": "Laboratório quantitativo"
+    },
+    {
+      "route": "/comparison",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/comparador-768x1024.png",
+      "page_overflow": false,
+      "h1": "Comparador de estratégias"
+    },
+    {
+      "route": "/arbitrage",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/arbitragem-768x1024.png",
+      "page_overflow": false,
+      "h1": "Arbitragem passiva"
+    },
+    {
+      "route": "/yields",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/rendimentos-768x1024.png",
+      "page_overflow": false,
+      "h1": "Rendimentos e Earn"
+    },
+    {
+      "route": "/macroeconomics",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/macroeconomia-768x1024.png",
+      "page_overflow": false,
+      "h1": "Macroeconomia"
+    },
+    {
+      "route": "/infrastructure",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/infraestrutura-768x1024.png",
+      "page_overflow": false,
+      "h1": "Infraestrutura"
+    },
+    {
+      "route": "/data-quality",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/qualidade-768x1024.png",
+      "page_overflow": false,
+      "h1": "Qualidade dos dados"
+    },
+    {
+      "route": "/experiments",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/experimentos-768x1024.png",
+      "page_overflow": false,
+      "h1": "Experimentos e processamento"
+    },
+    {
+      "route": "/regimes",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/regimes-768x1024.png",
+      "page_overflow": false,
+      "h1": "Regimes de mercado"
+    },
+    {
+      "route": "/ranking",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/ranking-768x1024.png",
+      "page_overflow": false,
+      "h1": "Ranking descritivo de momentum"
+    },
+    {
+      "route": "/crypto",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/cripto-768x1024.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/forex",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/cambio-768x1024.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/gold",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/ouro-768x1024.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/stocks",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/acoes-768x1024.png",
+      "page_overflow": false,
+      "h1": "Ações americanas"
+    },
+    {
+      "route": "/etfs",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/etfs-768x1024.png",
+      "page_overflow": false,
+      "h1": "ETFs"
+    },
+    {
+      "route": "/strategies",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/estrategias-768x1024.png",
+      "page_overflow": false,
+      "h1": "Estratégias e evidências"
+    },
+    {
+      "route": "/correlations",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/correlacoes-768x1024.png",
+      "page_overflow": false,
+      "h1": "Correlações"
+    },
+    {
+      "route": "/risk",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/risco-768x1024.png",
+      "page_overflow": false,
+      "h1": "Gestão de risco"
+    },
+    {
+      "route": "/history",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/historico-768x1024.png",
+      "page_overflow": false,
+      "h1": "Portfólio e carteira"
+    },
+    {
+      "route": "/audit",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/auditoria-768x1024.png",
+      "page_overflow": false,
+      "h1": "Auditoria científica e de acesso"
+    },
+    {
+      "route": "/settings",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/configuracoes-768x1024.png",
+      "page_overflow": false,
+      "h1": "Configurações"
+    },
+    {
+      "route": "/security",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/seguranca-768x1024.png",
+      "page_overflow": false,
+      "h1": "Segurança"
+    },
+    {
+      "route": "/logs",
+      "viewport": [
+        768,
+        1024
+      ],
+      "screenshot": "docs/phase2/screenshots/logs-768x1024.png",
+      "page_overflow": false,
+      "h1": "Auditoria científica e de acesso"
+    },
+    {
+      "route": "/",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/dashboard-390x844.png",
+      "page_overflow": false,
+      "h1": "Visão geral"
+    },
+    {
+      "route": "/markets",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/mercados-390x844.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/markets/BNBUSDT",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/ativo-bnb-390x844.png",
+      "page_overflow": false,
+      "h1": "BNBUSDT"
+    },
+    {
+      "route": "/portfolio",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/portfolio-390x844.png",
+      "page_overflow": false,
+      "h1": "Portfólio e carteira"
+    },
+    {
+      "route": "/opportunities",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/oportunidades-390x844.png",
+      "page_overflow": false,
+      "h1": "Oportunidades"
+    },
+    {
+      "route": "/laboratory",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/laboratorio-390x844.png",
+      "page_overflow": false,
+      "h1": "Laboratório quantitativo"
+    },
+    {
+      "route": "/comparison",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/comparador-390x844.png",
+      "page_overflow": false,
+      "h1": "Comparador de estratégias"
+    },
+    {
+      "route": "/arbitrage",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/arbitragem-390x844.png",
+      "page_overflow": false,
+      "h1": "Arbitragem passiva"
+    },
+    {
+      "route": "/yields",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/rendimentos-390x844.png",
+      "page_overflow": false,
+      "h1": "Rendimentos e Earn"
+    },
+    {
+      "route": "/macroeconomics",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/macroeconomia-390x844.png",
+      "page_overflow": false,
+      "h1": "Macroeconomia"
+    },
+    {
+      "route": "/infrastructure",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/infraestrutura-390x844.png",
+      "page_overflow": false,
+      "h1": "Infraestrutura"
+    },
+    {
+      "route": "/data-quality",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/qualidade-390x844.png",
+      "page_overflow": false,
+      "h1": "Qualidade dos dados"
+    },
+    {
+      "route": "/experiments",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/experimentos-390x844.png",
+      "page_overflow": false,
+      "h1": "Experimentos e processamento"
+    },
+    {
+      "route": "/regimes",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/regimes-390x844.png",
+      "page_overflow": false,
+      "h1": "Regimes de mercado"
+    },
+    {
+      "route": "/ranking",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/ranking-390x844.png",
+      "page_overflow": false,
+      "h1": "Ranking descritivo de momentum"
+    },
+    {
+      "route": "/crypto",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/cripto-390x844.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/forex",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/cambio-390x844.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/gold",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/ouro-390x844.png",
+      "page_overflow": false,
+      "h1": "Mercados"
+    },
+    {
+      "route": "/stocks",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/acoes-390x844.png",
+      "page_overflow": false,
+      "h1": "Ações americanas"
+    },
+    {
+      "route": "/etfs",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/etfs-390x844.png",
+      "page_overflow": false,
+      "h1": "ETFs"
+    },
+    {
+      "route": "/strategies",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/estrategias-390x844.png",
+      "page_overflow": false,
+      "h1": "Estratégias e evidências"
+    },
+    {
+      "route": "/correlations",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/correlacoes-390x844.png",
+      "page_overflow": false,
+      "h1": "Correlações"
+    },
+    {
+      "route": "/risk",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/risco-390x844.png",
+      "page_overflow": false,
+      "h1": "Gestão de risco"
+    },
+    {
+      "route": "/history",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/historico-390x844.png",
+      "page_overflow": false,
+      "h1": "Portfólio e carteira"
+    },
+    {
+      "route": "/audit",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/auditoria-390x844.png",
+      "page_overflow": false,
+      "h1": "Auditoria científica e de acesso"
+    },
+    {
+      "route": "/settings",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/configuracoes-390x844.png",
+      "page_overflow": false,
+      "h1": "Configurações"
+    },
+    {
+      "route": "/security",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/seguranca-390x844.png",
+      "page_overflow": false,
+      "h1": "Segurança"
+    },
+    {
+      "route": "/logs",
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshot": "docs/phase2/screenshots/logs-390x844.png",
+      "page_overflow": false,
+      "h1": "Auditoria científica e de acesso"
+    }
+  ],
+  "console_errors": [],
+  "http_errors": [],
+  "functional": [
+    "Browser form login with Argon2-backed local account: PASS",
+    "Market search queries real backend: PASS",
+    "Persisted favorite update: PASS",
+    "Compare two selected strategies: PASS",
+    "Submit and complete real offline backtest through browser: PASS",
+    "Authenticated CSV export in real browser: PASS",
+    "Collapsible persisted sidebar: PASS"
+  ],
+  "financial_execution": false,
+  "overflow_failures": [],
+  "passed": true
+}

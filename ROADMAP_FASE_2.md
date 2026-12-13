@@ -1,4 +1,4 @@
-﻿# ROADMAP FASE 2 — Plataforma quantitativa multiativos
+# ROADMAP FASE 2 — Plataforma quantitativa multiativos
 
 Atualizado em 13/12/2026. Escopos original (Etapas 9–31) e complementar (19 partes) integrados. Nenhuma implementação das Etapas 1–8 é descartada. HEAD inicial 7a669043; NO-GO econômico anterior preservado.
 
@@ -67,3 +67,9 @@ Informar URLs frontend/API/docs, autenticação segura, containers/health/PG/mig
 - 27 novos testes da Fase 2 aprovados; 48 regressões do simulador/protocolo aprovadas em cópia isolada; artefatos operacionais originais inalterados.
 - Benchmark equivalente sintético PG/DuckDB validado após corrigir fuso UTC; não compara MariaDB offline e não prova superioridade geral.
 - LIVE e paper operacional bloqueados; nenhum endpoint autenticado Binance, credencial financeira, ordem, conversão de BNB, push ou deploy externo.
+
+## Checkpoint atualizado — laboratório acessível, Fase 2 parcial
+
+A matriz atual por etapa está em [docs/phase2/CONTINUACAO.md](docs/phase2/CONTINUACAO.md), com entrega/evidência/pendência separadas. Relatório: [RELATORIO_EXECUTIVO_FASE_2.md](docs/phase2/RELATORIO_EXECUTIVO_FASE_2.md). Este checkpoint atualiza os números anteriores:33novos testes+86 regressões+138segurança aprovados;140 combinações visuais passaram;18 tabelas no restore de pesquisa;176 cenários+88 benchmarks concluídos;4reproduções exatas com bootstrap posterior descritivo. Nenhuma candidata aprovada. GO técnico restrito ao laboratório, NO-GO econômico/financeiro; a Fase 2 completa NÃO está homologada.
+
+URLs locais: http://127.0.0.1:5173 e http://127.0.0.1:8010. Credenciais em arquivo privado local, não neste documento. MariaDB original preservado/offline; migração real e integridade financeira original não verificadas. API/Frontend/PG mantidos ligados; LIVE/paper financeiro bloqueados. Todas as demais etapas continuam no roadmap, sem apagar implementações ou registros anteriores.

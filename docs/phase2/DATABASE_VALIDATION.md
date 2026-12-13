@@ -1,4 +1,4 @@
-﻿# DATABASE VALIDATION
+# DATABASE VALIDATION
 
 Resultado: GO técnico para fixtures isoladas; MIGRAÇÃO ORIGINAL NÃO EXECUTADA. Integridade financeira do MariaDB original permanece NÃO VERIFICADA nesta fase.
 
