@@ -102,7 +102,7 @@ def test_auth_required_and_no_operational_endpoints(monkeypatch, offline):
             assert (await client.get('/health', headers={'host':'evil.example'})).status_code == 400
     offline.run_until_complete(check())
     methods = [(r.path, r.methods) for r in app.routes if hasattr(r,'methods')]
-    assert all(not ({'POST','PUT','DELETE','PATCH'} & m) or path in {'/api/v1/auth/login','/api/v1/platform/start'} for path,m in methods)
+    assert all(not ({'POST','PUT','DELETE','PATCH'} & m) or path in {'/api/v1/auth/login','/api/v1/platform/start','/api/v1/auth/logout','/api/v1/auth/ws-ticket'} for path,m in methods)
 
 
 def test_log_timestamps_are_brasilia_and_raw_errors_never_exposed(tmp_path):

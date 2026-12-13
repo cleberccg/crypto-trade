@@ -1,26 +1,32 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
+export const simulatedDataEnabled = import.meta.env.VITE_SIMULATED_DATA === "1";
+const mockSections = ["/jobs", "/timeline", "/notifications", "/scheduler", "/research", "/scanner", "/dashboard/status", "/execution", "/execution-metrics", "/next-phase"];
+const apiPath = (path: string) => simulatedDataEnabled && mockSections.some(prefix => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`)) ? `/mock${path}` : path;
 const TOKEN_STORAGE_KEY = "dashboard_auth_token";
 const ROLE_STORAGE_KEY = "dashboard_auth_role";
 export const AUTH_REQUIRED_EVENT = "dashboard:auth-required";
 
-let token: string | null = localStorage.getItem(TOKEN_STORAGE_KEY);
-let role: string | null = localStorage.getItem(ROLE_STORAGE_KEY);
+// Invalidate legacy persistent sessions during migration.
+localStorage.removeItem(TOKEN_STORAGE_KEY);
+localStorage.removeItem(ROLE_STORAGE_KEY);
+let token: string | null = sessionStorage.getItem(TOKEN_STORAGE_KEY);
+let role: string | null = sessionStorage.getItem(ROLE_STORAGE_KEY);
 
 export const setToken = (newToken: string | null) => {
   token = newToken;
   if (newToken) {
-    localStorage.setItem(TOKEN_STORAGE_KEY, newToken);
+    sessionStorage.setItem(TOKEN_STORAGE_KEY, newToken);
   } else {
-    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
   }
 };
 
 export const setRole = (newRole: string | null) => {
   role = newRole;
   if (newRole) {
-    localStorage.setItem(ROLE_STORAGE_KEY, newRole);
+    sessionStorage.setItem(ROLE_STORAGE_KEY, newRole);
   } else {
-    localStorage.removeItem(ROLE_STORAGE_KEY);
+    sessionStorage.removeItem(ROLE_STORAGE_KEY);
   }
 };
 
@@ -45,7 +51,7 @@ export const getAuthHeaders = (): Record<string, string> => {
 };
 
 export async function apiGet<T>(path: string): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${API_BASE_URL}${apiPath(path)}`, {
     headers: token ? { Authorization: `Bearer ${token}` } : undefined
   });
   if (response.status === 401) {
@@ -54,11 +60,11 @@ export async function apiGet<T>(path: string): Promise<T> {
   if (!response.ok) {
     throw new Error(`Request failed: ${response.status}`);
   }
-  return response.json() as Promise<T>;
+  return response.status === 204 ? undefined as T : response.json() as Promise<T>;
 }
 
 export async function apiPost<T>(path: string, body: unknown): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${API_BASE_URL}${apiPath(path)}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -73,11 +79,11 @@ export async function apiPost<T>(path: string, body: unknown): Promise<T> {
     const errorBody = await response.json().catch(() => null);
     throw new Error(typeof errorBody?.detail === "string" ? errorBody.detail : `Request failed: ${response.status}`);
   }
-  return response.json() as Promise<T>;
+  return response.status === 204 ? undefined as T : response.json() as Promise<T>;
 }
 
 export async function apiPut<T>(path: string, body: unknown): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${API_BASE_URL}${apiPath(path)}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -91,20 +97,24 @@ export async function apiPut<T>(path: string, body: unknown): Promise<T> {
   if (!response.ok) {
     throw new Error(`Request failed: ${response.status}`);
   }
-  return response.json() as Promise<T>;
+  return response.status === 204 ? undefined as T : response.json() as Promise<T>;
 }
 
-export function wsUrl(path: string): string {
-  const base = API_BASE_URL.replace("http://", "ws://").replace("https://", "wss://");
-  return `${base}${path}`;
-}
-
-export function wsUrlWithAuth(path: string): string {
-  const baseUrl = wsUrl(path);
-  if (!token) {
-    return baseUrl;
+export async function logout(): Promise<void> {
+  try {
+    if (token) await apiPost<void>("/auth/logout", {});
+  } finally {
+    clearAuth();
   }
+}
 
-  const separator = baseUrl.includes("?") ? "&" : "?";
-  return `${baseUrl}${separator}token=${encodeURIComponent(token)}`;
+export async function openAuthenticatedSocket(path: string): Promise<WebSocket> {
+  const { ticket } = await apiPost<{ ticket: string }>("/auth/ws-ticket", { path });
+  const url = new URL(`${API_BASE_URL}${path}`, window.location.href);
+  url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+  const socket = new WebSocket(url.toString(), ["cryptotrade.v1", `ticket.${ticket}`]);
+  socket.addEventListener("close", event => {
+    if (event.code === 1008) handleUnauthorized();
+  });
+  return socket;
 }

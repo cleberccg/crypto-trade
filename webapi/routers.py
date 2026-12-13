@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import PlainTextResponse
 from sqlalchemy.orm import Session
 
@@ -13,7 +14,7 @@ from config.settings import settings
 from webapi.dependencies import get_db_session, require_operator_or_admin, require_user
 from webapi.schemas import LoginRequest, LoginResponse, PaginatedMeta, PaginatedResponse
 from webapi.schemas import NightRunnerHealthResponse
-from webapi.security import authenticate, create_access_token
+from webapi.security import login_response, accept_socket, socket_session_valid
 from webapi.services import (
     current_config_payload,
     get_execution_details,
@@ -43,20 +44,9 @@ router = APIRouter()
 NIGHT_HEARTBEAT_FILE = Path(__file__).resolve().parents[1] / "optimization" / "results" / "night_runner_heartbeat.json"
 
 
-def _empty_paginated(page: int, page_size: int) -> PaginatedResponse:
-    return PaginatedResponse(
-        meta=PaginatedMeta(page=page, page_size=page_size, total=0),
-        items=[],
-    )
-
-
 @router.post("/auth/login", response_model=LoginResponse, tags=["auth"])
-def login(payload: LoginRequest) -> LoginResponse:
-    user = authenticate(payload.username, payload.password)
-    if user is None:
-        raise HTTPException(status_code=401, detail="Invalid credentials")
-    token = create_access_token(user["username"], user["role"])
-    return LoginResponse(access_token=token, role=user["role"])
+def login(payload: LoginRequest, request: Request) -> LoginResponse:
+    return login_response(payload, request)
 
 
 @router.get("/dashboard", tags=["dashboard"])
@@ -324,42 +314,6 @@ def monitor_snapshot(
     return get_monitor_snapshot(session)
 
 
-@router.get("/jobs", response_model=PaginatedResponse, tags=["jobs"])
-def jobs_list(
-    page: int = Query(default=1, ge=1),
-    page_size: int = Query(default=30, ge=1, le=200),
-    _user: dict[str, str] = Depends(require_user),
-) -> PaginatedResponse:
-    return _empty_paginated(page, page_size)
-
-
-@router.get("/notifications", response_model=PaginatedResponse, tags=["notifications"])
-def notifications_list(
-    page: int = Query(default=1, ge=1),
-    page_size: int = Query(default=30, ge=1, le=200),
-    _user: dict[str, str] = Depends(require_user),
-) -> PaginatedResponse:
-    return _empty_paginated(page, page_size)
-
-
-@router.get("/research", response_model=PaginatedResponse, tags=["research"])
-def research_list(
-    page: int = Query(default=1, ge=1),
-    page_size: int = Query(default=30, ge=1, le=200),
-    _user: dict[str, str] = Depends(require_user),
-) -> PaginatedResponse:
-    return _empty_paginated(page, page_size)
-
-
-@router.get("/scanner", response_model=PaginatedResponse, tags=["scanner"])
-def scanner_list(
-    page: int = Query(default=1, ge=1),
-    page_size: int = Query(default=30, ge=1, le=200),
-    _user: dict[str, str] = Depends(require_user),
-) -> PaginatedResponse:
-    return _empty_paginated(page, page_size)
-
-
 @router.get("/observability", tags=["monitor"])
 def observability_snapshot(
     _user: dict[str, str] = Depends(require_user),
@@ -370,10 +324,14 @@ def observability_snapshot(
 
 @router.websocket("/ws/monitor")
 async def ws_monitor(websocket: WebSocket) -> None:
-    await websocket.accept()
+    token = await accept_socket(websocket)
+    if token is None:
+        return
     log_path = Path(settings.logging.log_dir) / "main.log"
     try:
         while True:
+            if not await socket_session_valid(websocket, token):
+                return
             lines = stream_tail_lines(log_path, limit=20)
             await websocket.send_json(
                 {
@@ -389,24 +347,15 @@ async def ws_monitor(websocket: WebSocket) -> None:
 
 @router.websocket("/ws/observability")
 async def ws_observability(websocket: WebSocket) -> None:
-    token = websocket.query_params.get("token")
-    if not token:
-        await websocket.close(code=1008)
+    token = await accept_socket(websocket)
+    if token is None:
         return
-
-    try:
-        from fastapi.security import HTTPAuthorizationCredentials
-        from webapi.security import get_current_user
-        get_current_user(HTTPAuthorizationCredentials(scheme="Bearer", credentials=token))
-    except HTTPException:
-        await websocket.close(code=1008)
-        return
-
-    await websocket.accept()
     session_scope = get_db_session()
     session = next(session_scope)
     try:
         while True:
+            if not await socket_session_valid(websocket, token):
+                return
             payload = get_observability_snapshot(session)
             await websocket.send_json(
                 {

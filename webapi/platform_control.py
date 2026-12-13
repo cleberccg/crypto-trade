@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import hmac
 import os
 import subprocess
 import threading
@@ -14,6 +16,7 @@ from dotenv import dotenv_values
 from audit_binance_spot_readonly import _load_project_env, _read_mysql_snapshot, _read_state, reconcile
 from exchange.binance_spot_readonly_audit import BinanceSpotReadOnlyAuditClient
 from webapi.live_monitor import ROOT, process_snapshot, read_log_activity
+from webapi.security import security
 
 UTC = timezone.utc
 # 2026-11-02: authorized external allocation of 0.00000946 BNB ETH sale fee
@@ -58,10 +61,23 @@ class PlatformController:
         self.starting_until = {}
         self.receipt = self.root / 'optimization/results/platform_last_audit.json'
 
+    def _configuration_digest(self):
+        paths = [self.root / '.env', self.root / 'main.py', self.root / 'scripts/run_platform_component.ps1']
+        for directory in ('config', 'execution', 'exchange', 'risk', 'strategies'):
+            paths.extend(sorted((self.root / directory).glob('*.py')))
+        paths.append(self.root / 'research/external_strategy_replication_strategies.py')
+        value = hashlib.sha256()
+        for path in paths:
+            value.update(str(path.relative_to(self.root)).encode())
+            value.update(path.read_bytes())
+        return security().digest(value.hexdigest())
+
     def status(self):
         processes = process_snapshot(self.root)
         activity = read_log_activity(self.root/'logs/application.log', processes, datetime.now(UTC))
         return {'processes': processes, 'starting': {key: monotonic() < value for key,value in self.starting_until.items()},
+                'process_control_enabled': os.getenv('API_ENABLE_PROCESS_CONTROL', '0') == '1',
+                'configuration_digest': self._configuration_digest(),
                 'daemon_activity_at': activity['daemon_at'],
                 'worker_command': 'C:\\Python313\\python.exe main.py live --strategy-name Sma200RegimeGated --strategy-version v1 --symbol BNB/USDT --timeframe 4h --poll-seconds 15 --bootstrap-bars 1500 --bootstrap-replay-bars 350 --enable-real-orders'}
 
@@ -104,24 +120,32 @@ class PlatformController:
         temporary.replace(self.receipt)
         return {'decision':'LIBERADO', 'at': report['audited_to_utc']}
 
-    def _launch(self, component):
+    def _launch(self, component, configuration_digest):
         # Remove .env overrides from the child only. The original bot loads its own existing .env.
-        env = os.environ.copy()
         protected = {'PATH','SYSTEMROOT','COMSPEC','TEMP','TMP','USERPROFILE','HOME'}
-        for key in dotenv_values(self.root/'.env', interpolate=False):
-            if key.upper() not in protected:
-                env.pop(key, None)
+        env = {key: value for key, value in os.environ.items() if key.upper() in protected}
+        env_hash = hashlib.sha256((self.root / '.env').read_bytes()).hexdigest()
+        if not hmac.compare_digest(configuration_digest, self._configuration_digest()):
+            raise PlatformStartError('Configuração mudou após auditoria; início bloqueado.')
         process = subprocess.Popen(['powershell.exe','-NoProfile','-NoExit','-ExecutionPolicy','Bypass',
-                                    '-File',str(self.root/'scripts/run_platform_component.ps1'),'-Component',component],
+                                    '-File',str(self.root/'scripts/run_platform_component.ps1'),'-Component',component,
+                                    '-ApprovedEnvSha256',env_hash],
                                    cwd=self.root, env=env, creationflags=subprocess.CREATE_NEW_CONSOLE)
         return process.pid
 
-    def start(self, component, confirm_real_orders=False):
+    def start(self, component, confirm_real_orders=False, configuration_digest=None, *, authorize=None):
+        if os.getenv('API_ENABLE_PROCESS_CONTROL', '0') != '1':
+            raise PlatformStartError('Controle de processos desabilitado; habilitação exige implantação aprovada.')
         if component not in {'worker','daemon'}:
             raise PlatformStartError('Componente não permitido.')
         if component == 'worker' and confirm_real_orders is not True:
             raise PlatformStartError('Confirme explicitamente o início LIVE com ordens reais.')
         with self.lock:
+            if authorize is not None:
+                authorize()
+            current_digest = self._configuration_digest()
+            if not configuration_digest or not hmac.compare_digest(configuration_digest, current_digest):
+                raise PlatformStartError('Configuração diverge da configuração autorizada; atualize e revise antes de iniciar.')
             processes = process_snapshot(self.root)
             if len(processes[component]) > 1:
                 raise PlatformStartError('Há processos duplicados; nenhum serviço foi iniciado.')
@@ -145,7 +169,11 @@ class PlatformController:
                     raise PlatformStartError('Auditoria indisponível; início LIVE bloqueado. Nenhum detalhe sensível foi exibido.') from None
                 if process_snapshot(self.root)['worker']:
                     raise PlatformStartError('Um worker foi iniciado durante a auditoria; não foi criado outro.')
-            shell_pid=self._launch(component)
+            if not hmac.compare_digest(current_digest, self._configuration_digest()):
+                raise PlatformStartError('Configuração mudou durante auditoria; início bloqueado.')
+            if authorize is not None:
+                authorize()
+            shell_pid=self._launch(component, current_digest)
             self.starting_until[component]=monotonic()+60
             return {'status':'starting','component':component,'shell_pid':shell_pid,'audit':audit}
 

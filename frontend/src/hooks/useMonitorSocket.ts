@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { wsUrl } from "../api/client";
+import { openAuthenticatedSocket } from "../api/client";
 
 export interface MonitorTick {
   event: string;
@@ -17,21 +17,24 @@ export function useMonitorSocket(enabled: boolean) {
       return;
     }
 
-    const socket = new WebSocket(wsUrl("/ws/monitor"));
+    let socket: WebSocket | undefined;
+    let cancelled = false;
+    void openAuthenticatedSocket("/ws/monitor").then(connection => {
+      if (cancelled) { connection.close(); return; }
+      socket = connection;
 
-    socket.onopen = () => setConnected(true);
-    socket.onclose = () => setConnected(false);
-    socket.onmessage = (event) => {
-      try {
-        setData(JSON.parse(event.data) as MonitorTick);
-      } catch {
-        // Ignora mensagens malformadas.
-      }
-    };
+      socket.onopen = () => setConnected(true);
+      socket.onclose = () => setConnected(false);
+      socket.onmessage = (event) => {
+        try {
+          setData(JSON.parse(event.data) as MonitorTick);
+        } catch {
+          // Ignora mensagens malformadas.
+        }
+      };
 
-    return () => {
-      socket.close();
-    };
+    }).catch(() => setConnected(false));
+    return () => { cancelled = true; socket?.close(); };
   }, [enabled]);
 
   return { data, connected };

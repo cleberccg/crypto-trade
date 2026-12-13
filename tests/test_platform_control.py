@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import json
 from datetime import datetime,timezone
 from pathlib import Path
@@ -13,6 +13,8 @@ from webapi.security import create_access_token
 @pytest.fixture
 def controller(tmp_path,monkeypatch):
     ctrl=platform.PlatformController(tmp_path)
+    monkeypatch.setenv('API_ENABLE_PROCESS_CONTROL','1')
+    monkeypatch.setattr(ctrl,'_configuration_digest',lambda:'digest')
     states={'worker':[],'daemon':[{'pid':17832,'started_at':datetime.now(timezone.utc).isoformat()}]}
     monkeypatch.setattr(platform,'process_snapshot',lambda root:states)
     monkeypatch.setattr(platform,'read_log_activity',lambda *a:{'daemon_at':datetime.now(timezone.utc).isoformat()})
@@ -24,17 +26,17 @@ def test_existing_worker_is_never_duplicated(controller,monkeypatch):
     states['worker']=[{'pid':80848}]
     monkeypatch.setattr(ctrl,'_launch',lambda *a:pytest.fail('duplicate launch'))
     monkeypatch.setattr(ctrl,'_audit',lambda:pytest.fail('unnecessary audit'))
-    assert ctrl.start('worker',True)['status']=='already_running'
+    assert ctrl.start('worker',True, configuration_digest='digest')['status']=='already_running'
 
 
 def test_live_requires_confirmation_and_daemon(controller,monkeypatch):
     ctrl,states=controller
     monkeypatch.setattr(ctrl,'_launch',lambda *a:pytest.fail('unsafe launch'))
     with pytest.raises(platform.PlatformStartError,match='Confirme'):
-        ctrl.start('worker',False)
+        ctrl.start('worker',False, configuration_digest='digest')
     states['daemon']=[]
     with pytest.raises(platform.PlatformStartError,match='daemon'):
-        ctrl.start('worker',True)
+        ctrl.start('worker',True, configuration_digest='digest')
 
 
 def test_audit_failure_never_launches_live(controller,monkeypatch):
@@ -43,19 +45,19 @@ def test_audit_failure_never_launches_live(controller,monkeypatch):
     monkeypatch.setattr(ctrl,'_audit',fail)
     monkeypatch.setattr(ctrl,'_launch',lambda *a:pytest.fail('must not launch after blocked audit'))
     with pytest.raises(platform.PlatformStartError,match='BLOQUEADA'):
-        ctrl.start('worker',True)
+        ctrl.start('worker',True, configuration_digest='digest')
 
 
 def test_success_audits_before_launch_and_blocks_repeated_click(controller,monkeypatch):
     ctrl,_=controller
     calls=[]
     def audit():calls.append('audit');return {'decision':'LIBERADO'}
-    def launch(component):calls.append(component);return 999
+    def launch(component,digest):calls.append(component);return 999
     monkeypatch.setattr(ctrl,'_audit',audit)
     monkeypatch.setattr(ctrl,'_launch',launch)
-    assert ctrl.start('worker',True)['shell_pid']==999
+    assert ctrl.start('worker',True, configuration_digest='digest')['shell_pid']==999
     assert calls==['audit','worker']
-    assert ctrl.start('worker',True)['status']=='starting'
+    assert ctrl.start('worker',True, configuration_digest='digest')['status']=='starting'
     assert calls==['audit','worker']
 
 
@@ -64,35 +66,35 @@ def test_daemon_can_start_without_starting_trades(controller,monkeypatch):
     states['daemon']=[]
     calls=[]
     monkeypatch.setattr(ctrl,'_audit',lambda:pytest.fail('daemon must not access private audit'))
-    monkeypatch.setattr(ctrl,'_launch',lambda part:calls.append(part) or 123)
-    assert ctrl.start('daemon')['status']=='starting'
+    monkeypatch.setattr(ctrl,'_launch',lambda part,*_:calls.append(part) or 123)
+    assert ctrl.start('daemon', configuration_digest='digest')['status']=='starting'
     assert calls==['daemon']
 
 
 def test_duplicate_or_stale_daemon_blocks_live(controller,monkeypatch):
     ctrl,states=controller
     states['daemon']=[{'pid':1},{'pid':2}]
-    with pytest.raises(platform.PlatformStartError):ctrl.start('worker',True)
+    with pytest.raises(platform.PlatformStartError):ctrl.start('worker',True, configuration_digest='digest')
     states['daemon']=[{'pid':1}]
     monkeypatch.setattr(platform,'read_log_activity',lambda *a:{'daemon_at':None})
-    with pytest.raises(platform.PlatformStartError,match='atividade'):ctrl.start('worker',True)
+    with pytest.raises(platform.PlatformStartError,match='atividade'):ctrl.start('worker',True, configuration_digest='digest')
 
 
 def test_start_endpoint_is_protected_by_role_origin_and_component(monkeypatch):
     app=create_app(read_only=True)
     calls=[]
-    monkeypatch.setattr(platform.controller,'start',lambda *args:calls.append(args) or {'status':'starting'})
+    monkeypatch.setattr(platform.controller,'start',lambda *args,**kwargs:calls.append(args) or {'status':'starting'})
     with TestClient(app) as client:
         viewer={'Authorization':'Bearer '+create_access_token('viewer','read-only')}
         operator={'Authorization':'Bearer '+create_access_token('admin','administrator')}
-        body={'component':'worker','confirm_real_orders':True}
+        body={'component':'worker','confirm_real_orders':True,'configuration_digest':'digest'}
         assert client.post('/api/v1/platform/start',json=body).status_code==401
-        assert client.post('/api/v1/platform/start',json=body,headers=viewer).status_code==401
+        assert client.post('/api/v1/platform/start',json=body,headers=viewer).status_code==403
         assert client.post('/api/v1/platform/start',json=body,headers={**operator,'Origin':'https://evil.example'}).status_code==403
         assert client.post('/api/v1/platform/start',json={'component':'shell'},headers=operator).status_code==422
         assert calls==[]
         assert client.post('/api/v1/platform/start',json=body,headers=operator).status_code==200
-        assert calls==[('worker',True)]
+        assert calls==[('worker',True,'digest')]
 
 
 def test_audit_history_is_windowed_and_deduplicated():
@@ -166,8 +168,11 @@ def test_child_environment_does_not_inherit_project_overrides(tmp_path,monkeypat
     def popen(args,**kwargs):
         calls.append((args,kwargs));return type('Process',(),{'pid':123})()
     monkeypatch.setattr(platform.subprocess,'Popen',popen)
-    assert ctrl._launch('daemon')==123
+    (tmp_path/'.env').write_text('SYNTHETIC=1')
+    monkeypatch.setattr(ctrl,'_configuration_digest',lambda:'digest')
+    assert ctrl._launch('daemon','digest')==123
     args,kwargs=calls[0]
-    assert args[-1]=='daemon'
+    assert args[args.index('-Component')+1]=='daemon'
+    assert '-ApprovedEnvSha256' in args
     assert all(key not in kwargs['env'] for key in ['MODE','BINANCE_TESTNET','DATABASE_URL'])
     assert kwargs['creationflags']==platform.subprocess.CREATE_NEW_CONSOLE

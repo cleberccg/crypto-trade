@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { wsUrlWithAuth } from "../api/client";
+import { openAuthenticatedSocket } from "../api/client";
 
 export interface ObservabilityTick {
   event: string;
@@ -45,21 +45,24 @@ export function useObservabilitySocket(enabled: boolean) {
       return;
     }
 
-    const socket = new WebSocket(wsUrlWithAuth("/ws/observability"));
+    let socket: WebSocket | undefined;
+    let cancelled = false;
+    void openAuthenticatedSocket("/ws/observability").then(connection => {
+      if (cancelled) { connection.close(); return; }
+      socket = connection;
 
-    socket.onopen = () => setConnected(true);
-    socket.onclose = () => setConnected(false);
-    socket.onmessage = (event) => {
-      try {
-        setData(JSON.parse(event.data) as ObservabilityTick);
-      } catch {
-        // Ignora payloads malformados.
-      }
-    };
+      socket.onopen = () => setConnected(true);
+      socket.onclose = () => setConnected(false);
+      socket.onmessage = (event) => {
+        try {
+          setData(JSON.parse(event.data) as ObservabilityTick);
+        } catch {
+          // Ignora payloads malformados.
+        }
+      };
 
-    return () => {
-      socket.close();
-    };
+    }).catch(() => setConnected(false));
+    return () => { cancelled = true; socket?.close(); };
   }, [enabled]);
 
   return { data, connected };

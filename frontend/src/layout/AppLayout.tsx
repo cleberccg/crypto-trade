@@ -1,7 +1,7 @@
 import { Button, Stack, Box, Chip, Divider, Drawer, List, ListItemButton, ListItemText, Toolbar, Typography } from "@mui/material";
 import { Link, Outlet, useLocation } from "react-router-dom";
 
-import { clearAuth, getRole } from "../api/client";
+import { logout, getRole, simulatedDataEnabled } from "../api/client";
 
 const drawerWidth = 280;
 
@@ -53,7 +53,7 @@ export function AppLayout() {
           <Stack component="nav" direction="row" spacing={1} flexWrap="wrap">
             <Button component={Link} to="/" variant={location.pathname==="/"?"contained":"text"}>Visão geral</Button>
             <Button component={Link} to="/trades" variant={location.pathname==="/trades"?"contained":"text"}>Operações</Button>
-            <Button onClick={()=>{clearAuth();window.location.assign("/");}}>Sair</Button>
+            <Button onClick={async()=>{try { await logout(); } finally { window.location.assign("/"); }}}>Sair</Button>
           </Stack>
           <Chip size="small" label="Monitoramento · ordens apenas após confirmação" color="warning" variant="outlined"/>
         </Stack>
@@ -86,7 +86,9 @@ export function AppLayout() {
               Trading Control Center
             </Typography>
             <Box sx={{ mt: 0.6 }}>
-              <Chip size="small" label="Admin" color={role === "administrator" ? "primary" : "default"} />
+              <Chip size="small" label={role} color={role === "administrator" ? "primary" : "default"} />
+              {simulatedDataEnabled && <Chip size="small" color="warning" label="Seções de demonstração: dados SIMULADOS" />}
+              <Button onClick={async()=>{try { await logout(); } finally { window.location.assign("/"); }}}>Sair</Button>
             </Box>
           </Box>
         </Toolbar>

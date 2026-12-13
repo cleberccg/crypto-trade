@@ -4,12 +4,11 @@ import asyncio
 from datetime import datetime, timezone
 from typing import Any
 
-import jwt
 from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
 
 from webapi.dependencies import require_user
-from webapi.security import JWT_ALGORITHM, JWT_SECRET
+from webapi.security import accept_socket, socket_session_valid
 from webapi.mock_services import (
     execution_timeline_snapshot,
     job_detail,
@@ -270,26 +269,15 @@ def get_next_phase_activation_plan(_user: dict[str, str] = Depends(require_user)
     return activation_plan_snapshot()
 
 
-def _authorize_ws_token(token: str | None) -> bool:
-    if not token:
-        return False
-    try:
-        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
-    except jwt.InvalidTokenError:
-        return False
-    return payload.get("sub") == "admin" and payload.get("role") == "administrator"
-
-
 @router.websocket("/ws/timeline")
 async def ws_timeline(websocket: WebSocket) -> None:
-    token = websocket.query_params.get("token")
-    if not _authorize_ws_token(token):
-        await websocket.close(code=1008)
+    token = await accept_socket(websocket)
+    if token is None:
         return
-
-    await websocket.accept()
     try:
         while True:
+            if not await socket_session_valid(websocket, token):
+                return
             await websocket.send_json(
                 {
                     "event": "timeline_tick",
@@ -304,14 +292,13 @@ async def ws_timeline(websocket: WebSocket) -> None:
 
 @router.websocket("/ws/notifications")
 async def ws_notifications(websocket: WebSocket) -> None:
-    token = websocket.query_params.get("token")
-    if not _authorize_ws_token(token):
-        await websocket.close(code=1008)
+    token = await accept_socket(websocket)
+    if token is None:
         return
-
-    await websocket.accept()
     try:
         while True:
+            if not await socket_session_valid(websocket, token):
+                return
             await websocket.send_json(
                 {
                     "event": "notifications_tick",
@@ -326,14 +313,13 @@ async def ws_notifications(websocket: WebSocket) -> None:
 
 @router.websocket("/ws/scheduler")
 async def ws_scheduler(websocket: WebSocket) -> None:
-    token = websocket.query_params.get("token")
-    if not _authorize_ws_token(token):
-        await websocket.close(code=1008)
+    token = await accept_socket(websocket)
+    if token is None:
         return
-
-    await websocket.accept()
     try:
         while True:
+            if not await socket_session_valid(websocket, token):
+                return
             await websocket.send_json(
                 {
                     "event": "scheduler_tick",

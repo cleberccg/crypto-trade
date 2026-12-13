@@ -9,16 +9,20 @@ interface PlatformStatus {
   starting:Partial<Record<"worker"|"daemon",boolean>>;
   daemon_activity_at:string|null;
   worker_command:string;
+  configuration_digest:string;
+  process_control_enabled:boolean;
 }
 export function PlatformControls(){
   const role=getRole();
-  const permitted=role==="administrator"||role==="operator";
+  const rolePermitted=role==="administrator"||role==="operator";
   const cache=useQueryClient();
   const [confirmOpen,setConfirmOpen]=useState(false);
   const [confirmed,setConfirmed]=useState(false);
+  const [approvedDigest,setApprovedDigest]=useState("");
   const [message,setMessage]=useState("");
   const status=useQuery({queryKey:["platform-status"],queryFn:()=>apiGet<PlatformStatus>("/platform/status"),refetchInterval:5000});
-  const start=useMutation({mutationFn:(component:"worker"|"daemon")=>apiPost<{status:string;component:string}>("/platform/start",{component,confirm_real_orders:component==="worker"&&confirmed}),onSuccess:(response)=>{
+  const permitted=rolePermitted && status.data?.process_control_enabled === true;
+  const start=useMutation({mutationFn:(component:"worker"|"daemon")=>apiPost<{status:string;component:string}>("/platform/start",{component,confirm_real_orders:component==="worker"&&confirmed,configuration_digest:component==="worker"?approvedDigest:status.data?.configuration_digest}),onSuccess:(response)=>{
     setMessage(response.status==="already_running"?"O serviço já está em execução; nenhuma duplicata foi criada.":"Solicitação aceita. Aguarde a inicialização e acompanhe o PID e a atividade abaixo.");
     setConfirmOpen(false);setConfirmed(false);
     cache.invalidateQueries({queryKey:["platform-status"]});cache.invalidateQueries({queryKey:["live-dashboard"]});
@@ -33,7 +37,7 @@ export function PlatformControls(){
       <Box><Typography variant="h6">Retomar a plataforma</Typography><Typography variant="body2" color="text.secondary">Após reiniciar o computador: inicie os candles, aguarde a atividade do daemon e então inicie o LIVE.</Typography><Typography variant="caption" color="text.secondary">Abrir o painel não inicia negociações. Cada serviço abre sua própria janela PowerShell.</Typography></Box>
       <Stack direction={{xs:"column",sm:"row"}} gap={1}>
         {running("daemon") ? <Chip color="success" variant="outlined" label={`Candles ativos · PID ${daemon.map(p=>p.pid).join(", ")}`} /> : <Button startIcon={<PlayArrowRounded/>} variant="outlined" disabled={disabled("daemon")} onClick={()=>{setMessage("");start.mutate("daemon");}}>{status.data?.starting.daemon?"Candles iniciando…":"Iniciar download de candles"}</Button>}
-        {running("worker") ? <Chip color="success" variant="outlined" label={`LIVE ativo · PID ${worker.map(p=>p.pid).join(", ")}`} /> : <Button startIcon={<PlayArrowRounded/>} color="warning" variant="contained" disabled={disabled("worker")||daemon.length!==1||!daemonRecent} onClick={()=>{setConfirmed(false);start.reset();setConfirmOpen(true);}}>{status.data?.starting.worker?"LIVE iniciando…":"Iniciar worker LIVE"}</Button>}
+        {running("worker") ? <Chip color="success" variant="outlined" label={`LIVE ativo · PID ${worker.map(p=>p.pid).join(", ")}`} /> : <Button startIcon={<PlayArrowRounded/>} color="warning" variant="contained" disabled={disabled("worker")||daemon.length!==1||!daemonRecent} onClick={()=>{setApprovedDigest(status.data?.configuration_digest ?? "");setConfirmed(false);start.reset();setConfirmOpen(true);}}>{status.data?.starting.worker?"LIVE iniciando…":"Iniciar worker LIVE"}</Button>}
       </Stack>
     </Stack>
     {running("worker")&&running("daemon")&&<Typography variant="body2" color="success.main" sx={{mt:2}}>A plataforma já está em execução. Não é necessário iniciar os serviços novamente.</Typography>}

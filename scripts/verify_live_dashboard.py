@@ -60,8 +60,10 @@ with tempfile.TemporaryDirectory(prefix='crypto-dashboard-browser-') as profile:
             wait_text('Acesso ao Dashboard')
             time.sleep(.6)
             # Submit the existing UI; never log the expression, password, token, storage or headers.
-            username='admin'
-            password=config.get('API_PASSWORD') or 'admin'
+            import getpass
+            username=input('Dashboard username: ').strip()
+            password=getpass.getpass('Dashboard password: ')
+            if not username or not password: raise RuntimeError('Explicit dashboard credentials required')
             js("(()=>{const inputs=[...document.querySelectorAll('input')];const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;set.call(inputs[0],"+json.dumps(username)+");inputs[0].dispatchEvent(new Event('input',{bubbles:true}));set.call(inputs[1],"+json.dumps(password)+");inputs[1].dispatchEvent(new Event('input',{bubbles:true}));})()")
             time.sleep(.4)
             js("[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Entrar')).click()")

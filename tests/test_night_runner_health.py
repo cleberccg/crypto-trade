@@ -9,9 +9,7 @@ from fastapi.testclient import TestClient
 
 def test_night_runner_health_endpoint_reads_heartbeat(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("API_USER", "admin")
-    monkeypatch.setenv("API_PASSWORD", "admin")
     monkeypatch.setenv("API_ROLE", "administrator")
-    monkeypatch.setenv("API_JWT_SECRET", "this-is-a-test-jwt-secret-32-plus")
 
     from webapi.app import create_app
 
@@ -32,8 +30,8 @@ def test_night_runner_health_endpoint_reads_heartbeat(tmp_path, monkeypatch) -> 
     }
     heartbeat_path.write_text(json.dumps(payload), encoding="utf-8")
 
-    client = TestClient(create_app())
-    login = client.post("/api/v1/auth/login", json={"username": "admin", "password": "admin"})
+    client = TestClient(create_app(read_only=False))
+    login = client.post("/api/v1/auth/login", json={"username": "admin", "password": "Synthetic-only-password-2026!"})
     assert login.status_code == 200
     token = login.json()["access_token"]
 
@@ -43,5 +41,5 @@ def test_night_runner_health_endpoint_reads_heartbeat(tmp_path, monkeypatch) -> 
     )
     assert response.status_code == 200
     data = response.json()
-    assert data["status"] in {"Running", "Idle", "Blocked", "Recovering", "Completed"}
+    assert data["status"] == payload["state"]
     assert data["execution_id"] == "exec-health-001"

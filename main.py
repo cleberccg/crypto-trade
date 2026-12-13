@@ -626,7 +626,7 @@ def _parse_args() -> argparse.Namespace:
 
     # --- api ---
     api = subparsers.add_parser("api", help="Run the FastAPI dashboard backend.")
-    api.add_argument("--host", default="0.0.0.0")
+    api.add_argument("--host", default=None, help="API bind host (default: loopback; external requires explicit opt-in).")
     api.add_argument("--port", type=int, default=8000)
     api.add_argument("--reload", action="store_true")
 
@@ -1642,8 +1642,9 @@ _COMMANDS = {
 
 def cmd_api(args: argparse.Namespace) -> None:
     import uvicorn
-
-    uvicorn.run("webapi.app:app", host=args.host, port=args.port, reload=args.reload)
+    from webapi.__main__ import bind_host
+    uvicorn.run("webapi.app:app", host=bind_host(args.host), port=args.port, reload=args.reload,
+                proxy_headers=False, access_log=False)
 
 
 def _run_validation_for_execution(
@@ -3525,8 +3526,9 @@ _COMMANDS = {
 
 def cmd_api(args: argparse.Namespace) -> None:
     import uvicorn
-
-    uvicorn.run("webapi.app:app", host=args.host, port=args.port, reload=args.reload)
+    from webapi.__main__ import bind_host
+    uvicorn.run("webapi.app:app", host=bind_host(args.host), port=args.port, reload=args.reload,
+                proxy_headers=False, access_log=False)
 
 
 def _run_validation_for_execution(

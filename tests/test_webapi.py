@@ -102,13 +102,9 @@ def _seed_minimum_data(db: DatabaseConnection) -> str:
 
 def test_webapi_admin_only_and_backtest_detail(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setenv("API_USER", "admin")
-    monkeypatch.setenv("API_PASSWORD", "admin")
     monkeypatch.setenv("API_ROLE", "administrator")
     monkeypatch.setenv("API_OPERATOR_USER", "operator")
-    monkeypatch.setenv("API_OPERATOR_PASSWORD", "operator")
     monkeypatch.setenv("API_VIEWER_USER", "viewer")
-    monkeypatch.setenv("API_VIEWER_PASSWORD", "viewer")
-    monkeypatch.setenv("API_JWT_SECRET", "this-is-a-test-jwt-secret-32-plus")
     monkeypatch.setenv("MODE", "paper")
     monkeypatch.setenv("DEFAULT_SYMBOL", "BTC/USDT")
     monkeypatch.setenv("DEFAULT_TIMEFRAME", "5m")
@@ -125,11 +121,11 @@ def test_webapi_admin_only_and_backtest_detail(tmp_path: Path, monkeypatch) -> N
 
         from webapi.app import create_app
 
-        client = TestClient(create_app())
+        client = TestClient(create_app(read_only=False))
 
-        for removed_user in ("viewer", "operator"):
+        for removed_user in ("removed-viewer", "removed-operator"):
             assert client.post("/api/v1/auth/login", json={"username":removed_user,"password":removed_user}).status_code == 401
-        login_admin = client.post("/api/v1/auth/login", json={"username":"admin","password":"admin"})
+        login_admin = client.post("/api/v1/auth/login", json={"username":"admin","password":"Synthetic-only-password-2026!"})
         assert login_admin.status_code == 200
         assert login_admin.json()["role"] == "administrator"
         viewer_token = login_admin.json()["access_token"]
@@ -146,7 +142,9 @@ def test_webapi_admin_only_and_backtest_detail(tmp_path: Path, monkeypatch) -> N
         assert "recent_sessions" in observability_payload
         assert "host" in observability_payload
 
-        with client.websocket_connect(f"/api/v1/ws/observability?token={viewer_token}") as websocket:
+        origin = "http://localhost:5173"
+        ticket = client.post("/api/v1/auth/ws-ticket", json={"path":"/ws/observability"}, headers={**viewer_headers,"Origin":origin}).json()["ticket"]
+        with client.websocket_connect("/api/v1/ws/observability", headers={"Origin":origin}, subprotocols=["cryptotrade.v1","ticket."+ticket]) as websocket:
             tick = websocket.receive_json()
             assert tick["event"] == "observability_tick"
             assert "snapshot" in tick

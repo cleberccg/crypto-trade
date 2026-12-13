@@ -1,22 +1,19 @@
 """Authenticated read-only routes mounted by the existing API monitor mode."""
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.encoders import jsonable_encoder
 
 from webapi.live_monitor import reader
 from webapi.schemas import LoginRequest, LoginResponse
-from webapi.security import authenticate, create_access_token, get_current_user
+from webapi.security import get_current_user, login_response, require_origin
 
 router = APIRouter()
 
 
 @router.post('/auth/login', response_model=LoginResponse)
-def login(payload: LoginRequest):
-    user = authenticate(payload.username, payload.password)
-    if user is None:
-        raise HTTPException(401, 'Credenciais inválidas')
-    return LoginResponse(access_token=create_access_token(user['username'], user['role']), role=user['role'])
+def login(payload: LoginRequest, request: Request):
+    return login_response(payload, request)
 
 
 @router.get('/dashboard')
@@ -78,12 +75,13 @@ from pydantic import BaseModel, StrictBool
 from typing import Literal
 from fastapi import Request
 from webapi.platform_control import controller, PlatformStartError
-from webapi.security import require_roles
+from webapi.security import require_roles, bearer_scheme
 
 
 class PlatformStartRequest(BaseModel):
     component: Literal['worker', 'daemon']
     confirm_real_orders: StrictBool = False
+    configuration_digest: str
 
 
 @router.get('/platform/status')
@@ -93,12 +91,17 @@ def platform_status(_user=Depends(get_current_user)):
 
 @router.post('/platform/start')
 def platform_start(payload: PlatformStartRequest, request: Request,
-                   _user=Depends(require_roles('operator','administrator'))):
-    origin=request.headers.get('origin')
-    if origin and origin not in {'http://127.0.0.1:5173','http://localhost:5173'}:
-        raise HTTPException(403,'Origem não permitida.')
+                   _user=Depends(require_roles('operator','administrator')),
+                   credentials=Depends(bearer_scheme)):
+    require_origin(request.headers.get('origin'))
+    def authorize():
+        user = get_current_user(credentials)
+        if user['role'] not in {'operator', 'administrator'}:
+            raise HTTPException(403, 'Insufficient role permissions')
     try:
-        return controller.start(payload.component,payload.confirm_real_orders)
+        return controller.start(payload.component, payload.confirm_real_orders, payload.configuration_digest, authorize=authorize)
+    except HTTPException:
+        raise
     except PlatformStartError as exc:
         raise HTTPException(409,str(exc)) from None
     except Exception:

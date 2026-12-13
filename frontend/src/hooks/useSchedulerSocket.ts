@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { wsUrlWithAuth } from "../api/client";
+import { openAuthenticatedSocket } from "../api/client";
 
 export interface SchedulerTick {
   event: string;
@@ -17,18 +17,23 @@ export function useSchedulerSocket(enabled: boolean) {
       return;
     }
 
-    const socket = new WebSocket(wsUrlWithAuth("/ws/scheduler"));
-    socket.onopen = () => setConnected(true);
-    socket.onclose = () => setConnected(false);
-    socket.onmessage = (event) => {
-      try {
-        setData(JSON.parse(event.data) as SchedulerTick);
-      } catch {
-        // Ignora payloads malformados.
-      }
-    };
+    let socket: WebSocket | undefined;
+    let cancelled = false;
+    void openAuthenticatedSocket("/mock/ws/scheduler").then(connection => {
+      if (cancelled) { connection.close(); return; }
+      socket = connection;
+      socket.onopen = () => setConnected(true);
+      socket.onclose = () => setConnected(false);
+      socket.onmessage = (event) => {
+        try {
+          setData(JSON.parse(event.data) as SchedulerTick);
+        } catch {
+          // Ignora payloads malformados.
+        }
+      };
 
-    return () => socket.close();
+    }).catch(() => setConnected(false));
+    return () => { cancelled = true; socket?.close(); };
   }, [enabled]);
 
   return { data, connected };

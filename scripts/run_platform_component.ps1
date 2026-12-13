@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory=$true)][ValidateSet('worker','daemon')][string]$Component, [string]$StartupHoldFile='')
+﻿param([Parameter(Mandatory=$true)][ValidateSet('worker','daemon')][string]$Component, [string]$StartupHoldFile='', [string]$ApprovedEnvSha256='')
 $ErrorActionPreference='Stop'
 $platformRoot=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location $platformRoot
@@ -13,6 +13,10 @@ try {
     $existing=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^python(w)?\.exe$' -and $_.CommandLine -match ('main\.py\s+'+$subcommand+'(\s|$)') })
     if ($existing.Count) { throw 'An existing process was found; no duplicate launched.' }
     if($Component -eq 'worker') {
+        if ($ApprovedEnvSha256 -notmatch '^[a-fA-F0-9]{64}$' -or
+            (Get-FileHash -LiteralPath (Join-Path $platformRoot '.env') -Algorithm SHA256).Hash -ne $ApprovedEnvSha256) {
+            throw 'Missing or changed audited environment; LIVE startup blocked.'
+        }
         $holdArguments = @()
         if ($StartupHoldFile) { $holdArguments = @('--startup-hold-file',$StartupHoldFile) }
         & 'C:\Python313\python.exe' main.py live --strategy-name Sma200RegimeGated --strategy-version v1 --symbol BNB/USDT --timeframe 4h --poll-seconds 15 --bootstrap-bars 1500 --bootstrap-replay-bars 350 --enable-real-orders @holdArguments

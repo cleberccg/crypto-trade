@@ -22,7 +22,7 @@ $Command
     Write-Host "$Part external PowerShell PID $($dashboardProcess.Id); localhost:$Port."
 }
 if ($Component -in @('All','Backend')) {
-    Start-DashboardPart 'Backend' 8000 "`$env:API_DASHBOARD_READONLY='1'; & 'C:\Python313\python.exe' -B -m uvicorn webapi.app:app --host 127.0.0.1 --port 8000 --no-access-log"
+    Start-DashboardPart 'Backend' 8000 "`$env:API_DASHBOARD_READONLY='1'; & 'C:\Python313\python.exe' -B -m uvicorn webapi.app:app --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers"
 }
 if ($Component -in @('All','Frontend')) {
     Start-DashboardPart 'Frontend' 5173 "Set-Location '$dashboardRoot\frontend'; `$env:VITE_LIVE_MONITOR_ONLY='1'; & npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort"
