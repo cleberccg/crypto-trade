@@ -1,0 +1,521 @@
+﻿{
+  "segments": 6,
+  "samples": 3485,
+  "from": "2026-12-13T21:57:05.557913+00:00",
+  "to": "2026-12-13T22:03:03.353962+00:00",
+  "taker": [
+    {
+      "pair": "BTCFDUSD",
+      "hypothesis": "reversal",
+      "size": 5,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BTCFDUSD",
+      "hypothesis": "reversal",
+      "size": 10,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BTCFDUSD",
+      "hypothesis": "reversal",
+      "size": 15,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BTCFDUSD",
+      "hypothesis": "reversal",
+      "size": 20,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BTCFDUSD",
+      "hypothesis": "reversal",
+      "size": 30,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BTCFDUSD",
+      "hypothesis": "momentum",
+      "size": 5,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BTCFDUSD",
+      "hypothesis": "momentum",
+      "size": 10,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BTCFDUSD",
+      "hypothesis": "momentum",
+      "size": 15,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BTCFDUSD",
+      "hypothesis": "momentum",
+      "size": 20,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BTCFDUSD",
+      "hypothesis": "momentum",
+      "size": 30,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBFDUSD",
+      "hypothesis": "reversal",
+      "size": 5,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBFDUSD",
+      "hypothesis": "reversal",
+      "size": 10,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBFDUSD",
+      "hypothesis": "reversal",
+      "size": 15,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBFDUSD",
+      "hypothesis": "reversal",
+      "size": 20,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBFDUSD",
+      "hypothesis": "reversal",
+      "size": 30,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBFDUSD",
+      "hypothesis": "momentum",
+      "size": 5,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBFDUSD",
+      "hypothesis": "momentum",
+      "size": 10,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBFDUSD",
+      "hypothesis": "momentum",
+      "size": 15,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBFDUSD",
+      "hypothesis": "momentum",
+      "size": 20,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBFDUSD",
+      "hypothesis": "momentum",
+      "size": 30,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BTCUSDT",
+      "hypothesis": "reversal",
+      "size": 5,
+      "trades": 1,
+      "rejected": 0,
+      "net": -0.012336046848654192,
+      "stressed_net": -0.015327747710286665,
+      "wins": 0,
+      "minimum_trade": -0.012336046848654192
+    },
+    {
+      "pair": "BTCUSDT",
+      "hypothesis": "reversal",
+      "size": 10,
+      "trades": 1,
+      "rejected": 0,
+      "net": -0.024672093697308384,
+      "stressed_net": -0.03065549542057333,
+      "wins": 0,
+      "minimum_trade": -0.024672093697308384
+    },
+    {
+      "pair": "BTCUSDT",
+      "hypothesis": "reversal",
+      "size": 15,
+      "trades": 1,
+      "rejected": 0,
+      "net": -0.037008140545962576,
+      "stressed_net": -0.04598324313085911,
+      "wins": 0,
+      "minimum_trade": -0.037008140545962576
+    },
+    {
+      "pair": "BTCUSDT",
+      "hypothesis": "reversal",
+      "size": 20,
+      "trades": 1,
+      "rejected": 0,
+      "net": -0.04934418739461677,
+      "stressed_net": -0.06131099084114666,
+      "wins": 0,
+      "minimum_trade": -0.04934418739461677
+    },
+    {
+      "pair": "BTCUSDT",
+      "hypothesis": "reversal",
+      "size": 30,
+      "trades": 1,
+      "rejected": 0,
+      "net": -0.07401628109192515,
+      "stressed_net": -0.09196648626171822,
+      "wins": 0,
+      "minimum_trade": -0.07401628109192515
+    },
+    {
+      "pair": "BTCUSDT",
+      "hypothesis": "momentum",
+      "size": 5,
+      "trades": 1,
+      "rejected": 0,
+      "net": -0.012776355035709841,
+      "stressed_net": -0.015767791791661878,
+      "wins": 0,
+      "minimum_trade": -0.012776355035709841
+    },
+    {
+      "pair": "BTCUSDT",
+      "hypothesis": "momentum",
+      "size": 10,
+      "trades": 1,
+      "rejected": 0,
+      "net": -0.025552710071419682,
+      "stressed_net": -0.031535583583323756,
+      "wins": 0,
+      "minimum_trade": -0.025552710071419682
+    },
+    {
+      "pair": "BTCUSDT",
+      "hypothesis": "momentum",
+      "size": 15,
+      "trades": 1,
+      "rejected": 0,
+      "net": -0.0383290651071313,
+      "stressed_net": -0.04730337537498741,
+      "wins": 0,
+      "minimum_trade": -0.0383290651071313
+    },
+    {
+      "pair": "BTCUSDT",
+      "hypothesis": "momentum",
+      "size": 20,
+      "trades": 1,
+      "rejected": 0,
+      "net": -0.051105420142839364,
+      "stressed_net": -0.06307116716664751,
+      "wins": 0,
+      "minimum_trade": -0.051105420142839364
+    },
+    {
+      "pair": "BTCUSDT",
+      "hypothesis": "momentum",
+      "size": 30,
+      "trades": 1,
+      "rejected": 0,
+      "net": -0.0766581302142626,
+      "stressed_net": -0.09460675074997482,
+      "wins": 0,
+      "minimum_trade": -0.0766581302142626
+    },
+    {
+      "pair": "BNBUSDT",
+      "hypothesis": "reversal",
+      "size": 5,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBUSDT",
+      "hypothesis": "reversal",
+      "size": 10,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBUSDT",
+      "hypothesis": "reversal",
+      "size": 15,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBUSDT",
+      "hypothesis": "reversal",
+      "size": 20,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBUSDT",
+      "hypothesis": "reversal",
+      "size": 30,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBUSDT",
+      "hypothesis": "momentum",
+      "size": 5,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBUSDT",
+      "hypothesis": "momentum",
+      "size": 10,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBUSDT",
+      "hypothesis": "momentum",
+      "size": 15,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBUSDT",
+      "hypothesis": "momentum",
+      "size": 20,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    },
+    {
+      "pair": "BNBUSDT",
+      "hypothesis": "momentum",
+      "size": 30,
+      "trades": 0,
+      "rejected": 0,
+      "net": 0,
+      "stressed_net": 0,
+      "wins": 0,
+      "minimum_trade": null
+    }
+  ],
+  "triangular": [
+    {
+      "size": 5,
+      "direction": "usdt_bnb_fdusd_usdt",
+      "samples": 30,
+      "best": -0.010864916019949433,
+      "positive": 0
+    },
+    {
+      "size": 5,
+      "direction": "usdt_fdusd_bnb_usdt",
+      "samples": 30,
+      "best": -0.009193334095495942,
+      "positive": 0
+    },
+    {
+      "size": 10,
+      "direction": "usdt_bnb_fdusd_usdt",
+      "samples": 24,
+      "best": -0.021729832039898866,
+      "positive": 0
+    },
+    {
+      "size": 10,
+      "direction": "usdt_fdusd_bnb_usdt",
+      "samples": 26,
+      "best": -0.018386668190991884,
+      "positive": 0
+    },
+    {
+      "size": 15,
+      "direction": "usdt_bnb_fdusd_usdt",
+      "samples": 24,
+      "best": -0.03259474805984475,
+      "positive": 0
+    },
+    {
+      "size": 15,
+      "direction": "usdt_fdusd_bnb_usdt",
+      "samples": 24,
+      "best": -0.027580002286487826,
+      "positive": 0
+    },
+    {
+      "size": 20,
+      "direction": "usdt_bnb_fdusd_usdt",
+      "samples": 24,
+      "best": -0.04345966407979773,
+      "positive": 0
+    },
+    {
+      "size": 20,
+      "direction": "usdt_fdusd_bnb_usdt",
+      "samples": 24,
+      "best": -0.03677333638198377,
+      "positive": 0
+    },
+    {
+      "size": 30,
+      "direction": "usdt_bnb_fdusd_usdt",
+      "samples": 24,
+      "best": -0.0651894961196895,
+      "positive": 0
+    },
+    {
+      "size": 30,
+      "direction": "usdt_fdusd_bnb_usdt",
+      "samples": 24,
+      "best": -0.05516000457297565,
+      "positive": 0
+    }
+  ],
+  "warning": "Exploratory snapshots, no symbol filter checks, queue model, rounding, or guaranteed execution; fee and slippage assumptions only."
+}

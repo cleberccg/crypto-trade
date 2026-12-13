@@ -1,0 +1,7 @@
+# Estudo exploratório FDUSD — plano fixado antes da análise
+
+Usar somente segmentos já gravados pelo coletor público até o momento de execução. Orçamento fixo: reversão e momentum de 10 segundos, limiar de 0,05%, entrada no primeiro snapshot posterior ao sinal, saída após 30 segundos; BTC/FDUSD e BNB/FDUSD comparados com seus pares USDT. Simular tamanhos 5, 10, 15, 20 e 30 unidades de cotação, no máximo uma posição por par. Taker em ambos os lados, taxas 0,1% por lado (sem assumir desconto em BNB), com e sem 3 bps de slippage adicional por lado. Entrada e saída exigem profundidade de primeiro nível suficiente e amostras recentes; resultados sem filtros atualizados são apenas indicativos e não aprovam execução.
+
+Verificar arbitragem taker síncrona BNB/USDT → BNB/FDUSD → FDUSD/USDT e caminho inverso usando os melhores preços e taxas de 0,1%, 0,1% e 0%, respectivamente; ignorar oportunidades cuja profundidade no primeiro nível não cubra a operação. Timestamps locais, amostragem aproximada de 1 segundo e ausência de simultaneidade real tornam todos os resultados limites indicativos, não lucros executáveis. Maker, grid e captura de spread não serão simulados como executados por toque: o coletor não tem fila nem fluxo completo dos pares FDUSD. Não extrapolar diariamente ou mensalmente uma amostra de minutos.
+
+Dados foram observados antes do registro deste plano, portanto não constituem validação prospectiva independente. Não utilizar valores privados, nem enviar ordens. Regras e simulações não alteram posições, saldos ou configuração do observador ETH.
