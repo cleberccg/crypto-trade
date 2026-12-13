@@ -181,7 +181,8 @@ def create_app(engine=None,lake=None,jobs_factory=Jobs):
         def read(name):
             path=folder/name
             return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
-        return {'scheduler':read('status.json'),'regimes':read('regimes.json'),'mode':'OFFLINE_RESEARCH_ONLY','execution_allowed':False}
+        summary=RUNTIME/'economic-summary/latest.json'
+        return {'scheduler':read('status.json'),'regimes':read('regimes.json'),'economic_summary':json.loads(summary.read_text(encoding='utf-8')) if summary.is_file() else None,'mode':'OFFLINE_RESEARCH_ONLY','execution_allowed':False}
 
     @app.get('/api/v2/portfolio')
     def portfolio(user=Depends(current_user)):

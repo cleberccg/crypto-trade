@@ -51,6 +51,12 @@ def run():
     stopping=threading.Event()
     for sig in (signal.SIGINT,signal.SIGTERM):signal.signal(sig,lambda *_:stopping.set())
     status_path=OUT/'status.json'; regime_path=OUT/'regimes.json'; next_attempt=next_regimes=0
+    summary_path=RUNTIME/'economic-summary/latest.json'; next_summary=0
+    if summary_path.is_file():
+        try:
+            last=datetime.fromisoformat(json.loads(summary_path.read_text(encoding='utf-8'))['at']).timestamp()
+            if 0 <= time.time()-last < 3600: next_summary=last+3600
+        except (OSError,KeyError,ValueError,TypeError): pass
     state={'state':'STARTING','mode':'OFFLINE_RESEARCH_ONLY','financial_orders':False,'interval_seconds':900,'budget':'at most one queued automatic job per rolling 24 hours; four fixed benchmarks'}
     with engine.connect() as c:
         previous=c.execute(text("SELECT id FROM research.experiments WHERE config->>'automation_program'='baseline_v1' ORDER BY created_at DESC LIMIT 1")).scalar()
@@ -61,6 +67,12 @@ def run():
             if now>=next_regimes:
                 write(regime_path,{'at':datetime.now(timezone.utc).isoformat(),'regimes':snapshot_regimes(lake),'causal_limit':'Daily descriptive dataset; not independent validation or trading signal'})
                 next_regimes=now+86400
+            if now>=next_summary:
+                try:
+                    from research_platform.hourly_economics import run_once as summarize_economics
+                    summarize_economics(RUNTIME);state['economic_summary']='CURRENT';next_summary=now+3600
+                except (OSError,ValueError,KeyError,TypeError) as exc:
+                    state['economic_summary']='UNAVAILABLE';state['economic_error_type']=type(exc).__name__;next_summary=now+300
             if now>=next_attempt:
                 with engine.connect() as c:
                     budget_used=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'='baseline_v1' AND created_at>now()-interval '24 hours'")).scalar()
