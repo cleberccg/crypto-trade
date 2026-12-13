@@ -24,7 +24,7 @@ class Jobs:
             with engine.begin() as c:
                 c.execute(text("UPDATE research.experiments SET status='ERROR',error='Processo de pesquisa reiniciado; execução não retomada automaticamente.',updated_at=now() WHERE status IN ('RUNNING','QUEUED','CANCEL_REQUESTED')"))
     def submit(self,user,config,automatic=False):
-        if config['strategy'] not in {'sma200','momentum90','buy_hold','cash'}: raise ValueError('Estratégia não permitida.')
+        if config['strategy'] not in {'sma200','momentum90','buy_hold','cash','shock_reversion'}: raise ValueError('Estratégia não permitida.')
         entry=self.lake.catalog.get(f'{config["symbol"]}|{config["timeframe"]}')
         if not entry: raise ValueError('Dataset indisponível.')
         if not config['symbol'].endswith('USDT'):raise ValueError('Simulador atual registra caixa em USDT; pares com outra cotação exigem motor multimoeda validado.')
@@ -47,10 +47,15 @@ class Jobs:
             previous=c.execute(text("SELECT id,status,config FROM research.experiments WHERE user_id=:user AND strategy=:strategy AND symbol=:symbol AND timeframe=:tf ORDER BY created_at DESC LIMIT 200"),{'user':user['id'],'strategy':config['strategy'],'symbol':config['symbol'],'tf':config['timeframe']}).mappings().all()
             config['research_memory']=summarize(config,previous)
             if automatic:
-                if config.get('automation_program')!='baseline_v1' or config.get('automation_plan') not in {'BTCUSDT_cash','BTCUSDT_buy_hold','ETHUSDT_cash','ETHUSDT_buy_hold'}: raise ValueError('Plano automático não autorizado.')
+                program=config.get('automation_program'); plan=config.get('automation_plan')
+                allowed={'baseline_v1':{'BTCUSDT_cash','BTCUSDT_buy_hold','ETHUSDT_cash','ETHUSDT_buy_hold'},'quant_v1':{'ETHUSDT_shock_reversion','BTCUSDT_shock_reversion','BNBUSDT_shock_reversion'}}
+                if program not in allowed or plan not in allowed[program] or plan!=config['symbol']+'_'+config['strategy']: raise ValueError('Plano automático não autorizado.')
+                if program=='quant_v1':
+                    frozen={'timeframe':'1d','start':'2023-06-01','end':'2026-11-30','capital':'20','lookback':200,'fee_bps':'10','spread_bps':'2','slippage_bps':'3','cost_multiplier':'1','latency_bars':1}
+                    if any(str(config.get(k))!=str(v) for k,v in frozen.items()): raise ValueError('Parâmetros não correspondem ao protocolo congelado.')
                 if config['research_memory']['blocking_match_count']: raise ValueError('Experimento equivalente já registrado.')
-                completed=c.execute(text("SELECT count(*) FROM research.experiments WHERE user_id=:user AND config->>'automation_program'='baseline_v1' AND config->>'automation_plan'=:plan AND status IN ('DONE','QUEUED','RUNNING','CANCEL_REQUESTED')"),{'user':user['id'],'plan':config['automation_plan']}).scalar()
-                daily=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'='baseline_v1' AND created_at>now()-interval '24 hours'")).scalar()
+                completed=c.execute(text("SELECT count(*) FROM research.experiments WHERE user_id=:user AND config->>'automation_program'=:program AND config->>'automation_plan'=:plan AND status IN ('DONE','QUEUED','RUNNING','CANCEL_REQUESTED')"),{'user':user['id'],'program':program,'plan':plan}).scalar()
+                daily=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'=:program AND created_at>now()-interval '24 hours'"),{'program':program}).scalar()
                 if completed or daily: raise ValueError('Plano concluído/em fila ou orçamento automático de 24h atingido.')
             count=c.execute(text("SELECT count(*) FROM research.experiments WHERE created_at>now()-interval '24 hours' AND user_id=:id"),{'id':user['id']}).scalar()
             queued=c.execute(text("SELECT count(*) FROM research.experiments WHERE status IN ('QUEUED','RUNNING','CANCEL_REQUESTED')")).scalar()
@@ -75,6 +80,9 @@ class Jobs:
             close=frame['close'];lookback=config['lookback']
             if config['strategy']=='sma200': target=(close>close.rolling(lookback).mean()).astype(float)
             elif config['strategy']=='momentum90': target=(close/close.shift(lookback)-1>0).astype(float)
+            elif config['strategy']=='shock_reversion':
+                from research_platform.quant_signals import shock_reversion
+                target=shock_reversion(close)
             elif config['strategy']=='buy_hold': target=pd.Series(1.,index=frame.index)
             else: target=pd.Series(0.,index=frame.index)
             model=ExecutionModel(taker_fee=Decimal(str(config['fee_bps']))/10000*Decimal(str(config['cost_multiplier'])),spread_bps=Decimal(str(config['spread_bps']))*Decimal(str(config['cost_multiplier'])),slippage_bps=Decimal(str(config['slippage_bps']))*Decimal(str(config['cost_multiplier'])),latency_bars=config['latency_bars'],seed=7)
@@ -87,6 +95,12 @@ class Jobs:
             benchmark=simulate(frame,pd.Series(1.,index=frame.index),sim,model,filters=filters,cancel_check=event.is_set)
             metrics=clean(compute_metrics(result,bootstrap_draws=100))
             summary={'metrics':metrics,'cost_model':model.canonical(),'run_hash':result.run_hash,'dataset_hash':config['dataset_sha256'],'trades':clean(result.trades),'events':clean(result.events[-200:]),'filters_are_historical':False,'filters_captured_at':config['filters_captured_at'],'quote_currency':'USDT','economic_status':'INSUFFICIENT_DATA','reason':'Exploração com histórico já examinado. Sem holdout independente nem filtros históricos; não concede aprovação econômica.','final_cash':str(result.portfolio.cash),'final_base':str(result.portfolio.base),'benchmark_final':str(benchmark.final_equity),'gross_result_not_recomputed':True,'oos_independent':False,'execution_allowed':False}
+            if config.get('automation_program')=='quant_v1':
+                stressed=ExecutionModel(taker_fee=model.taker_fee*2,spread_bps=model.spread_bps*2,slippage_bps=model.slippage_bps*2,latency_bars=model.latency_bars,seed=7)
+                stressed_result=simulate(frame,target,sim,stressed,filters=filters,cancel_check=event.is_set)
+                summary['stress_costs_2x']=clean(compute_metrics(stressed_result,bootstrap_draws=100))
+                summary['research_decision']='NEGATIVE_EXPLORATORY' if metrics.get('net_return') is not None and metrics['net_return']<=0 else 'UNVALIDATED_EXPLORATORY'
+                summary['limitations']=['Período já explorado; sem OOS independente','Filtros atuais aplicados ao passado','Múltiplas tentativas não corrigidas; sem autorização LIVE']
             points=[{'id':job_id,'seq':i,'at':ts.to_pydatetime(),'eq':str(value),'be':str(benchmark.equity.iloc[i])} for i,(ts,value) in enumerate(result.equity.items())]
             if event.is_set(): raise SimulationCancelled()
             with self.engine.begin() as c:

@@ -58,6 +58,21 @@ def test_automatic_plan_has_transactional_daily_budget(identity,app_engine,migra
     finally:
         with migrator.begin() as c:c.execute(text("DELETE FROM research.instruments WHERE symbol='BTCUSDT'"))
 
+def test_automatic_quant_rejects_nonfrozen_parameters(identity,app_engine,migrator):
+    user,_=identity
+    with migrator.begin() as c:
+        c.execute(text("INSERT INTO research.instruments SELECT 'BTCUSDT','BTC','USDT',asset_class,market,status,metadata,observed_at FROM research.instruments WHERE symbol='TESTUSDT'"))
+        c.execute(text("UPDATE research.instruments SET metadata=jsonb_set(jsonb_set(metadata,'{exchange_info,symbol}','\"BTCUSDT\"'),'{exchange_info,baseAsset}','\"BTC\"') WHERE symbol='BTCUSDT'"))
+    try:
+        lake=SyntheticLake();lake.catalog={'BTCUSDT|1d':{'sha256':'0'*64,'quality_flags':[]}}
+        jobs=Jobs(app_engine,lake,external=True)
+        value={**config(),'symbol':'BTCUSDT','strategy':'shock_reversion','start':'2023-06-01','end':'2026-11-30','automation_program':'quant_v1','automation_plan':'BTCUSDT_shock_reversion'}
+        with pytest.raises(ValueError,match='congelado'):jobs.submit(user,{**value,'fee_bps':'0'},automatic=True)
+        jobs.submit(user,value,automatic=True)
+        with pytest.raises(ValueError):jobs.submit(user,value,automatic=True)
+    finally:
+        with migrator.begin() as c:c.execute(text("DELETE FROM research.instruments WHERE symbol='BTCUSDT'"))
+
 def test_external_cancel_of_queued_work_is_terminal_without_points(identity,app_engine):
     user,_=identity;worker=Worker(app_engine,SyntheticLake());job=worker.jobs.submit(user,config())
     assert worker.jobs.cancel(job,user)['status']=='CANCEL_REQUESTED'
@@ -83,6 +98,14 @@ def test_actual_worker_finishes_exact_synthetic_offline_job(identity,app_engine)
     assert row['status']=='DONE' and row['result']['execution_allowed'] is False
     assert row['result']['economic_status']=='INSUFFICIENT_DATA'
     assert len(values)==250 and all(v==Decimal('20') for v in values)
+
+def test_quant_cycle_executes_base_and_stress_offline(identity,app_engine):
+    user,_=identity;worker=Worker(app_engine,SyntheticLake())
+    job=worker.jobs.submit(user,{**config(),'strategy':'shock_reversion','automation_program':'quant_v1'})
+    claimed=worker.claim(user['id']);worker.jobs.run(job,user['id'],claimed['config'],DatabaseCancellation(app_engine,job))
+    with app_engine.connect() as c:row=c.execute(text('SELECT status,result FROM research.experiments WHERE id=:id'),{'id':job}).mappings().one()
+    assert row['status']=='DONE';assert row['result']['execution_allowed'] is False
+    assert row['result']['research_decision']=='NEGATIVE_EXPLORATORY';assert 'stress_costs_2x' in row['result']
 
 def test_research_job_rejects_quote_currency_mislabeling(identity,app_engine):
     import pytest

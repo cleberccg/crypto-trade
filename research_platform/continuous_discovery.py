@@ -101,7 +101,7 @@ def process(state, rows):
         at = row.get('received_at')
         if not at or timestamp(row) < datetime.fromisoformat(state['started_at']).timestamp(): continue
         observed=state.setdefault('triage_observed_days',[]); day=at[:10]
-        if day not in observed: observed.append(day); del observed[:-60]
+        if day not in observed: observed.append(day); del observed[:-400]
         if at != current:
             if group: triangle(group)
             group = {}; current = at

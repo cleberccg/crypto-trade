@@ -24,4 +24,10 @@ class MemoryAndTriageTests(unittest.TestCase):
         self.assertEqual(assess(state)['items'][0]['status'],'INSUFFICIENT_DATA')
         state['triage_observed_days']=[str(i) for i in range(30)]; self.assertEqual(assess(state)['items'][0]['status'],'INVESTIGATE_ONLY'); self.assertEqual(assess(state)['live_candidates'],0)
 
+    def test_slow_frequency_profile_requires_long_observation(self):
+        now=datetime.now(timezone.utc); state={'started_at':(now-timedelta(days=366)).isoformat(),'updated_at':now.isoformat(),'wallets':{'slow':{'trades':30,'realized_pnl':1,'max_drawdown':.1,'validation_profile':'daily_slow'}},'triage_observed_days':[str(i) for i in range(119)]}
+        self.assertEqual(assess(state)['items'][0]['status'],'INSUFFICIENT_DATA')
+        state['triage_observed_days'].append('119');self.assertEqual(assess(state)['items'][0]['status'],'INVESTIGATE_ONLY')
+        self.assertFalse(assess(state)['execution_allowed'])
+
 if __name__=='__main__': unittest.main()

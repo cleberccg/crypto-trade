@@ -50,7 +50,7 @@ def run():
     OUT.mkdir(parents=True,exist_ok=True); engine=engine_for();guard_database(engine);lake=Lake();jobs=Jobs(engine,lake,external=True)
     stopping=threading.Event()
     for sig in (signal.SIGINT,signal.SIGTERM):signal.signal(sig,lambda *_:stopping.set())
-    status_path=OUT/'status.json'; regime_path=OUT/'regimes.json'; next_attempt=next_regimes=0
+    status_path=OUT/'status.json'; regime_path=OUT/'regimes.json'; next_attempt=next_regimes=next_quant=0
     summary_path=RUNTIME/'economic-summary/latest.json'; next_summary=0
     if summary_path.is_file():
         try:
@@ -73,6 +73,9 @@ def run():
                     summarize_economics(RUNTIME);state['economic_summary']='CURRENT';next_summary=now+3600
                 except (OSError,ValueError,KeyError,TypeError) as exc:
                     state['economic_summary']='UNAVAILABLE';state['economic_error_type']=type(exc).__name__;next_summary=now+300
+            if now>=next_quant:
+                from research_platform.quant_laboratory import cycle
+                state['quant_laboratory']=cycle(engine,lake,jobs,OUT);next_quant=now+900
             if now>=next_attempt:
                 with engine.connect() as c:
                     budget_used=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'='baseline_v1' AND created_at>now()-interval '24 hours'")).scalar()
@@ -83,6 +86,9 @@ def run():
                 with engine.connect() as c:
                     job=c.execute(text("SELECT status,error,result->>'economic_status' AS economic_status FROM research.experiments WHERE id=:id"),{'id':state['job_id']}).mappings().first()
                 if job: state['job_status']=dict(job)
+            with engine.connect() as c:
+                quant=c.execute(text("SELECT id,strategy,symbol,status,result->>'research_decision' AS decision,result->'metrics'->>'net_return' AS net_return,result->'stress_costs_2x'->>'net_return' AS stress_return FROM research.experiments WHERE config->>'automation_program'='quant_v1' ORDER BY created_at DESC LIMIT 10")).mappings().all()
+            state['quant_recent']=[dict(v) for v in quant]
             state['heartbeat_at']=datetime.now(timezone.utc).isoformat();state['financial_orders']=False;write(status_path,state)
         except Exception as exc:
             state.update({'state':'DEGRADED','error_type':type(exc).__name__,'heartbeat_at':datetime.now(timezone.utc).isoformat(),'financial_orders':False});write(status_path,state);next_attempt=time.time()+900

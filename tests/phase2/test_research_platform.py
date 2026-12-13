@@ -201,5 +201,5 @@ def test_research_settings_fail_closed(tmp_path,monkeypatch):
 def test_code_provenance_records_sources_without_subprocess():
     from research_platform.provenance import code_provenance
     value=code_provenance()
-    assert len(value['commit'])==40 and len(value['source_sha256'])==5
+    assert len(value['commit'])==40 and len(value['source_sha256'])==6
     assert all(len(v)==64 for v in value['source_sha256'].values())
