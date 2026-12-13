@@ -7,6 +7,7 @@ import copy
 from datetime import datetime, timezone
 from pathlib import Path
 from research_platform.maker_estimate import observe as observe_maker
+from research_platform.economic_triage import assess
 
 SOURCE = Path('/app/.research-local/microstructure-continuous')
 DEST = Path('/app/.research-local/discovery')
@@ -99,6 +100,8 @@ def process(state, rows):
     for row in rows:
         at = row.get('received_at')
         if not at or timestamp(row) < datetime.fromisoformat(state['started_at']).timestamp(): continue
+        observed=state.setdefault('triage_observed_days',[]); day=at[:10]
+        if day not in observed: observed.append(day); del observed[:-60]
         if at != current:
             if group: triangle(group)
             group = {}; current = at
@@ -107,6 +110,7 @@ def process(state, rows):
         observe_maker(state,row)
     if group: triangle(group)
     state['updated_at'] = datetime.now(timezone.utc).isoformat()
+    state['research_triage'] = assess(state)
 
 def save(state):
     tmp = DEST/'state.tmp'; tmp.write_text(json.dumps(state,allow_nan=False),encoding='utf-8'); tmp.replace(DEST/'state.json')

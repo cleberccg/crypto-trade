@@ -43,6 +43,9 @@ class Jobs:
         job_id=uuid.uuid4().hex
         with self.engine.begin() as c:
             c.execute(text("SELECT pg_advisory_xact_lock(2186132026)"))
+            from research_platform.research_memory import summarize
+            previous=c.execute(text("SELECT id,status,config FROM research.experiments WHERE user_id=:user AND strategy=:strategy AND symbol=:symbol AND timeframe=:tf ORDER BY created_at DESC LIMIT 200"),{'user':user['id'],'strategy':config['strategy'],'symbol':config['symbol'],'tf':config['timeframe']}).mappings().all()
+            config['research_memory']=summarize(config,previous)
             count=c.execute(text("SELECT count(*) FROM research.experiments WHERE created_at>now()-interval '24 hours' AND user_id=:id"),{'id':user['id']}).scalar()
             queued=c.execute(text("SELECT count(*) FROM research.experiments WHERE status IN ('QUEUED','RUNNING','CANCEL_REQUESTED')")).scalar()
             if count>=20 or queued>=3: raise ValueError('Orçamento diário de 20 experimentos ou fila de 3 atingido.')

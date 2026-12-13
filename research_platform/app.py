@@ -165,11 +165,12 @@ def create_app(engine=None,lake=None,jobs_factory=Jobs):
         data=json.loads(path.read_text(encoding='utf-8'))
         elapsed=max(0,(datetime.fromisoformat(data['updated_at'])-datetime.fromisoformat(data['started_at'])).total_seconds())
         data['observation_seconds']=elapsed
-        for wallet in data.get('wallets',{}).values():
+        triage={item['strategy']:item['status'] for item in data.get('research_triage',{}).get('items',[])}
+        for name,wallet in data.get('wallets',{}).items():
             wallet.pop('recent',None)
             count=wallet['trades']; wallet['expectancy']=wallet['realized_pnl']/count if count else None
             wallet['trades_per_day']=count*86400/elapsed if elapsed>=86400 else None
-            wallet['research_status']='REVIEW_RESEARCH' if elapsed>=30*86400 and count>=100 and wallet['realized_pnl']>0 and wallet['max_drawdown']<=.20 else 'INSUFFICIENT_DATA'
+            wallet['research_status']=triage.get(name,'INSUFFICIENT_DATA')
             wallet['cash_benchmark']=wallet['capital_initial']
             wallet['passive_benchmark_estimate']=wallet['capital_initial']*(1+.01167489*elapsed/(365*86400)) if wallet['symbol'].endswith('USDT') else None
         return data

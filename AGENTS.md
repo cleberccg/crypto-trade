@@ -22,4 +22,6 @@ O usuário autorizou criar repositórios públicos independentes de bibliotecas 
 
 ## Diretriz econômica atual
 
+Automatizar pesquisa e monitoramento apenas quando houver benefício econômico ou operacional concreto, com orçamento computacional limitado, memória das tentativas e validação independente. Usar regras determinísticas no motor financeiro; modelos locais e RAG somente quando superarem alternativas simples. Manter estratégias congeladas, não alterar LIVE automaticamente e preservar caixa como opção. Qualquer operação financeira depende de autorização específica anterior para estratégia, capital e limites; não aumentar a exposição aprovada nem realizar resgates ou transferências sem autorização. O indicador principal é o crescimento líquido do patrimônio real após custos, sem confundir simulações com resultados reais.
+
 O objetivo principal do CryptoTrade é gerar lucro líquido utilizando o capital existente. Perfeição técnica não é objetivo; melhorias devem ter justificativa econômica ou operacional concreta. Economizar créditos, processamento e tempo, executar autonomamente tarefas autorizadas e não repetir otimizações indiscriminadas. Observação prospectiva experimental da reversão ETH em ambiente isolado é autorizada; ordens reais exigem autorização específica e informação privada da Binance requer autorização prévia somente leitura.

@@ -36,6 +36,9 @@ def test_api_external_queue_does_not_reset_other_jobs_or_spawn_thread_pool(ident
 def test_two_claims_are_distinct_and_scoped(identity,app_engine):
     user,_=identity;worker=Worker(app_engine,SyntheticLake())
     ids={worker.jobs.submit(user,config()),worker.jobs.submit(user,config())}
+    with app_engine.connect() as c:
+        memory=c.execute(text('SELECT config FROM research.experiments WHERE id IN :ids').bindparams(__import__('sqlalchemy').bindparam('ids',expanding=True)),{'ids':tuple(ids)}).scalars().all()
+    assert sorted(v['research_memory']['matching_count'] for v in memory)==[0,1]
     with ThreadPoolExecutor(max_workers=2) as pool:
         jobs=list(pool.map(lambda _:worker.claim(user['id']),range(2)))
     assert {v['id'] for v in jobs}==ids
