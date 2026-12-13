@@ -50,8 +50,8 @@ class PublicCollector:
                 item.update(value=str(Decimal(data['valor'].replace(',','.'))),reference_at=datetime.strptime(data['data'],'%d/%m/%Y').date().isoformat(),status='OBSERVED_PUBLIC')
             except Exception: item['status']='UNAVAILABLE'
             result.append(item)
-        for name in ['EUR/USD','Fed Funds Rate','CPI americano','Treasury 2Y','Treasury 10Y','VIX','Ouro','Petróleo','S&P 500','Nasdaq','Dominância BTC']:
-            result.append({'indicator':name,'source':'Fonte pública a integrar/validar','value':None,'reference_at':None,'published_at':None,'status':'INSUFFICIENT_DATA','pit_backtest_eligible':False})
+        from research_platform.macro import additional_observations
+        result.extend(additional_observations())
         with self.engine.begin() as c:
             for item in result:
                 if item.get('value') is not None and item.get('reference_at'):

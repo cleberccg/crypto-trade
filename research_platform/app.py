@@ -91,6 +91,10 @@ def create_app(engine=None,lake=None,jobs_factory=Jobs):
                 output.append({'symbol':entry['symbol'],**lake.summary(entry['symbol'])})
         output.sort(key=lambda item:item.get('momentum90') or -999,reverse=True)
         return {'items':output,'classification':'DESCRIPTIVE_NOT_ECONOMIC_APPROVAL','method':'SMA200/slope20, ADX14>=20; momentum90. Daily bars only; no fitted model.'}
+    @app.get('/api/v2/research-results')
+    def research_results(user=Depends(current_user)):
+        path=ROOT/'docs/phase2/rotation_results.json'
+        return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'rows':[],'approved':0,'classification':'INSUFFICIENT_DATA'}
     @app.get('/api/v2/datasets')
     def datasets(user=Depends(current_user)): return clean(lake.datasets())
     @app.get('/api/v2/downloads')
@@ -140,7 +144,17 @@ def create_app(engine=None,lake=None,jobs_factory=Jobs):
     def strategies(user=Depends(current_user)): return rows(engine,'SELECT * FROM research.strategies ORDER BY family,id')
     @app.get('/api/v2/opportunities')
     def opportunities(user=Depends(current_user)):
-        return {'items':[],'message':'Nenhuma oportunidade atende aos critérios econômicos atuais.','approved':0,'decision':'ECONOMIC_NO_GO','evidence_source':'Etapa 6: cinco famílias, quinze variantes, zero aprovadas.'}
+        from research_platform.opportunities import select
+        path=ROOT/'docs/phase2/rotation_results.json'
+        candidates=[]
+        if path.exists():
+            result=json.loads(path.read_text(encoding='utf-8'))
+            for row in result['rows']:
+                if row['capital_initial']=='17.82128608' and row['cost_multiplier']=='1':
+                    candidates.append({'id':'monthly_momentum90_top'+str(row['positions']),'asset':'CRYPTO_PORTFOLIO','market':'Binance Spot / historical simulation','strategy':'MONTHLY_MOMENTUM90','regime':'MULTIPLE','research_eligible':True,'minimum_capital':None,'metrics':{'profit_factor':row['profit_factor'],'sharpe':row['sharpe'],'max_drawdown':row['max_drawdown'],'expectancy':row['expectancy_realized']},'costs':{'fees':row['fees'],'spread_slippage':row['slippage_and_half_spread']},'historical_filters_valid':False,'independent_oos_positive':False,'statistical_evidence_sufficient':False})
+        report=select(candidates,Decimal('17.82128608'))
+        return clean({**report,'message':'Nenhuma oportunidade atende aos critérios econômicos atuais.','approved':len(report['items']),'decision':'ECONOMIC_NO_GO','evidence_source':'Etapa 6 e lote pré-registrado da Fase 2; sem aprovação econômica.'})
+
     @app.get('/api/v2/portfolio')
     def portfolio(user=Depends(current_user)):
         # Exact whitelisted local state, read only; never a wallet/API reconciliation.

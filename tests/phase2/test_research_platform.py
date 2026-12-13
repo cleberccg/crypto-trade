@@ -159,3 +159,29 @@ def test_rotation_exact_cash_next_open_minimum_and_no_reuse():
     assert small['fills']==0 and small['rejected_orders']==2 and D(small['capital_final'])==D('5')
     bad=target.copy();bad.iloc[0]=[1.,1.]
     with pytest.raises(ValueError,match='leverage'):simulate_rotation(prices,prices,bad,filters)
+
+def test_cancel_cannot_overwrite_concurrent_terminal_status(identity,app_engine):
+    import threading,uuid
+    from research_platform.jobs import Jobs
+    user,_=identity;job_id=uuid.uuid4().hex
+    with app_engine.begin() as c:c.execute(text("INSERT INTO research.experiments(id,user_id,strategy,symbol,timeframe,status,config) VALUES (:id,:u,'cash','TEST','1d','RUNNING','{}'::jsonb)"),{'id':job_id,'u':user['id']})
+    class TerminalDuringSignal:
+        def set(self):
+            with app_engine.begin() as c:c.execute(text("UPDATE research.experiments SET status='CANCELLED' WHERE id=:id"),{'id':job_id})
+    jobs=Jobs.__new__(Jobs);jobs.engine=app_engine;jobs.lock=threading.Lock();jobs.events={job_id:TerminalDuringSignal()}
+    jobs.cancel(job_id,user)
+    with app_engine.connect() as c:assert c.execute(text('SELECT status FROM research.experiments WHERE id=:id'),{'id':job_id}).scalar()=='CANCELLED'
+    with pytest.raises(ValueError):jobs.cancel(job_id,{'id':-1,'role':'viewer'})
+
+def test_economic_admission_never_approves_missing_evidence_or_execution():
+    from research_platform.opportunities import assess,select
+    candidate={'id':'synthetic','research_eligible':True,'minimum_capital':'5','operationally_feasible':True,'metrics':{'profit_factor':1.5,'sharpe':1.2,'max_drawdown':.10,'expectancy':.1}}
+    assert assess(candidate,20)['classification']=='INSUFFICIENT_DATA'
+    for key in ['quality_valid','causal_execution_verified','independent_oos_positive','robust_costs_2x','parameter_stability','statistical_evidence_sufficient','risk_adjusted_benchmark_advantage','historical_filters_valid','capital_conservation_verified','selector_validated']:candidate[key]=True
+    approved=assess(candidate,20)
+    assert approved['classification']=='ECONOMIC_GO_RESEARCH_ONLY' and approved['financial_execution_authorized'] is False
+    assert assess(candidate,2)['classification']=='INSUFFICIENT_CAPITAL'
+    candidate['metrics']['max_drawdown']=.8
+    result=select([candidate],20)
+    assert result['remain_in_cash'] and not result['items'] and not result['execution_authorized']
+    assert result['evaluated'][0]['classification']=='ECONOMIC_NO_GO'

@@ -14,6 +14,8 @@ from research_platform.common import clean,dumps,rows,audit
 class Jobs:
     def __init__(self,engine,lake):
         self.engine,self.lake=engine,lake
+        from research_platform.provenance import code_provenance
+        self.provenance=code_provenance()
         self.pool=ThreadPoolExecutor(max_workers=1,thread_name_prefix='research-only')
         self.events={};self.lock=threading.Lock()
         with engine.begin() as c:
@@ -25,7 +27,7 @@ class Jobs:
         if config['timeframe']!='1d': raise ValueError('Pesquisa automática limitada a 1d até resolver anomalias intradiárias.')
         if entry.get('quality_flags'): raise ValueError('Dataset com flags de qualidade; execução automática bloqueada.')
         if not self.lake.verify(config['symbol'],config['timeframe']): raise ValueError('Checksum do dataset divergente.')
-        config={**config,'dataset_sha256':entry['sha256'],'seed':7,'purpose':'EXPLORATORY_REUSED_HISTORY_NOT_INDEPENDENT_OOS','approval_allowed':False}
+        config={**config,'code_provenance':self.provenance,'dataset_sha256':entry['sha256'],'seed':7,'purpose':'EXPLORATORY_REUSED_HISTORY_NOT_INDEPENDENT_OOS','approval_allowed':False}
         job_id=uuid.uuid4().hex
         with self.engine.begin() as c:
             c.execute(text("SELECT pg_advisory_xact_lock(2186132026)"))
@@ -76,5 +78,7 @@ class Jobs:
         with self.lock:
             event=self.events.get(job_id)
             if event: event.set()
-        if job[0]['status'] in {'RUNNING','QUEUED'}: self.status(job_id,'CANCEL_REQUESTED',0,error='Cancelamento solicitado.')
+        # Conditional transition cannot overwrite a concurrently completed/cancelled job.
+        with self.engine.begin() as c:
+            c.execute(text("UPDATE research.experiments SET status='CANCEL_REQUESTED',error='Cancelamento solicitado.',updated_at=now() WHERE id=:id AND status IN ('RUNNING','QUEUED')"),{'id':job_id})
         return {'status':'CANCEL_REQUESTED' if event else job[0]['status']}

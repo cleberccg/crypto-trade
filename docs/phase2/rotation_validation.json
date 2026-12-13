@@ -1,0 +1,104 @@
+{
+  "post_result_descriptive_only": true,
+  "seed": 7,
+  "draws": 1000,
+  "rows": [
+    {
+      "positions": 1,
+      "reproduced_final_exactly": true,
+      "calendar_year_returns_corrected": {
+        "2018": -0.4243171459379521,
+        "2019": 0.34016082987621976,
+        "2020": -0.641922269123137,
+        "2021": 2.073349177417826,
+        "2022": -0.6812138415291507,
+        "2023": -0.0015044128102966736,
+        "2024": 0.0,
+        "2025": 0.0,
+        "2026": 0.0
+      },
+      "paired_daily_excess_mean": -0.00035118915834697167,
+      "paired_mean_excess_ci95": [
+        -0.0018308510832077305,
+        0.001275320754853557
+      ],
+      "block": 45,
+      "observations": 3268
+    },
+    {
+      "positions": 2,
+      "reproduced_final_exactly": true,
+      "calendar_year_returns_corrected": {
+        "2018": -0.35417967109959303,
+        "2019": 1.1369069970204775,
+        "2020": 0.31710210054788357,
+        "2021": 6.587627400754502,
+        "2022": -0.6784721619002538,
+        "2023": 4.409822659927511,
+        "2024": 0.5475283547054648,
+        "2025": -0.49303027949674605,
+        "2026": -0.4349684960668
+      },
+      "paired_daily_excess_mean": 0.000957340123564748,
+      "paired_mean_excess_ci95": [
+        -0.00047032418424004736,
+        0.002751730518443927
+      ],
+      "block": 45,
+      "observations": 3268
+    },
+    {
+      "positions": 3,
+      "reproduced_final_exactly": true,
+      "calendar_year_returns_corrected": {
+        "2018": -0.35417967109959303,
+        "2019": -0.3612041637322314,
+        "2020": 0.18733844132207533,
+        "2021": 8.992738412252383,
+        "2022": -0.6216038102665554,
+        "2023": 3.1889931729684644,
+        "2024": 0.4612209635518101,
+        "2025": -0.43554746145102485,
+        "2026": -0.42287547122275915
+      },
+      "paired_daily_excess_mean": 0.000269112297766348,
+      "paired_mean_excess_ci95": [
+        -0.0011714207177058915,
+        0.001859680827230576
+      ],
+      "block": 45,
+      "observations": 3268
+    },
+    {
+      "positions": 5,
+      "reproduced_final_exactly": true,
+      "calendar_year_returns_corrected": {
+        "2018": -0.35417967109959303,
+        "2019": -0.14712321013721685,
+        "2020": 2.0542758125199305,
+        "2021": 6.933469286084651,
+        "2022": -0.6253616016417511,
+        "2023": 2.683255185919946,
+        "2024": 0.7595455063206327,
+        "2025": -0.4232275334175595,
+        "2026": -0.41299532198703615
+      },
+      "paired_daily_excess_mean": 0.0005186840265586417,
+      "paired_mean_excess_ci95": [
+        -0.0006590692862516076,
+        0.0017278090891240236
+      ],
+      "block": 45,
+      "observations": 3268
+    }
+  ],
+  "approved": 0,
+  "limitations": [
+    "No independent holdout",
+    "Bootstrap preserves only short-range dependence; nonstationarity/heavy tails remain",
+    "Not DSR, PBO or Monte Carlo",
+    "Annual correction includes first bar return of each year; original artifact preserved"
+  ],
+  "original_results_sha256": "a5be5447869c7a98ab248901a612a082baf56dcaddc703e7a05b676b3fa89984",
+  "script_sha256": "77fe9c2642b17f2caf65fa65e67043752471f309a5e6f3d6dd63045b8099d199"
+}

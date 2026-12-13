@@ -1,4 +1,4 @@
-﻿"""Start only the isolated research API with an import/network financial firewall."""
+"""Start only the isolated research API with an import/network financial firewall."""
 from __future__ import annotations
 import os,sys,socket
 from pathlib import Path
@@ -14,12 +14,17 @@ def boundary(event,args):
     if event in {'subprocess.Popen','os.system','os.startfile','os.posix_spawn'}: raise PermissionError('Research API cannot launch external processes')
     if event=='open' and not isinstance(args[0],int):
         path=Path(args[0]).resolve()
-        if path==ROOT/'.env' or 'order_intents' in path.parts or ((ROOT/'optimization') in path.parents and path!=ROOT/'optimization/results/live_positions.json'):
+        writing=(isinstance(args[1],str) and any(c in args[1] for c in 'wax+')) or (isinstance(args[2],int) and args[2]&(os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC))
+        if (writing and (path==ROOT/'optimization/results/live_positions.json' or path==ROOT/'logs/application.log')) or path==ROOT/'.env' or 'order_intents' in path.parts or ((ROOT/'optimization') in path.parents and path!=ROOT/'optimization/results/live_positions.json'):
             raise PermissionError('Protected financial artifact blocked')
 
 sys.addaudithook(boundary)
 if __name__=='__main__':
     import uvicorn
     from research_platform.app import create_app
-    app=create_app()
-    uvicorn.run(app,host='127.0.0.1',port=8010,proxy_headers=False,access_log=False,log_level='warning')
+    # Bind before create_app/Jobs recovery: a duplicate API cannot alter active jobs.
+    with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as listener:
+        listener.bind(('127.0.0.1',8010));listener.listen(128)
+        app=create_app()
+        server=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=8010,proxy_headers=False,access_log=False,log_level='warning'))
+        server.run(sockets=[listener])
