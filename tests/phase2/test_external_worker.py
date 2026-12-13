@@ -73,6 +73,27 @@ def test_automatic_quant_rejects_nonfrozen_parameters(identity,app_engine,migrat
     finally:
         with migrator.begin() as c:c.execute(text("DELETE FROM research.instruments WHERE symbol='BTCUSDT'"))
 
+def test_continuation_end_to_end_and_restart_dedup(identity,app_engine,migrator):
+    user,_=identity
+    with migrator.begin() as c:
+        c.execute(text("INSERT INTO research.instruments SELECT 'SOLUSDT','SOL','USDT',asset_class,market,status,metadata,observed_at FROM research.instruments WHERE symbol='TESTUSDT'"))
+        c.execute(text("UPDATE research.instruments SET metadata=jsonb_set(jsonb_set(metadata,'{exchange_info,symbol}','\"SOLUSDT\"'),'{exchange_info,baseAsset}','\"SOL\"') WHERE symbol='SOLUSDT'"))
+        for index,symbol in enumerate(('ETHUSDT','BTCUSDT','BNBUSDT')):
+            data={'automation_program':'quant_v1','automation_plan':symbol+'_shock_reversion'}
+            c.execute(text("INSERT INTO research.experiments(id,user_id,strategy,symbol,timeframe,status,config,created_at) VALUES (:id,:user,'shock_reversion',:symbol,'1d','DONE',CAST(:cfg AS jsonb),now()-interval '2 days')"),{'id':'synthetic-prior-'+str(index),'user':user['id'],'symbol':symbol,'cfg':json.dumps(data)})
+    try:
+        lake=SyntheticLake();lake.catalog={'SOLUSDT|1d':{'sha256':'0'*64,'quality_flags':[]}}
+        worker=Worker(app_engine,lake)
+        value={**config(),'symbol':'SOLUSDT','strategy':'sma200','start':'2023-06-01','end':'2026-11-30','automation_program':'quant_v1','automation_plan':'SOLUSDT_sma200'}
+        job=worker.jobs.submit(user,value,automatic=True);claimed=worker.claim(user['id'])
+        worker.jobs.run(job,user['id'],claimed['config'],DatabaseCancellation(app_engine,job))
+        with app_engine.connect() as c:row=c.execute(text('SELECT status,result FROM research.experiments WHERE id=:id'),{'id':job}).mappings().one()
+        assert row['status']=='DONE' and row['result']['execution_allowed'] is False and 'stress_costs_2x' in row['result']
+        restarted=Worker(app_engine,lake)
+        with pytest.raises(ValueError):restarted.jobs.submit(user,value,automatic=True)
+    finally:
+        with migrator.begin() as c:c.execute(text("DELETE FROM research.instruments WHERE symbol='SOLUSDT'"))
+
 def test_external_cancel_of_queued_work_is_terminal_without_points(identity,app_engine):
     user,_=identity;worker=Worker(app_engine,SyntheticLake());job=worker.jobs.submit(user,config())
     assert worker.jobs.cancel(job,user)['status']=='CANCEL_REQUESTED'

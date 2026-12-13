@@ -6,6 +6,7 @@ from research_platform.autonomous_research import config as base_config
 
 PROGRAM='quant_v1'
 PLAN=('ETHUSDT','BTCUSDT','BNBUSDT')
+EXPANSION=(('SOLUSDT','sma200'),('SOLUSDT','momentum90'),('XRPUSDT','sma200'),('XRPUSDT','momentum90'),('LINKUSDT','sma200'),('LINKUSDT','momentum90'))
 
 def load_state(path):
     cpu=psutil.cpu_percent(interval=.1); available=psutil.virtual_memory().available; disk=shutil.disk_usage(path).free
@@ -23,13 +24,16 @@ def cycle(engine,lake,jobs,path):
     if used:return {'state':'WAITING_BUDGET','resources':resources,'reason':'Limite de um experimento quant_v1 por 24 horas.'}
     if active:return {'state':'WAITING_QUEUE','resources':resources,'reason':'Outro experimento está em execução ou na fila.'}
     checks=[]
-    for symbol in PLAN:
-        name=symbol+'_shock_reversion'
+    first=[(symbol,'shock_reversion') for symbol in PLAN]
+    earlier_complete=all(symbol+'_shock_reversion' in completed for symbol in PLAN)
+    candidates=first+(list(EXPANSION) if earlier_complete else [])
+    for symbol,strategy in candidates:
+        name=symbol+'_'+strategy
         if name in completed:continue
         entry=lake.catalog.get(symbol+'|1d')
         if not entry or entry.get('quality_flags'):
             checks.append({'plan':name,'reason':'Dataset ausente ou com flags.'});continue
-        candidate={**base_config(symbol,'shock_reversion'),'automation_program':PROGRAM,'automation_plan':name}
+        candidate={**base_config(symbol,strategy),'lookback':90 if strategy=='momentum90' else 200,'automation_program':PROGRAM,'automation_plan':name}
         try:
             job=jobs.submit(dict(users[0]),candidate,automatic=True)
             return {'state':'QUEUED','job_id':job,'plan':name,'resources':resources,'reason':'Hipótese econômica pré-registrada; dataset elegível e sem duplicata registrada.'}
