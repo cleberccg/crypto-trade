@@ -1,0 +1,35 @@
+﻿name: cryptotrade-research
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: research_bootstrap
+      POSTGRES_DB: cryptotrade_research
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C.UTF-8 --auth-host=scram-sha-256
+      TZ: UTC
+      PGTZ: UTC
+    command: [postgres, -c, shared_buffers=16MB, -c, work_mem=1MB, -c, max_connections=16, -c, timezone=UTC, -c, password_encryption=scram-sha-256]
+    ports: [127.0.0.1:55432:5432]
+    volumes: [research_pgdata:/var/lib/postgresql/data]
+    secrets: [postgres_password]
+    networks: [research_internal, research_host]
+    mem_limit: 192m
+    cpus: 0.75
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U research_bootstrap -d cryptotrade_research]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  research_pgdata:
+    name: cryptotrade_research_pgdata_v1
+networks:
+  research_internal:
+    internal: true
+  research_host:
+    name: cryptotrade_research_host_v1
+secrets:
+  postgres_password:
+    file: ../../secrets/research-local/postgres-admin.key

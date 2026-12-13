@@ -1,0 +1,2639 @@
+{
+  "method": "AST_ONLY_NOT_LIVE_SCHEMA",
+  "tables": [
+    {
+      "table": "strategy_family_catalog",
+      "class": "StrategyFamilyCatalog",
+      "file": "database\\history_models.py",
+      "line": 23,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 32
+        },
+        {
+          "name": "family",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 33
+        },
+        {
+          "name": "strategy_name",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 34
+        },
+        {
+          "name": "strategy_version",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 35
+        },
+        {
+          "name": "rank_position",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 36
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False)",
+          "line": 37
+        },
+        {
+          "name": "validation_status",
+          "definition": "mapped_column(String(30), nullable=False)",
+          "line": 38
+        },
+        {
+          "name": "research_status",
+          "definition": "mapped_column(String(30), nullable=False)",
+          "line": 39
+        },
+        {
+          "name": "trade_management_status",
+          "definition": "mapped_column(String(30), nullable=False)",
+          "line": 40
+        },
+        {
+          "name": "best_profit_factor",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 41
+        },
+        {
+          "name": "best_sharpe",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 42
+        },
+        {
+          "name": "best_expectancy",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 43
+        },
+        {
+          "name": "discovery_score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 44
+        },
+        {
+          "name": "market_fit_score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 45
+        },
+        {
+          "name": "evidence_score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 46
+        },
+        {
+          "name": "tested_count",
+          "definition": "mapped_column(Integer, nullable=False, default=0)",
+          "line": 47
+        },
+        {
+          "name": "approved_count",
+          "definition": "mapped_column(Integer, nullable=False, default=0)",
+          "line": 48
+        },
+        {
+          "name": "pilot_symbol",
+          "definition": "mapped_column(String(20), nullable=True)",
+          "line": 49
+        },
+        {
+          "name": "pilot_timeframe",
+          "definition": "mapped_column(String(10), nullable=True)",
+          "line": 50
+        },
+        {
+          "name": "pilot_combinations",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 51
+        },
+        {
+          "name": "pilot_workers",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 52
+        },
+        {
+          "name": "reason",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 53
+        },
+        {
+          "name": "selected_at",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=True)",
+          "line": 54
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 55
+        },
+        {
+          "name": "updated_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)",
+          "line": 56
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (UniqueConstraint('family', name='uq_strategy_family_catalog_family'), Index('ix_strategy_family_catalog_family', 'family'), Index('ix_strategy_family_catalog_status', 'status'), Index('ix_strategy_family_catalog_updated_at', 'updated_at'))"
+      ]
+    },
+    {
+      "table": "strategy_family_discovery_runs",
+      "class": "StrategyFamilyDiscoveryRun",
+      "file": "database\\history_models.py",
+      "line": 59,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 68
+        },
+        {
+          "name": "run_id",
+          "definition": "mapped_column(String(36), nullable=False)",
+          "line": 69
+        },
+        {
+          "name": "recommended_family",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 70
+        },
+        {
+          "name": "recommended_strategy",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 71
+        },
+        {
+          "name": "recommended_version",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 72
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=True)",
+          "line": 73
+        },
+        {
+          "name": "timeframe",
+          "definition": "mapped_column(String(10), nullable=True)",
+          "line": 74
+        },
+        {
+          "name": "pilot_combinations",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 75
+        },
+        {
+          "name": "pilot_workers",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 76
+        },
+        {
+          "name": "weights_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 77
+        },
+        {
+          "name": "ranking_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 78
+        },
+        {
+          "name": "summary_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 79
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 80
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (UniqueConstraint('run_id', name='uq_strategy_family_discovery_runs_run_id'), Index('ix_strategy_family_discovery_runs_run_id', 'run_id'), Index('ix_strategy_family_discovery_runs_recommended_family', 'recommended_family'), Index('ix_strategy_family_discovery_runs_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "optimization_runs",
+      "class": "OptimizationRun",
+      "file": "database\\history_models.py",
+      "line": 83,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 93
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=False, unique=True)",
+          "line": 94
+        },
+        {
+          "name": "started_at",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 95
+        },
+        {
+          "name": "finished_at",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=True)",
+          "line": 96
+        },
+        {
+          "name": "duration_seconds",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 97
+        },
+        {
+          "name": "strategy",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 98
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 99
+        },
+        {
+          "name": "timeframe",
+          "definition": "mapped_column(String(10), nullable=False)",
+          "line": 100
+        },
+        {
+          "name": "total_combinations",
+          "definition": "mapped_column(Integer, nullable=False)",
+          "line": 101
+        },
+        {
+          "name": "workers",
+          "definition": "mapped_column(Integer, nullable=False)",
+          "line": 102
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False)",
+          "line": 103
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 104
+        },
+        {
+          "name": "results",
+          "definition": "relationship('OptimizationResultRecord', back_populates='run', cascade='all, delete-orphan')",
+          "line": 106
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_history_optimization_runs_execution_id', 'execution_id'), Index('ix_history_optimization_runs_strategy', 'strategy'), Index('ix_history_optimization_runs_symbol', 'symbol'), Index('ix_history_optimization_runs_timeframe', 'timeframe'), Index('ix_history_optimization_runs_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "optimization_results_history",
+      "class": "OptimizationResultRecord",
+      "file": "database\\history_models.py",
+      "line": 111,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 125
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=False)",
+          "line": 126
+        },
+        {
+          "name": "run_id",
+          "definition": "mapped_column(Integer, ForeignKey('optimization_runs.id', ondelete='SET NULL'), nullable=True)",
+          "line": 127
+        },
+        {
+          "name": "strategy",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 128
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 129
+        },
+        {
+          "name": "timeframe",
+          "definition": "mapped_column(String(10), nullable=False)",
+          "line": 130
+        },
+        {
+          "name": "parameters_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 131
+        },
+        {
+          "name": "ema_fast",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 132
+        },
+        {
+          "name": "ema_slow",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 133
+        },
+        {
+          "name": "ema_trend",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 134
+        },
+        {
+          "name": "rsi_min",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 135
+        },
+        {
+          "name": "rsi_max",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 136
+        },
+        {
+          "name": "atr_stop_multiplier",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 137
+        },
+        {
+          "name": "risk_reward_ratio",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 138
+        },
+        {
+          "name": "score_min",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 139
+        },
+        {
+          "name": "volume_multiplier",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 140
+        },
+        {
+          "name": "trades",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 141
+        },
+        {
+          "name": "win_rate",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 142
+        },
+        {
+          "name": "profit_factor",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 143
+        },
+        {
+          "name": "net_profit",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 144
+        },
+        {
+          "name": "return_percent",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 145
+        },
+        {
+          "name": "drawdown",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 146
+        },
+        {
+          "name": "sharpe",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 147
+        },
+        {
+          "name": "expectancy",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 148
+        },
+        {
+          "name": "approved",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 149
+        },
+        {
+          "name": "rejection_reason",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 150
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 151
+        },
+        {
+          "name": "run",
+          "definition": "relationship('OptimizationRun', back_populates='results')",
+          "line": 153
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (UniqueConstraint('execution_id', 'parameters_json', name='uq_optimization_result_execution_params'), Index('ix_history_optimization_results_execution_id', 'execution_id'), Index('ix_history_optimization_results_strategy', 'strategy'), Index('ix_history_optimization_results_symbol', 'symbol'), Index('ix_history_optimization_results_timeframe', 'timeframe'), Index('ix_history_optimization_results_profit_factor', 'profit_factor'), Index('ix_history_optimization_results_win_rate', 'win_rate'), Index('ix_history_optimization_results_approved', 'approved'), Index('ix_history_optimization_results_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "backtest_runs",
+      "class": "BacktestRun",
+      "file": "database\\history_models.py",
+      "line": 156,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 166
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=False, unique=True)",
+          "line": 167
+        },
+        {
+          "name": "strategy",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 168
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 169
+        },
+        {
+          "name": "timeframe",
+          "definition": "mapped_column(String(10), nullable=False)",
+          "line": 170
+        },
+        {
+          "name": "start_date",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 171
+        },
+        {
+          "name": "end_date",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 172
+        },
+        {
+          "name": "initial_capital",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 173
+        },
+        {
+          "name": "final_capital",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 174
+        },
+        {
+          "name": "total_trades",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 175
+        },
+        {
+          "name": "win_rate",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 176
+        },
+        {
+          "name": "profit_factor",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 177
+        },
+        {
+          "name": "sharpe",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 178
+        },
+        {
+          "name": "expectancy",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 179
+        },
+        {
+          "name": "drawdown",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 180
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False)",
+          "line": 181
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 182
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_history_backtest_runs_execution_id', 'execution_id'), Index('ix_history_backtest_runs_strategy', 'strategy'), Index('ix_history_backtest_runs_symbol', 'symbol'), Index('ix_history_backtest_runs_timeframe', 'timeframe'), Index('ix_history_backtest_runs_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "signal_snapshots",
+      "class": "SignalSnapshot",
+      "file": "database\\history_models.py",
+      "line": 185,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 196
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=False)",
+          "line": 197
+        },
+        {
+          "name": "strategy",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 198
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 199
+        },
+        {
+          "name": "timeframe",
+          "definition": "mapped_column(String(10), nullable=False)",
+          "line": 200
+        },
+        {
+          "name": "timestamp",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 201
+        },
+        {
+          "name": "signal",
+          "definition": "mapped_column(String(10), nullable=False)",
+          "line": 202
+        },
+        {
+          "name": "score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 203
+        },
+        {
+          "name": "entry_price",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 204
+        },
+        {
+          "name": "stop_loss",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 205
+        },
+        {
+          "name": "take_profit",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 206
+        },
+        {
+          "name": "rr",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 207
+        },
+        {
+          "name": "accepted",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 208
+        },
+        {
+          "name": "rejection_reason",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 209
+        },
+        {
+          "name": "market_regime",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 210
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 211
+        },
+        {
+          "name": "indicator_snapshot",
+          "definition": "relationship('IndicatorHistorySnapshot', back_populates='signal', cascade='all, delete-orphan', uselist=False)",
+          "line": 213
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_history_signals_execution_id', 'execution_id'), Index('ix_history_signals_strategy', 'strategy'), Index('ix_history_signals_symbol', 'symbol'), Index('ix_history_signals_timeframe', 'timeframe'), Index('ix_history_signals_created_at', 'created_at'), Index('ix_history_signals_approved', 'accepted'))"
+      ]
+    },
+    {
+      "table": "indicator_snapshots",
+      "class": "IndicatorHistorySnapshot",
+      "file": "database\\history_models.py",
+      "line": 218,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 225
+        },
+        {
+          "name": "signal_id",
+          "definition": "mapped_column(Integer, ForeignKey('signal_snapshots.id', ondelete='CASCADE'), nullable=False, unique=True)",
+          "line": 226
+        },
+        {
+          "name": "ema_fast",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 229
+        },
+        {
+          "name": "ema_slow",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 230
+        },
+        {
+          "name": "ema_trend",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 231
+        },
+        {
+          "name": "rsi",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 232
+        },
+        {
+          "name": "atr",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 233
+        },
+        {
+          "name": "volume",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 234
+        },
+        {
+          "name": "volume_average",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 235
+        },
+        {
+          "name": "close",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 236
+        },
+        {
+          "name": "high",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 237
+        },
+        {
+          "name": "low",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 238
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 239
+        },
+        {
+          "name": "signal",
+          "definition": "relationship('SignalSnapshot', back_populates='indicator_snapshot')",
+          "line": 241
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_history_indicator_snapshots_signal_id', 'signal_id'), Index('ix_history_indicator_snapshots_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "trade_history",
+      "class": "TradeHistory",
+      "file": "database\\history_models.py",
+      "line": 244,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 254
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=False)",
+          "line": 255
+        },
+        {
+          "name": "strategy",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 256
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 257
+        },
+        {
+          "name": "timeframe",
+          "definition": "mapped_column(String(10), nullable=False)",
+          "line": 258
+        },
+        {
+          "name": "side",
+          "definition": "mapped_column(String(5), nullable=False)",
+          "line": 259
+        },
+        {
+          "name": "entry_time",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 260
+        },
+        {
+          "name": "exit_time",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=True)",
+          "line": 261
+        },
+        {
+          "name": "entry_price",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 262
+        },
+        {
+          "name": "exit_price",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 263
+        },
+        {
+          "name": "stop_loss",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 264
+        },
+        {
+          "name": "take_profit",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 265
+        },
+        {
+          "name": "risk_reward",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 266
+        },
+        {
+          "name": "quantity",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 267
+        },
+        {
+          "name": "pnl",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 268
+        },
+        {
+          "name": "pnl_percent",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 269
+        },
+        {
+          "name": "duration_minutes",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 270
+        },
+        {
+          "name": "exit_reason",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 271
+        },
+        {
+          "name": "score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 272
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 273
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_history_trade_history_execution_id', 'execution_id'), Index('ix_history_trade_history_strategy', 'strategy'), Index('ix_history_trade_history_symbol', 'symbol'), Index('ix_history_trade_history_timeframe', 'timeframe'), Index('ix_history_trade_history_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "scientific_trade_snapshots",
+      "class": "ScientificTradeSnapshot",
+      "file": "database\\history_models.py",
+      "line": 276,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 288
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=False)",
+          "line": 289
+        },
+        {
+          "name": "strategy",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 290
+        },
+        {
+          "name": "strategy_name",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 291
+        },
+        {
+          "name": "strategy_version",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 292
+        },
+        {
+          "name": "campaign_id",
+          "definition": "mapped_column(String(80), nullable=True)",
+          "line": 293
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 294
+        },
+        {
+          "name": "timeframe",
+          "definition": "mapped_column(String(10), nullable=False)",
+          "line": 295
+        },
+        {
+          "name": "side",
+          "definition": "mapped_column(String(5), nullable=False, default='BUY')",
+          "line": 296
+        },
+        {
+          "name": "entry_timestamp",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 297
+        },
+        {
+          "name": "signal_snapshot_id",
+          "definition": "mapped_column(Integer, ForeignKey('signal_snapshots.id', ondelete='SET NULL'), nullable=True)",
+          "line": 298
+        },
+        {
+          "name": "trade_history_id",
+          "definition": "mapped_column(Integer, ForeignKey('trade_history.id', ondelete='SET NULL'), nullable=True)",
+          "line": 301
+        },
+        {
+          "name": "entry_reason",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 304
+        },
+        {
+          "name": "market_regime",
+          "definition": "mapped_column(String(120), nullable=True)",
+          "line": 305
+        },
+        {
+          "name": "trend_regime",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 306
+        },
+        {
+          "name": "volatility_regime",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 307
+        },
+        {
+          "name": "volume_regime",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 308
+        },
+        {
+          "name": "indicator_context_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 309
+        },
+        {
+          "name": "entry_snapshot_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 310
+        },
+        {
+          "name": "exit_snapshot_json",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 311
+        },
+        {
+          "name": "snapshot_complete",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 312
+        },
+        {
+          "name": "missing_fields_json",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 313
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 314
+        },
+        {
+          "name": "updated_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)",
+          "line": 315
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_scientific_trade_snapshots_execution_id', 'execution_id'), Index('ix_scientific_trade_snapshots_strategy', 'strategy'), Index('ix_scientific_trade_snapshots_symbol', 'symbol'), Index('ix_scientific_trade_snapshots_timeframe', 'timeframe'), Index('ix_scientific_trade_snapshots_entry_timestamp', 'entry_timestamp'), Index('ix_scientific_trade_snapshots_trade_history_id', 'trade_history_id'), Index('ix_scientific_trade_snapshots_campaign_id', 'campaign_id'))"
+      ]
+    },
+    {
+      "table": "scientific_readiness_history",
+      "class": "ScientificReadinessHistory",
+      "file": "database\\history_models.py",
+      "line": 320,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 327
+        },
+        {
+          "name": "generated_at",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 328
+        },
+        {
+          "name": "strategy_key",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 329
+        },
+        {
+          "name": "total_trades",
+          "definition": "mapped_column(Integer, nullable=False)",
+          "line": 330
+        },
+        {
+          "name": "trades_by_asset_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 331
+        },
+        {
+          "name": "trades_by_timeframe_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 332
+        },
+        {
+          "name": "coverage_days",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 333
+        },
+        {
+          "name": "readiness_score",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 334
+        },
+        {
+          "name": "readiness_label",
+          "definition": "mapped_column(String(40), nullable=False)",
+          "line": 335
+        },
+        {
+          "name": "criteria_hit_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 336
+        },
+        {
+          "name": "criteria_pending_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 337
+        },
+        {
+          "name": "outputs_json",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 338
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 339
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_scientific_readiness_history_generated_at', 'generated_at'), Index('ix_scientific_readiness_history_strategy_key', 'strategy_key'))"
+      ]
+    },
+    {
+      "table": "validation_runs",
+      "class": "ValidationRun",
+      "file": "database\\history_models.py",
+      "line": 342,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 349
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=False, unique=True)",
+          "line": 350
+        },
+        {
+          "name": "optimizer_run",
+          "definition": "mapped_column(String(36), nullable=True)",
+          "line": 351
+        },
+        {
+          "name": "total_tested",
+          "definition": "mapped_column(Integer, nullable=False)",
+          "line": 352
+        },
+        {
+          "name": "approved",
+          "definition": "mapped_column(Integer, nullable=False)",
+          "line": 353
+        },
+        {
+          "name": "rejected",
+          "definition": "mapped_column(Integer, nullable=False)",
+          "line": 354
+        },
+        {
+          "name": "min_profit_factor",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 355
+        },
+        {
+          "name": "min_trades",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 356
+        },
+        {
+          "name": "max_drawdown",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 357
+        },
+        {
+          "name": "validation_status",
+          "definition": "mapped_column(String(30), nullable=False)",
+          "line": 358
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 359
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_history_validation_runs_execution_id', 'execution_id'), Index('ix_history_validation_runs_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "execution_checkpoints",
+      "class": "ExecutionCheckpoint",
+      "file": "database\\history_models.py",
+      "line": 362,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 369
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=False)",
+          "line": 370
+        },
+        {
+          "name": "stage",
+          "definition": "mapped_column(String(50), nullable=False)",
+          "line": 371
+        },
+        {
+          "name": "processed",
+          "definition": "mapped_column(Integer, nullable=False)",
+          "line": 372
+        },
+        {
+          "name": "completed",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 373
+        },
+        {
+          "name": "payload_json",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 374
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 375
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_history_execution_checkpoints_execution_id', 'execution_id'), Index('ix_history_execution_checkpoints_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "notification_history",
+      "class": "NotificationHistory",
+      "file": "database\\history_models.py",
+      "line": 378,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 388
+        },
+        {
+          "name": "notification_type",
+          "definition": "mapped_column(String(50), nullable=False)",
+          "line": 389
+        },
+        {
+          "name": "title",
+          "definition": "mapped_column(String(200), nullable=False)",
+          "line": 390
+        },
+        {
+          "name": "message",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 391
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=True)",
+          "line": 392
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False, default='queued')",
+          "line": 393
+        },
+        {
+          "name": "destination",
+          "definition": "mapped_column(String(120), nullable=False)",
+          "line": 394
+        },
+        {
+          "name": "channel",
+          "definition": "mapped_column(String(30), nullable=False, default='telegram')",
+          "line": 395
+        },
+        {
+          "name": "delivery_ms",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 396
+        },
+        {
+          "name": "error_message",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 397
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 398
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_notification_history_created_at', 'created_at'), Index('ix_notification_history_execution_id', 'execution_id'), Index('ix_notification_history_type', 'notification_type'), Index('ix_notification_history_status', 'status'), Index('ix_notification_history_destination', 'destination'))"
+      ]
+    },
+    {
+      "table": "scientific_robustness_validation_runs",
+      "class": "ScientificRobustnessValidationRun",
+      "file": "database\\history_models.py",
+      "line": 401,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 410
+        },
+        {
+          "name": "run_id",
+          "definition": "mapped_column(String(36), nullable=False, unique=True)",
+          "line": 411
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False, default='completed')",
+          "line": 412
+        },
+        {
+          "name": "decision",
+          "definition": "mapped_column(String(10), nullable=False, default='B')",
+          "line": 413
+        },
+        {
+          "name": "approved",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 414
+        },
+        {
+          "name": "candidate_cluster_id",
+          "definition": "mapped_column(String(120), nullable=True)",
+          "line": 415
+        },
+        {
+          "name": "candidate_rule",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 416
+        },
+        {
+          "name": "scientific_robustness_score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 417
+        },
+        {
+          "name": "operational_edge_score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 418
+        },
+        {
+          "name": "temporal_robustness",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 419
+        },
+        {
+          "name": "asset_robustness",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 420
+        },
+        {
+          "name": "regime_robustness",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 421
+        },
+        {
+          "name": "generalization_score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 422
+        },
+        {
+          "name": "statistical_stability",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 423
+        },
+        {
+          "name": "rejection_reason",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 424
+        },
+        {
+          "name": "artifacts_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 425
+        },
+        {
+          "name": "summary_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 426
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 427
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_scientific_robustness_run_id', 'run_id'), Index('ix_scientific_robustness_created_at', 'created_at'), Index('ix_scientific_robustness_approved', 'approved'), Index('ix_scientific_robustness_candidate_cluster', 'candidate_cluster_id'))"
+      ]
+    },
+    {
+      "table": "trade_outcome_learning_runs",
+      "class": "TradeOutcomeLearningRun",
+      "file": "database\\history_models.py",
+      "line": 430,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 439
+        },
+        {
+          "name": "run_id",
+          "definition": "mapped_column(String(36), nullable=False, unique=True)",
+          "line": 440
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False, default='completed')",
+          "line": 441
+        },
+        {
+          "name": "decision",
+          "definition": "mapped_column(String(40), nullable=False, default='REJECT_IMPLEMENTATION')",
+          "line": 442
+        },
+        {
+          "name": "approved",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 443
+        },
+        {
+          "name": "target_name",
+          "definition": "mapped_column(String(80), nullable=True)",
+          "line": 444
+        },
+        {
+          "name": "rule_text",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 445
+        },
+        {
+          "name": "trade_outcome_score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 446
+        },
+        {
+          "name": "expected_profit_factor",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 447
+        },
+        {
+          "name": "expected_expectancy",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 448
+        },
+        {
+          "name": "expected_sharpe",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 449
+        },
+        {
+          "name": "temporal_robustness",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 450
+        },
+        {
+          "name": "asset_robustness",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 451
+        },
+        {
+          "name": "regime_robustness",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 452
+        },
+        {
+          "name": "timeframe_robustness",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 453
+        },
+        {
+          "name": "generalization_score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 454
+        },
+        {
+          "name": "simplicity_score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 455
+        },
+        {
+          "name": "coverage_score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 456
+        },
+        {
+          "name": "overfit_flag",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 457
+        },
+        {
+          "name": "rejection_reason",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 458
+        },
+        {
+          "name": "artifacts_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 459
+        },
+        {
+          "name": "summary_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 460
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 461
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_trade_outcome_learning_run_id', 'run_id'), Index('ix_trade_outcome_learning_created_at', 'created_at'), Index('ix_trade_outcome_learning_approved', 'approved'), Index('ix_trade_outcome_learning_target', 'target_name'))"
+      ]
+    },
+    {
+      "table": "trade_outcome_implementation_runs",
+      "class": "TradeOutcomeImplementationRun",
+      "file": "database\\history_models.py",
+      "line": 464,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 473
+        },
+        {
+          "name": "run_id",
+          "definition": "mapped_column(String(36), nullable=False, unique=True)",
+          "line": 474
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False, default='completed')",
+          "line": 475
+        },
+        {
+          "name": "decision",
+          "definition": "mapped_column(String(20), nullable=False, default='OPCAO_B')",
+          "line": 476
+        },
+        {
+          "name": "strategy_name",
+          "definition": "mapped_column(String(120), nullable=False)",
+          "line": 477
+        },
+        {
+          "name": "target_name",
+          "definition": "mapped_column(String(80), nullable=False)",
+          "line": 478
+        },
+        {
+          "name": "rule_text",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 479
+        },
+        {
+          "name": "fidelity_precision",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 480
+        },
+        {
+          "name": "fidelity_recall",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 481
+        },
+        {
+          "name": "fidelity_f1",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 482
+        },
+        {
+          "name": "overlap_count",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 483
+        },
+        {
+          "name": "false_positives",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 484
+        },
+        {
+          "name": "false_negatives",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 485
+        },
+        {
+          "name": "expected_profit_factor",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 486
+        },
+        {
+          "name": "observed_profit_factor",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 487
+        },
+        {
+          "name": "expected_sharpe",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 488
+        },
+        {
+          "name": "observed_sharpe",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 489
+        },
+        {
+          "name": "expected_expectancy",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 490
+        },
+        {
+          "name": "observed_expectancy",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 491
+        },
+        {
+          "name": "expected_drawdown",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 492
+        },
+        {
+          "name": "observed_drawdown",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 493
+        },
+        {
+          "name": "artifacts_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 494
+        },
+        {
+          "name": "summary_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 495
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 496
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_trade_outcome_impl_run_id', 'run_id'), Index('ix_trade_outcome_impl_created_at', 'created_at'), Index('ix_trade_outcome_impl_decision', 'decision'), Index('ix_trade_outcome_impl_strategy', 'strategy_name'))"
+      ]
+    },
+    {
+      "table": "execution_framework_optimization_runs",
+      "class": "ExecutionFrameworkOptimizationRun",
+      "file": "database\\history_models.py",
+      "line": 499,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 507
+        },
+        {
+          "name": "run_id",
+          "definition": "mapped_column(String(36), nullable=False, unique=True)",
+          "line": 508
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False, default='completed')",
+          "line": 509
+        },
+        {
+          "name": "strategy_name",
+          "definition": "mapped_column(String(120), nullable=False)",
+          "line": 510
+        },
+        {
+          "name": "benchmark_symbol",
+          "definition": "mapped_column(String(80), nullable=True)",
+          "line": 511
+        },
+        {
+          "name": "benchmark_timeframe",
+          "definition": "mapped_column(String(20), nullable=True)",
+          "line": 512
+        },
+        {
+          "name": "same_trades",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 513
+        },
+        {
+          "name": "same_metrics",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 514
+        },
+        {
+          "name": "equivalence_passed",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 515
+        },
+        {
+          "name": "bars_before",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 516
+        },
+        {
+          "name": "bars_after",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 517
+        },
+        {
+          "name": "speedup_pct",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 518
+        },
+        {
+          "name": "time_before_seconds",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 519
+        },
+        {
+          "name": "time_after_seconds",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 520
+        },
+        {
+          "name": "first_result_before_seconds",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 521
+        },
+        {
+          "name": "first_result_after_seconds",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 522
+        },
+        {
+          "name": "audit_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 523
+        },
+        {
+          "name": "benchmark_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 524
+        },
+        {
+          "name": "artifacts_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 525
+        },
+        {
+          "name": "summary_json",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 526
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 527
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_exec_framework_opt_run_id', 'run_id'), Index('ix_exec_framework_opt_created_at', 'created_at'), Index('ix_exec_framework_opt_equivalence', 'equivalence_passed'))"
+      ]
+    },
+    {
+      "table": "candles",
+      "class": "Candle",
+      "file": "database\\models.py",
+      "line": 35,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 49
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 50
+        },
+        {
+          "name": "timeframe",
+          "definition": "mapped_column(String(5), nullable=False)",
+          "line": 51
+        },
+        {
+          "name": "open_time",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 52
+        },
+        {
+          "name": "open",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 53
+        },
+        {
+          "name": "high",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 54
+        },
+        {
+          "name": "low",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 55
+        },
+        {
+          "name": "close",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 56
+        },
+        {
+          "name": "volume",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 57
+        },
+        {
+          "name": "close_time",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=True)",
+          "line": 58
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 59
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (UniqueConstraint('symbol', 'timeframe', 'open_time', name='uq_candle'), Index('ix_candle_symbol_timeframe_open_time', 'symbol', 'timeframe', 'open_time'))"
+      ]
+    },
+    {
+      "table": "signals",
+      "class": "Signal",
+      "file": "database\\models.py",
+      "line": 64,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 79
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=True)",
+          "line": 80
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 81
+        },
+        {
+          "name": "timeframe",
+          "definition": "mapped_column(String(5), nullable=False)",
+          "line": 82
+        },
+        {
+          "name": "strategy",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 83
+        },
+        {
+          "name": "strategy_name",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 84
+        },
+        {
+          "name": "signal_type",
+          "definition": "mapped_column(String(10), nullable=False)",
+          "line": 85
+        },
+        {
+          "name": "price",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 86
+        },
+        {
+          "name": "score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 87
+        },
+        {
+          "name": "timestamp",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 88
+        },
+        {
+          "name": "entry_price",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 89
+        },
+        {
+          "name": "stop_loss",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 90
+        },
+        {
+          "name": "take_profit",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 91
+        },
+        {
+          "name": "rr",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 92
+        },
+        {
+          "name": "accepted",
+          "definition": "mapped_column(Boolean, default=False, nullable=False)",
+          "line": 93
+        },
+        {
+          "name": "rejection_reason",
+          "definition": "mapped_column(String(200), nullable=True)",
+          "line": 94
+        },
+        {
+          "name": "market_regime",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 95
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 96
+        },
+        {
+          "name": "indicator_snapshot",
+          "definition": "relationship('IndicatorSnapshot', back_populates='signal', cascade='all, delete-orphan', uselist=False)",
+          "line": 100
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_signals_execution_id', 'execution_id'), Index('ix_signals_strategy', 'strategy'), Index('ix_signals_symbol', 'symbol'), Index('ix_signals_timeframe', 'timeframe'), Index('ix_signals_approved', 'accepted'), Index('ix_signals_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "trades",
+      "class": "Trade",
+      "file": "database\\models.py",
+      "line": 105,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 119
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=True)",
+          "line": 120
+        },
+        {
+          "name": "strategy",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 121
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 122
+        },
+        {
+          "name": "strategy_name",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 123
+        },
+        {
+          "name": "timeframe",
+          "definition": "mapped_column(String(10), nullable=True)",
+          "line": 124
+        },
+        {
+          "name": "side",
+          "definition": "mapped_column(String(5), nullable=False)",
+          "line": 125
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(10), nullable=False)",
+          "line": 126
+        },
+        {
+          "name": "is_paper",
+          "definition": "mapped_column(Boolean, default=True, nullable=False)",
+          "line": 127
+        },
+        {
+          "name": "entry_price",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 129
+        },
+        {
+          "name": "exit_price",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 130
+        },
+        {
+          "name": "quantity",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 131
+        },
+        {
+          "name": "stake_amount",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 132
+        },
+        {
+          "name": "stop_loss",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 134
+        },
+        {
+          "name": "take_profit",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 135
+        },
+        {
+          "name": "trailing_stop",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 136
+        },
+        {
+          "name": "pnl",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 138
+        },
+        {
+          "name": "pnl_pct",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 139
+        },
+        {
+          "name": "fee",
+          "definition": "mapped_column(Float, default=0.0, nullable=False)",
+          "line": 140
+        },
+        {
+          "name": "total_fees_usdt",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 141
+        },
+        {
+          "name": "gross_pnl",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 142
+        },
+        {
+          "name": "original_quantity",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 143
+        },
+        {
+          "name": "entry_fee_usdt",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 144
+        },
+        {
+          "name": "entry_fee_allocated_usdt",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 145
+        },
+        {
+          "name": "exit_fee_usdt",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 146
+        },
+        {
+          "name": "fee_accounting_complete",
+          "definition": "mapped_column(Boolean, default=False, nullable=False)",
+          "line": 147
+        },
+        {
+          "name": "entry_time",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 149
+        },
+        {
+          "name": "exit_time",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=True)",
+          "line": 150
+        },
+        {
+          "name": "exit_reason",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 151
+        },
+        {
+          "name": "risk_reward",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 152
+        },
+        {
+          "name": "duration_minutes",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 153
+        },
+        {
+          "name": "score",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 154
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 156
+        },
+        {
+          "name": "updated_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)",
+          "line": 159
+        },
+        {
+          "name": "orders",
+          "definition": "relationship('Order', back_populates='trade', cascade='all, delete-orphan')",
+          "line": 166
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_trades_execution_id', 'execution_id'), Index('ix_trades_strategy', 'strategy'), Index('ix_trades_symbol', 'symbol'), Index('ix_trades_timeframe', 'timeframe'), Index('ix_trades_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "indicator_snapshot",
+      "class": "IndicatorSnapshot",
+      "file": "database\\models.py",
+      "line": 171,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 180
+        },
+        {
+          "name": "signal_id",
+          "definition": "mapped_column(Integer, ForeignKey('signals.id', ondelete='CASCADE'), nullable=False, unique=True)",
+          "line": 181
+        },
+        {
+          "name": "ema_fast",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 184
+        },
+        {
+          "name": "ema_slow",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 185
+        },
+        {
+          "name": "ema_trend",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 186
+        },
+        {
+          "name": "rsi",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 187
+        },
+        {
+          "name": "atr",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 188
+        },
+        {
+          "name": "volume",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 189
+        },
+        {
+          "name": "volume_average",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 190
+        },
+        {
+          "name": "close",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 191
+        },
+        {
+          "name": "high",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 192
+        },
+        {
+          "name": "low",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 193
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 194
+        },
+        {
+          "name": "signal",
+          "definition": "relationship('Signal', back_populates='indicator_snapshot')",
+          "line": 198
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_indicator_snapshot_signal_id', 'signal_id'), Index('ix_indicator_snapshot_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "orders",
+      "class": "Order",
+      "file": "database\\models.py",
+      "line": 201,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 208
+        },
+        {
+          "name": "trade_id",
+          "definition": "mapped_column(Integer, ForeignKey('trades.id', ondelete='CASCADE'), nullable=False)",
+          "line": 209
+        },
+        {
+          "name": "exchange_order_id",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 212
+        },
+        {
+          "name": "symbol",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 213
+        },
+        {
+          "name": "order_type",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 214
+        },
+        {
+          "name": "side",
+          "definition": "mapped_column(String(5), nullable=False)",
+          "line": 215
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 216
+        },
+        {
+          "name": "price",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 217
+        },
+        {
+          "name": "quantity",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 218
+        },
+        {
+          "name": "filled_quantity",
+          "definition": "mapped_column(Float, default=0.0, nullable=False)",
+          "line": 219
+        },
+        {
+          "name": "fee",
+          "definition": "mapped_column(Float, default=0.0, nullable=False)",
+          "line": 220
+        },
+        {
+          "name": "fee_currency",
+          "definition": "mapped_column(String(20), nullable=True)",
+          "line": 221
+        },
+        {
+          "name": "fee_usdt",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 222
+        },
+        {
+          "name": "fee_source",
+          "definition": "mapped_column(String(32), default='MISSING', nullable=False)",
+          "line": 223
+        },
+        {
+          "name": "fee_conversion_price",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 224
+        },
+        {
+          "name": "base_fee_quantity",
+          "definition": "mapped_column(Float, default=0.0, nullable=False)",
+          "line": 225
+        },
+        {
+          "name": "timestamp",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 226
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 227
+        },
+        {
+          "name": "trade",
+          "definition": "relationship('Trade', back_populates='orders')",
+          "line": 231
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "table": "portfolio_snapshots",
+      "class": "PortfolioSnapshot",
+      "file": "database\\models.py",
+      "line": 234,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 241
+        },
+        {
+          "name": "timestamp",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 242
+        },
+        {
+          "name": "total_value",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 243
+        },
+        {
+          "name": "cash",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 244
+        },
+        {
+          "name": "positions_value",
+          "definition": "mapped_column(Float, nullable=False)",
+          "line": 245
+        },
+        {
+          "name": "open_trades",
+          "definition": "mapped_column(Integer, default=0, nullable=False)",
+          "line": 246
+        },
+        {
+          "name": "source",
+          "definition": "mapped_column(String(20), nullable=False)",
+          "line": 247
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 248
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "table": "execution_timeline",
+      "class": "ExecutionTimelineEvent",
+      "file": "database\\next_phase_models.py",
+      "line": 15,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 22
+        },
+        {
+          "name": "event_type",
+          "definition": "mapped_column(String(80), nullable=False)",
+          "line": 23
+        },
+        {
+          "name": "title",
+          "definition": "mapped_column(String(180), nullable=False)",
+          "line": 24
+        },
+        {
+          "name": "details",
+          "definition": "mapped_column(Text, nullable=True)",
+          "line": 25
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 26
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_execution_timeline_event_type', 'event_type'), Index('ix_execution_timeline_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "notifications",
+      "class": "NotificationRecordModel",
+      "file": "database\\next_phase_models.py",
+      "line": 29,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 36
+        },
+        {
+          "name": "channel",
+          "definition": "mapped_column(String(60), nullable=False)",
+          "line": 37
+        },
+        {
+          "name": "title",
+          "definition": "mapped_column(String(180), nullable=False)",
+          "line": 38
+        },
+        {
+          "name": "message",
+          "definition": "mapped_column(Text, nullable=False)",
+          "line": 39
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False, default='stored')",
+          "line": 40
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 41
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_notifications_channel', 'channel'), Index('ix_notifications_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "scheduler_plan",
+      "class": "SchedulerPlanModel",
+      "file": "database\\next_phase_models.py",
+      "line": 44,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 51
+        },
+        {
+          "name": "name",
+          "definition": "mapped_column(String(140), nullable=False)",
+          "line": 52
+        },
+        {
+          "name": "schedule_expr",
+          "definition": "mapped_column(String(140), nullable=False)",
+          "line": 53
+        },
+        {
+          "name": "enabled",
+          "definition": "mapped_column(Boolean, nullable=False, default=False)",
+          "line": 54
+        },
+        {
+          "name": "dry_run_only",
+          "definition": "mapped_column(Boolean, nullable=False, default=True)",
+          "line": 55
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 56
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_scheduler_plan_enabled', 'enabled'), Index('ix_scheduler_plan_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "execution_metrics",
+      "class": "ExecutionMetricsModel",
+      "file": "database\\next_phase_models.py",
+      "line": 59,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 66
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=False, unique=True)",
+          "line": 67
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False, default='unknown')",
+          "line": 68
+        },
+        {
+          "name": "total_seconds",
+          "definition": "mapped_column(nullable=True)",
+          "line": 69
+        },
+        {
+          "name": "total_jobs",
+          "definition": "mapped_column(Integer, nullable=False, default=0)",
+          "line": 70
+        },
+        {
+          "name": "failed_jobs",
+          "definition": "mapped_column(Integer, nullable=False, default=0)",
+          "line": 71
+        },
+        {
+          "name": "combinations",
+          "definition": "mapped_column(Integer, nullable=False, default=0)",
+          "line": 72
+        },
+        {
+          "name": "combinations_per_second",
+          "definition": "mapped_column(nullable=True)",
+          "line": 73
+        },
+        {
+          "name": "avg_seconds_per_combination",
+          "definition": "mapped_column(nullable=True)",
+          "line": 74
+        },
+        {
+          "name": "avg_job_seconds",
+          "definition": "mapped_column(nullable=True)",
+          "line": 75
+        },
+        {
+          "name": "avg_cpu",
+          "definition": "mapped_column(nullable=True)",
+          "line": 76
+        },
+        {
+          "name": "max_cpu",
+          "definition": "mapped_column(nullable=True)",
+          "line": 77
+        },
+        {
+          "name": "avg_ram",
+          "definition": "mapped_column(nullable=True)",
+          "line": 78
+        },
+        {
+          "name": "max_ram",
+          "definition": "mapped_column(nullable=True)",
+          "line": 79
+        },
+        {
+          "name": "avg_disk",
+          "definition": "mapped_column(nullable=True)",
+          "line": 80
+        },
+        {
+          "name": "max_disk",
+          "definition": "mapped_column(nullable=True)",
+          "line": 81
+        },
+        {
+          "name": "checkpoints",
+          "definition": "mapped_column(Integer, nullable=False, default=0)",
+          "line": 82
+        },
+        {
+          "name": "heartbeats",
+          "definition": "mapped_column(Integer, nullable=False, default=0)",
+          "line": 83
+        },
+        {
+          "name": "incidents",
+          "definition": "mapped_column(Integer, nullable=False, default=0)",
+          "line": 84
+        },
+        {
+          "name": "recoveries",
+          "definition": "mapped_column(Integer, nullable=False, default=0)",
+          "line": 85
+        },
+        {
+          "name": "retries",
+          "definition": "mapped_column(Integer, nullable=False, default=0)",
+          "line": 86
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 87
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_execution_metrics_execution_id', 'execution_id'), Index('ix_execution_metrics_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "strategy_versions",
+      "class": "StrategyVersion",
+      "file": "database\\session_models.py",
+      "line": 12,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 20
+        },
+        {
+          "name": "strategy_name",
+          "definition": "mapped_column(String(100), nullable=False)",
+          "line": 21
+        },
+        {
+          "name": "version",
+          "definition": "mapped_column(String(50), nullable=False)",
+          "line": 22
+        },
+        {
+          "name": "git_commit",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 23
+        },
+        {
+          "name": "description",
+          "definition": "mapped_column(String(255), nullable=True)",
+          "line": 24
+        },
+        {
+          "name": "active",
+          "definition": "mapped_column(Boolean, default=True, nullable=False)",
+          "line": 25
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 26
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_strategy_versions_strategy_name', 'strategy_name'), Index('ix_strategy_versions_active', 'active'), Index('ix_strategy_versions_created_at', 'created_at'))"
+      ]
+    },
+    {
+      "table": "execution_sessions",
+      "class": "ExecutionSession",
+      "file": "database\\session_models.py",
+      "line": 29,
+      "columns": [
+        {
+          "name": "id",
+          "definition": "mapped_column(Integer, primary_key=True, autoincrement=True)",
+          "line": 37
+        },
+        {
+          "name": "execution_id",
+          "definition": "mapped_column(String(36), nullable=False, unique=True)",
+          "line": 38
+        },
+        {
+          "name": "started_at",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=False)",
+          "line": 39
+        },
+        {
+          "name": "finished_at",
+          "definition": "mapped_column(DateTime(timezone=True), nullable=True)",
+          "line": 40
+        },
+        {
+          "name": "duration",
+          "definition": "mapped_column(Float, nullable=True)",
+          "line": 41
+        },
+        {
+          "name": "host",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 42
+        },
+        {
+          "name": "cpu",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 43
+        },
+        {
+          "name": "workers",
+          "definition": "mapped_column(Integer, nullable=True)",
+          "line": 44
+        },
+        {
+          "name": "python_version",
+          "definition": "mapped_column(String(50), nullable=True)",
+          "line": 45
+        },
+        {
+          "name": "git_version",
+          "definition": "mapped_column(String(100), nullable=True)",
+          "line": 46
+        },
+        {
+          "name": "status",
+          "definition": "mapped_column(String(30), nullable=False)",
+          "line": 47
+        },
+        {
+          "name": "created_at",
+          "definition": "mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)",
+          "line": 48
+        }
+      ],
+      "constraints": [
+        "__table_args__ = (Index('ix_execution_sessions_execution_id', 'execution_id'), Index('ix_execution_sessions_status', 'status'), Index('ix_execution_sessions_created_at', 'created_at'))"
+      ]
+    }
+  ],
+  "limitations": [
+    "Views, triggers, procedures, actual indexes and row counts require a consistent read-only database export.",
+    "FLOAT financial fields in legacy source require exact decimal validation before financial trust."
+  ]
+}

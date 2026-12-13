@@ -132,3 +132,5 @@ private_exports/
 *.sqlite3-shm
 *.db-wal
 *.db-shm
+.venv-research/
+.research-local/
