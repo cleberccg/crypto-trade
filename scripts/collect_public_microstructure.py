@@ -14,7 +14,7 @@ from observe_public_microstructure import levels
 ROOT = Path('/app/.research-local/microstructure-continuous')
 LIMIT = 20 * 1024 * 1024
 SYMBOLS = ('btcusdt', 'ethusdt', 'bnbusdt', 'usdtbrl', 'usdcbrl', 'usdcusdt', 'fdusdusdt', 'btcfdusd', 'ethfdusd', 'bnbfdusd')
-TRADES = frozenset(('btcusdt', 'ethusdt', 'bnbusdt'))
+TRADES = frozenset(('btcusdt', 'ethusdt', 'bnbusdt', 'btcfdusd', 'bnbfdusd', 'ethfdusd'))
 STREAMS = [s + '@depth5@100ms' for s in SYMBOLS] + [s + '@aggTrade' for s in sorted(TRADES)]
 URL = 'wss://stream.binance.com:443/stream?streams=' + '/'.join(STREAMS)
 
@@ -54,6 +54,10 @@ async def run():
         heartbeat('connecting', used)
         rows, books = [], {}
         flow = {s: [Decimal(0), Decimal(0), 0] for s in TRADES}
+        ticks = {s: [] for s in TRADES}
+        incomplete = {s: False for s in TRADES}
+        previous_id = {}
+        connection_id = uuid4().hex
         last_sample = last_flush = time.monotonic()
         try:
             async with websockets.connect(URL, open_timeout=15, close_timeout=5, max_size=1048576, max_queue=1000, proxy=None) as ws:
@@ -75,14 +79,24 @@ async def run():
                     elif symbol in flow:
                         flow[symbol][1 if data['m'] else 0] += Decimal(data['p']) * Decimal(data['q'])
                         flow[symbol][2] += 1
+                        trade_id = int(data['a'])
+                        if symbol in previous_id and trade_id != previous_id[symbol] + 1:
+                            incomplete[symbol] = True
+                        previous_id[symbol] = trade_id
+                        if len(ticks[symbol]) < 500:
+                            ticks[symbol].append([data['p'], data['q'], data['m'], trade_id])
+                        else:
+                            incomplete[symbol] = True
                     if now - last_sample >= 1:
                         at = datetime.now(timezone.utc).isoformat()
                         for sym, (stamp, book, bids, asks) in books.items():
                             row = {'received_at': at, 'symbol': sym.upper(), 'depth_age_ms': round((now-stamp)*1000), **book, 'bids': bids, 'asks': asks}
                             if sym in flow:
-                                row.update({'aggressive_buy_quote': str(flow[sym][0]), 'aggressive_sell_quote': str(flow[sym][1]), 'aggregate_trades': flow[sym][2]})
+                                row.update({'aggressive_buy_quote': str(flow[sym][0]), 'aggressive_sell_quote': str(flow[sym][1]), 'aggregate_trades': flow[sym][2], 'agg_trades': ticks[sym], 'trade_feed_complete': not incomplete[sym], 'trade_feed_id': connection_id})
                             rows.append(row)
                         flow = {s: [Decimal(0), Decimal(0), 0] for s in TRADES}
+                        ticks = {s: [] for s in TRADES}
+                        incomplete = {s: False for s in TRADES}
                         last_sample = now
                     if now - last_flush >= 60:
                         used = sum(p.stat().st_size for p in ROOT.glob('*.jsonl.gz'))

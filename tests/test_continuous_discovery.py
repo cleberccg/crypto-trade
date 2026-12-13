@@ -14,6 +14,8 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIsNone(wallet['position']); self.assertEqual(wallet['trades'],1)
         self.assertAlmostEqual(wallet['cash'],20+wallet['realized_pnl'])
         self.assertLess(wallet['realized_pnl'],0); self.assertGreater(wallet['fees'],0)
+        c=wallet['cost_diagnostics']
+        self.assertAlmostEqual(wallet['realized_pnl'],c['midpoint_pnl']-c['fees']-c['spread']-c['slippage'])
         self.assertEqual(state['wallets']['reversal:ETHUSDT']['cash'],20)
 
     def test_stale_and_insufficient_depth_are_rejected(self):
@@ -32,5 +34,14 @@ class DiscoveryTests(unittest.TestCase):
         state['wallets']['momentum:ETHUSDT']['pending']={'at':999}
         process(state,[book(1000)])
         self.assertIsNone(state['wallets']['momentum:ETHUSDT']['position'])
+
+    def test_reverse_triangle_does_not_depend_on_forward_depth(self):
+        state=initial([]); state['started_at']=datetime.fromtimestamp(0,timezone.utc).isoformat()
+        rows=[]
+        for symbol,bid,ask,bq,aq in [('BNBUSDT','99','100','1','0.000001'),('BNBFDUSD','99','100','1','1'),('FDUSDUSDT','0.999','1','100','100')]:
+            r=book(1000,bid,ask,bq,aq); r['symbol']=symbol; rows.append(r)
+        process(state,rows)
+        self.assertEqual(state['triangle']['samples'],0)
+        self.assertEqual(state['triangle_reverse']['samples'],1)
 
 if __name__ == '__main__': unittest.main()

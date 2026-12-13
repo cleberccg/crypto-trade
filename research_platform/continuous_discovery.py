@@ -6,6 +6,7 @@ import time
 import copy
 from datetime import datetime, timezone
 from pathlib import Path
+from research_platform.maker_estimate import observe as observe_maker
 
 SOURCE = Path('/app/.research-local/microstructure-continuous')
 DEST = Path('/app/.research-local/discovery')
@@ -52,6 +53,9 @@ def step(state, row):
             if qty <= bqty and proceeds >= 5:
                 w['cash'] += proceeds-fee; profit = proceeds-fee-pos['cost']; w['realized_pnl'] += profit; w['fees'] += fee; w['trades'] += 1; w['wins'] += int(profit > 0); w['position'] = None
                 hour = datetime.fromtimestamp(now,timezone.utc).strftime('%H'); hours = w.setdefault('by_hour_utc',{}); bucket = hours.setdefault(hour,{'trades':0,'net':0.0}); bucket['trades'] += 1; bucket['net'] += profit
+                if 'entry_mid' in pos:
+                    costs=w.setdefault('cost_diagnostics',{'closed_trades':0,'fees':0.0,'spread':0.0,'slippage':0.0,'midpoint_pnl':0.0})
+                    costs['closed_trades']+=1; costs['fees']+=pos['entry_fee']+fee; costs['spread']+=qty*((pos['entry_ask']-pos['entry_mid'])+(mid-bid)); costs['slippage']+=qty*(pos['entry_ask']+bid)*SLIP; costs['midpoint_pnl']+=qty*(mid-pos['entry_mid'])
                 event(state, row, key, 'SIMULATED_EXIT', {'quantity': qty, 'bid': bid, 'fee': fee, 'pnl_quote': profit, 'slippage_bps': 3})
             else:
                 w['rejected'] += 1
@@ -65,7 +69,7 @@ def step(state, row):
                 if cost < 5 or qty > aqty or cost+fee > w['cash']+1e-9:
                     w['rejected'] += 1; event(state, row, key, 'REJECTED', {'reason': 'MIN_NOTIONAL_DEPTH_OR_CAPITAL'})
                 else:
-                    w['cash'] -= cost+fee; w['fees'] += fee; w['position'] = {'quantity': qty, 'cost': cost+fee, 'entered': now}
+                    w['cash'] -= cost+fee; w['fees'] += fee; w['position'] = {'quantity': qty, 'cost': cost+fee, 'entered': now, 'entry_mid':mid, 'entry_ask':ask, 'entry_fee':fee}
                     event(state, row, key, 'SIMULATED_ENTRY', {'quantity': qty, 'ask': ask, 'fee': fee, 'slippage_bps': 3, 'spread_bps': (ask-bid)/mid*10000})
         elif not pos and not pending:
             old = next((v for v in w['recent'] if 10 <= now-v[0] <= 12), None)
@@ -84,8 +88,12 @@ def process(state, rows):
         if any(v['depth_age_ms'] > 1500 for v in (a,b,c)): return
         try:
             qty = CAPITAL/float(a['ask'])*(1-FEE); fd = qty*float(b['bid'])*(1-FEE)
-            if qty > min(float(a['ask_qty']),float(b['bid_qty'])) or fd > float(c['bid_qty']): return
-            pnl = fd*float(c['bid'])-CAPITAL; x=state['triangle']; x['samples']+=1; x['positive_snapshots']+=int(pnl>0); x['best_usdt']=pnl if x['best_usdt'] is None else max(x['best_usdt'],pnl)
+            if qty <= min(float(a['ask_qty']),float(b['bid_qty'])) and fd <= float(c['bid_qty']):
+                pnl = fd*float(c['bid'])-CAPITAL; x=state['triangle']; x['samples']+=1; x['positive_snapshots']+=int(pnl>0); x['best_usdt']=pnl if x['best_usdt'] is None else max(x['best_usdt'],pnl)
+            reverse_fd=CAPITAL/float(c['ask']); reverse_bnb=reverse_fd/float(b['ask'])*(1-FEE)
+            if reverse_fd <= float(c['ask_qty']) and reverse_bnb <= min(float(b['ask_qty']),float(a['bid_qty'])):
+                reverse_pnl=reverse_bnb*float(a['bid'])*(1-FEE)-CAPITAL
+                rev=state.setdefault('triangle_reverse',{'samples':0,'positive_snapshots':0,'best_usdt':None}); rev['samples']+=1; rev['positive_snapshots']+=int(reverse_pnl>0); rev['best_usdt']=reverse_pnl if rev['best_usdt'] is None else max(rev['best_usdt'],reverse_pnl)
         except (KeyError, ValueError, ZeroDivisionError): return
     current = None
     for row in rows:
@@ -96,6 +104,7 @@ def process(state, rows):
             group = {}; current = at
         group[row['symbol']] = row
         step(state,row)
+        observe_maker(state,row)
     if group: triangle(group)
     state['updated_at'] = datetime.now(timezone.utc).isoformat()
 
