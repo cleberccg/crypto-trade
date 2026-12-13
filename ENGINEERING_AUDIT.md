@@ -18,3 +18,6 @@ Biblioteca irm? D:/xampp/htdocs/ccg-market-quality, commit local 43f138b, licen?
 Coleta incremental preserva vers?es e isola candles incompletos em quarentena; SUIUSDT 1h foi publicado com 31.687 candles, enquanto seis s?ries foram bloqueadas. Dois testes explorat?rios de PAXGUSDT foram pr?-registrados, sem OOS independente: SMA200 e momentum90 falharam gates de drawdown e Sharpe, inclusive com custos dobrados. Nenhuma estrat?gia foi aprovada.
 
 Iniciar: `powershell -NoProfile -File scripts/start_research.ps1`; reconstruir: mesmo comando com `-Rebuild`; parar somente pesquisa: `powershell -NoProfile -File scripts/stop_research.ps1`. Backup: `.venv-research/Scripts/python.exe -B scripts/backup_research.py`; restaura??o em banco novo isolado: acrescentar `--restore-latest-copy`. Nunca usar down -v ou prune. A migra??o real do MariaDB e a integridade financeira original continuam n?o verificadas.
+
+
+Prioridade atual: evidência econômica em contas pequenas. Ciclo pré-registrado de 48 cenários BTC/ETH concluído; nenhum aprovado para paper ou LIVE. Ver [oportunidades econômicas](docs/research/ECONOMIC_OPPORTUNITIES.md). Custos da conta e filtros históricos permanecem desconhecidos.

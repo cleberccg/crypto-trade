@@ -1,0 +1,223 @@
+{
+  "registered_at_utc": "2026-12-13T20:46:43.395058+00:00",
+  "code_commit": "37264c996a7ecb5ff2b8b353c74ed8a54ebc6ce1",
+  "runner_sha256": "967528671ad2fa40eee5b4ecbd781d554579bbdb9e358397bbfa91a029afa793",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "dataset_sha256": {
+    "BTCUSDT": "58a6667bb079529faf0cfa4d94a7b4da47b5f854c7f24def49ec053836370ab7",
+    "ETHUSDT": "d4be56d3a307df5f40d8ce31d8a3df7991f53c10a9097cc9075a4379a0c1739f"
+  },
+  "start": "2021-01-01",
+  "end": "2026-12-12",
+  "period_class": "DEVELOPMENT_ALREADY_EXAMINED",
+  "independent_holdout": false,
+  "hypotheses": {
+    "breakout20": "Buy when close exceeds previous 20-day high; exit when close below 10-day mean.",
+    "dip5": "Buy after five-day return <= -8% while price above SMA200; exit upon recovery above SMA20 or close below SMA200."
+  },
+  "initial_cash_usdt": [
+    "20",
+    "35",
+    "50",
+    "100",
+    "250",
+    "500"
+  ],
+  "cost_multipliers": [
+    "1",
+    "2"
+  ],
+  "fee_bps": 10,
+  "spread_bps": 2,
+  "slippage_bps": 3,
+  "latency_bars": 1,
+  "variants_budget": 2,
+  "scenarios": 48,
+  "benchmark": "same-engine same-cost buy-and-hold",
+  "criteria": {
+    "profit_factor_min": 1.3,
+    "sharpe_min": 1.0,
+    "drawdown_max": 0.2,
+    "min_trades": 30,
+    "expectancy_positive": true,
+    "independent_oos_positive": true,
+    "costs_2x_robust": true
+  },
+  "filters": {
+    "BTCUSDT": {
+      "info": {
+        "status": "TRADING",
+        "symbol": "BTCUSDT",
+        "filters": [
+          {
+            "maxPrice": "1000000.00000000",
+            "minPrice": "0.01000000",
+            "tickSize": "0.01000000",
+            "filterType": "PRICE_FILTER"
+          },
+          {
+            "maxQty": "9000.00000000",
+            "minQty": "0.00001000",
+            "stepSize": "0.00001000",
+            "filterType": "LOT_SIZE"
+          },
+          {
+            "limit": 100,
+            "filterType": "ICEBERG_PARTS"
+          },
+          {
+            "maxQty": "185.24429929",
+            "minQty": "0.00000000",
+            "stepSize": "0.00000000",
+            "filterType": "MARKET_LOT_SIZE"
+          },
+          {
+            "filterType": "TRAILING_DELTA",
+            "maxTrailingAboveDelta": 2000,
+            "maxTrailingBelowDelta": 2000,
+            "minTrailingAboveDelta": 10,
+            "minTrailingBelowDelta": 10
+          },
+          {
+            "filterType": "PERCENT_PRICE_BY_SIDE",
+            "avgPriceMins": 5,
+            "askMultiplierUp": "2",
+            "bidMultiplierUp": "1.2",
+            "askMultiplierDown": "0.8",
+            "bidMultiplierDown": "0.5"
+          },
+          {
+            "filterType": "NOTIONAL",
+            "maxNotional": "9000000.00000000",
+            "minNotional": "5.00000000",
+            "avgPriceMins": 5,
+            "applyMaxToMarket": false,
+            "applyMinToMarket": true
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "maxNumOrders": 200
+          },
+          {
+            "filterType": "MAX_NUM_ORDER_LISTS",
+            "maxNumOrderLists": 20
+          },
+          {
+            "filterType": "MAX_NUM_ALGO_ORDERS",
+            "maxNumAlgoOrders": 5
+          },
+          {
+            "filterType": "MAX_NUM_ORDER_AMENDS",
+            "maxNumOrderAmends": 10
+          }
+        ],
+        "baseAsset": "BTC",
+        "orderTypes": [
+          "LIMIT",
+          "LIMIT_MAKER",
+          "MARKET",
+          "STOP_LOSS",
+          "STOP_LOSS_LIMIT",
+          "TAKE_PROFIT",
+          "TAKE_PROFIT_LIMIT"
+        ],
+        "quoteAsset": "USDT",
+        "baseAssetPrecision": 8,
+        "quoteAssetPrecision": 8
+      },
+      "captured_at": "2026-12-13T20:46:27.766060+00:00"
+    },
+    "ETHUSDT": {
+      "info": {
+        "status": "TRADING",
+        "symbol": "ETHUSDT",
+        "filters": [
+          {
+            "maxPrice": "1000000.00000000",
+            "minPrice": "0.01000000",
+            "tickSize": "0.01000000",
+            "filterType": "PRICE_FILTER"
+          },
+          {
+            "maxQty": "9000.00000000",
+            "minQty": "0.00010000",
+            "stepSize": "0.00010000",
+            "filterType": "LOT_SIZE"
+          },
+          {
+            "limit": 100,
+            "filterType": "ICEBERG_PARTS"
+          },
+          {
+            "maxQty": "5800.47636500",
+            "minQty": "0.00000000",
+            "stepSize": "0.00000000",
+            "filterType": "MARKET_LOT_SIZE"
+          },
+          {
+            "filterType": "TRAILING_DELTA",
+            "maxTrailingAboveDelta": 2000,
+            "maxTrailingBelowDelta": 2000,
+            "minTrailingAboveDelta": 10,
+            "minTrailingBelowDelta": 10
+          },
+          {
+            "filterType": "PERCENT_PRICE_BY_SIDE",
+            "avgPriceMins": 5,
+            "askMultiplierUp": "2",
+            "bidMultiplierUp": "1.2",
+            "askMultiplierDown": "0.8",
+            "bidMultiplierDown": "0.5"
+          },
+          {
+            "filterType": "NOTIONAL",
+            "maxNotional": "9000000.00000000",
+            "minNotional": "5.00000000",
+            "avgPriceMins": 5,
+            "applyMaxToMarket": false,
+            "applyMinToMarket": true
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "maxNumOrders": 200
+          },
+          {
+            "filterType": "MAX_NUM_ORDER_LISTS",
+            "maxNumOrderLists": 20
+          },
+          {
+            "filterType": "MAX_NUM_ALGO_ORDERS",
+            "maxNumAlgoOrders": 5
+          },
+          {
+            "filterType": "MAX_NUM_ORDER_AMENDS",
+            "maxNumOrderAmends": 10
+          }
+        ],
+        "baseAsset": "ETH",
+        "orderTypes": [
+          "LIMIT",
+          "LIMIT_MAKER",
+          "MARKET",
+          "STOP_LOSS",
+          "STOP_LOSS_LIMIT",
+          "TAKE_PROFIT",
+          "TAKE_PROFIT_LIMIT"
+        ],
+        "quoteAsset": "USDT",
+        "baseAssetPrecision": 8,
+        "quoteAssetPrecision": 8
+      },
+      "captured_at": "2026-12-13T20:46:27.766060+00:00"
+    }
+  },
+  "filters_are_current_not_historical": true,
+  "source_research": [
+    "https://www.sciencedirect.com/science/article/pii/S1062940822000833",
+    "https://bura.brunel.ac.uk/handle/2438/20686"
+  ],
+  "no_financial_execution": true
+}

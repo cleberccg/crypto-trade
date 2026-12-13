@@ -73,3 +73,6 @@ Informar URLs frontend/API/docs, autenticação segura, containers/health/PG/mig
 A matriz atual por etapa está em [docs/phase2/CONTINUACAO.md](docs/phase2/CONTINUACAO.md), com entrega/evidência/pendência separadas. Relatório: [RELATORIO_EXECUTIVO_FASE_2.md](docs/phase2/RELATORIO_EXECUTIVO_FASE_2.md). Este checkpoint atualiza os números anteriores:33novos testes+86 regressões+138segurança aprovados;140 combinações visuais passaram;18 tabelas no restore de pesquisa;176 cenários+88 benchmarks concluídos;4reproduções exatas com bootstrap posterior descritivo. Nenhuma candidata aprovada. GO técnico restrito ao laboratório, NO-GO econômico/financeiro; a Fase 2 completa NÃO está homologada.
 
 URLs locais: http://127.0.0.1:5173 e http://127.0.0.1:8010. Credenciais em arquivo privado local, não neste documento. MariaDB original preservado/offline; migração real e integridade financeira original não verificadas. API/Frontend/PG mantidos ligados; LIVE/paper financeiro bloqueados. Todas as demais etapas continuam no roadmap, sem apagar implementações ou registros anteriores.
+
+
+Prioridade atual: evidência econômica em contas pequenas. Ciclo pré-registrado de 48 cenários BTC/ETH concluído; nenhum aprovado para paper ou LIVE. Ver [oportunidades econômicas](docs/research/ECONOMIC_OPPORTUNITIES.md). Custos da conta e filtros históricos permanecem desconhecidos.
