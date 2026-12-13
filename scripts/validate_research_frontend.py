@@ -7,7 +7,7 @@ PRIVATE=ROOT/'secrets/research-local'
 OUT=ROOT/'docs/phase2/screenshots';OUT.mkdir(parents=True,exist_ok=True)
 REPORT=ROOT/'docs/phase2/visual_validation.json'
 config=json.loads((PRIVATE/'config.json').read_text(encoding='utf-8'))
-routes=[('/', 'dashboard'),('/markets','mercados'),('/markets/BNBUSDT','ativo-bnb'),('/portfolio','portfolio'),('/opportunities','oportunidades'),('/laboratory','laboratorio'),('/comparison','comparador'),('/arbitrage','arbitragem'),('/yields','rendimentos'),('/macroeconomics','macroeconomia'),('/infrastructure','infraestrutura'),('/data-quality','qualidade'),('/experiments','experimentos'),('/regimes','regimes'),('/ranking','ranking')]
+routes=[('/', 'dashboard'), ('/markets', 'mercados'), ('/markets/BNBUSDT', 'ativo-bnb'), ('/portfolio', 'portfolio'), ('/opportunities', 'oportunidades'), ('/laboratory', 'laboratorio'), ('/comparison', 'comparador'), ('/arbitrage', 'arbitragem'), ('/yields', 'rendimentos'), ('/macroeconomics', 'macroeconomia'), ('/infrastructure', 'infraestrutura'), ('/data-quality', 'qualidade'), ('/experiments', 'experimentos'), ('/regimes', 'regimes'), ('/ranking', 'ranking'), ('/crypto', 'cripto'), ('/forex', 'cambio'), ('/gold', 'ouro'), ('/stocks', 'acoes'), ('/etfs', 'etfs'), ('/strategies', 'estrategias'), ('/correlations', 'correlacoes'), ('/risk', 'risco'), ('/history', 'historico'), ('/audit', 'auditoria'), ('/settings', 'configuracoes'), ('/security', 'seguranca'), ('/logs', 'logs')]
 sizes=[(1366,768),(1920,1080),(2560,1440),(768,1024),(390,844)]
 report={'browser':'Chrome installed, Playwright','screens':[],'console_errors':[],'http_errors':[],'functional':[],'financial_execution':False}
 atexit.register(lambda: REPORT.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8'))
@@ -45,6 +45,11 @@ with sync_playwright() as p:
     page.get_by_label('Favoritar BNBUSDT',exact=True).click()
     page.wait_for_timeout(300)
     report['functional'].append('Persisted favorite update: PASS')
+    page.goto('http://127.0.0.1:5173/comparison',wait_until='networkidle')
+    boxes=page.get_by_role('checkbox');boxes.nth(0).check();boxes.nth(1).check()
+    page.get_by_role('button',name='Comparar seleção',exact=False).click()
+    assert page.locator('tbody tr').count()==2
+    report['functional'].append('Compare two selected strategies: PASS')
     page.goto('http://127.0.0.1:5173/laboratory',wait_until='networkidle')
     page.get_by_role('button',name='Executar simulação offline',exact=True).click()
     page.get_by_text('Experimento registrado.',exact=False).wait_for(timeout=20000)

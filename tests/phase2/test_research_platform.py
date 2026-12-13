@@ -185,3 +185,21 @@ def test_economic_admission_never_approves_missing_evidence_or_execution():
     result=select([candidate],20)
     assert result['remain_in_cash'] and not result['items'] and not result['execution_authorized']
     assert result['evaluated'][0]['classification']=='ECONOMIC_NO_GO'
+
+def test_research_settings_fail_closed(tmp_path,monkeypatch):
+    from research_platform import config
+    monkeypatch.setattr(config,'PRIVATE',tmp_path)
+    monkeypatch.delenv('RESEARCH_MODE',raising=False)
+    with pytest.raises(RuntimeError):config.Settings.load()
+    monkeypatch.setenv('RESEARCH_MODE','1')
+    with pytest.raises(FileNotFoundError):config.Settings.load()
+    (tmp_path/'config.json').write_text(json.dumps({'username':'synthetic','jwt_secret':'0'*64}))
+    with pytest.raises(RuntimeError):config.Settings.load()
+    (tmp_path/'config.json').write_text(json.dumps({'username':'synthetic','jwt_secret':'invalid'}))
+    with pytest.raises((RuntimeError,ValueError)):config.Settings.load()
+
+def test_code_provenance_records_sources_without_subprocess():
+    from research_platform.provenance import code_provenance
+    value=code_provenance()
+    assert len(value['commit'])==40 and len(value['source_sha256'])==5
+    assert all(len(v)==64 for v in value['source_sha256'].values())
