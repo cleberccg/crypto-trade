@@ -153,6 +153,20 @@ services:
       timeout: 5s
       start_period: 90s
       retries: 3
+  crypto-trade-discovery:
+    <<: *runtime
+    container_name: crypto-trade-discovery
+    command: [python, -B, -m, research_platform.continuous_discovery]
+    networks: [research_internal]
+    volumes: [research_state:/app/.research-local]
+    mem_limit: 128m
+    cpus: 0.25
+    healthcheck:
+      test: [CMD, python, -c, "import json,datetime,pathlib; now=datetime.datetime.now(datetime.timezone.utc); h=json.loads(pathlib.Path('/app/.research-local/discovery/state.json').read_text()); s=json.loads(pathlib.Path('/app/.research-local/microstructure-continuous/heartbeat.json').read_text()); assert (now-datetime.datetime.fromisoformat(h['heartbeat_at'])).total_seconds()<90 and not h.get('error') and s['state']=='collecting' and (now-datetime.datetime.fromisoformat(s['at'])).total_seconds()<180"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
   crypto-trade-frontend:
     image: crypto-trade-frontend:local
     container_name: crypto-trade-frontend

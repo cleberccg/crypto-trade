@@ -32,8 +32,10 @@ def persist(rows, used):
     if used + len(compressed) > LIMIT:
         return used, True
     target = ROOT / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + uuid4().hex + '.jsonl.gz')
-    with target.open('xb') as out:
+    temporary = target.with_suffix('.tmp')
+    with temporary.open('xb') as out:
         out.write(compressed)
+    temporary.replace(target)
     return used + len(compressed), False
 
 async def run():
@@ -42,6 +44,10 @@ async def run():
     full = used >= LIMIT
     while True:
         if full:
+            used = sum(p.stat().st_size for p in ROOT.glob('*.jsonl.gz'))
+            if used < LIMIT:
+                full = False
+                continue
             heartbeat('quota_full', used)
             await asyncio.sleep(60)
             continue
@@ -79,6 +85,7 @@ async def run():
                         flow = {s: [Decimal(0), Decimal(0), 0] for s in TRADES}
                         last_sample = now
                     if now - last_flush >= 60:
+                        used = sum(p.stat().st_size for p in ROOT.glob('*.jsonl.gz'))
                         used, full = persist(rows, used)
                         rows = []
                         heartbeat('quota_full' if full else 'collecting', used)
@@ -86,6 +93,7 @@ async def run():
                         if full:
                             break
         except (OSError, ValueError, KeyError, ArithmeticError, websockets.exceptions.WebSocketException):
+            used = sum(p.stat().st_size for p in ROOT.glob('*.jsonl.gz'))
             used, full = persist(rows, used)
             heartbeat('quota_full' if full else 'disconnected', used)
             await asyncio.sleep(15)

@@ -158,6 +158,14 @@ def create_app(engine=None,lake=None,jobs_factory=Jobs):
         report=select(candidates,Decimal('17.82128608'))
         return clean({**report,'message':'Nenhuma oportunidade atende aos critérios econômicos atuais.','approved':len(report['items']),'decision':'ECONOMIC_NO_GO','evidence_source':'Etapa 6 e lote pré-registrado da Fase 2; sem aprovação econômica.'})
 
+    @app.get('/api/v2/discovery')
+    def discovery(user=Depends(current_user)):
+        path=RUNTIME/'discovery/state.json'
+        if not path.is_file(): return {'status':'NOT_STARTED','wallets':{},'live_candidates':0}
+        data=json.loads(path.read_text(encoding='utf-8'))
+        for wallet in data.get('wallets',{}).values(): wallet.pop('recent',None)
+        return data
+
     @app.get('/api/v2/portfolio')
     def portfolio(user=Depends(current_user)):
         # Exact whitelisted local state, read only; never a wallet/API reconciliation.

@@ -1189,6 +1189,7 @@ function Opportunities() {
   const q = useApi<{ message: string; evidence_source: string }>(
       "/opportunities",
     ),
+    discovery = useApi<Row>("/discovery", 30000),
     [capital, setCapital] = useState(true),
     [market, setMarket] = useState("Todos os mercados");
   return (
@@ -1197,6 +1198,15 @@ function Opportunities() {
         title="Oportunidades"
         description="Elegibilidade, qualidade, regime, custos, risco, capital e evidência antes do ranking."
       />
+      <Panel title="Descoberta contínua — simulação isolada" meta="Sem ordens reais; valores em moeda de cotação">
+        <p>Início: {date(discovery.data?.started_at)} · Atualizado: {date(discovery.data?.updated_at)} · Candidatas LIVE: 0</p>
+        <p>Maker, grid e captura de spread: sem simulação de preenchimento por ausência de dados de fila. Arbitragem: {str(obj(discovery.data?.triangle).samples)} observações, {str(obj(discovery.data?.triangle).positive_snapshots)} positivas antes de arredondamento e latência.</p>
+        <div style={{overflowX:"auto"}}><table><thead><tr><th>Estratégia / par</th><th>Sinais</th><th>Operações</th><th>Acerto</th><th>Lucro realizado</th><th>Patrimônio marcado</th><th>Taxas</th><th>Drawdown</th></tr></thead><tbody>
+          {Object.entries(obj(discovery.data?.wallets)).sort((a,b)=>Number(obj(b[1]).equity)-Number(obj(a[1]).equity)).map(([key,value])=>{const w=obj(value); return <tr key={key}><td>{key}</td><td>{str(w.signals)}</td><td>{str(w.trades)}</td><td>{Number(w.trades)>0?pct(Number(w.wins)/Number(w.trades)):"—"}</td><td>{num(w.realized_pnl,4)}</td><td>{num(w.equity,4)}</td><td>{num(w.fees,4)}</td><td>{pct(w.max_drawdown)}</td></tr>})}
+        </tbody></table></div>
+        <p>Capital virtual: 20 por carteira independente. Ranking exploratório; mínimo operacional e elegibilidade sujeitos a filtros e conta. Nenhuma estratégia está aprovada.</p>
+        <p>Sinais recentes: {Array.isArray(discovery.data?.events) ? discovery.data.events.slice(-5).map((event: unknown) => {const e=obj(event); return `${date(e.at)} ${str(e.strategy)} ${str(e.action)}`}).join(" · ") || "nenhum" : "aguardando dados"}</p>
+      </Panel>
       <div className="grid-three">
         <Kpi
           label="Oportunidades aprovadas"
