@@ -7,16 +7,51 @@ quando PAPER_TRADING=false no .env, fornecendo uma barreira rígida de seguranç
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from decimal import Decimal
 from typing import Any
+
+import ccxt
 
 from database.connection import get_session
 from database.models import Order, Trade
-from exchange.base_exchange import BaseExchange
+from exchange.base_exchange import BaseExchange, OrderNotSentError
+from execution.order_intents import (
+    EntryBlocked,
+    ExecutionUncertain,
+    IntentRecord,
+    IntentRequest,
+    OrderIntentLedger,
+    OrderState,
+    to_decimal,
+)
+from execution.order_reconciler import normalize_exchange_order
+from risk.exchange_filters import check_market_order, floor_market_quantity
 from utils.helpers import utc_now
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
+
+_DEFINITIVE_REJECTIONS = (
+    ccxt.InsufficientFunds, ccxt.InvalidOrder, ccxt.BadSymbol, ccxt.BadRequest,
+    ccxt.AuthenticationError, ccxt.PermissionDenied,
+)
+_AMBIGUOUS_MARKERS = ("-1007", "-1006", "unknown", "timeout", "timed out", "try again")
+
+
+def is_definitive_rejection(exc: BaseException) -> bool:
+    """True only when the exchange ANSWERED with an explicit rejection or nothing was sent at all.
+
+    Timeouts, transport errors, 5xx, rate limits and any unclassified error are NOT rejections:
+    the order may exist. Messages mentioning unknown status are ambiguous even inside 4xx classes.
+    """
+    if isinstance(exc, OrderNotSentError):
+        return True
+    if isinstance(exc, ccxt.NetworkError):
+        return False
+    if isinstance(exc, _DEFINITIVE_REJECTIONS):
+        return not any(marker in str(exc).lower() for marker in _AMBIGUOUS_MARKERS)
+    return False
 
 
 @dataclass(frozen=True)
@@ -44,6 +79,8 @@ class OrderExecution:
     fee_source: str
     base_fee_quantity: float
     fills: tuple[OrderFill, ...]
+    intent_id: str | None = None
+    client_order_id: str | None = None
 
 
 class OrderExecutor:
@@ -58,13 +95,105 @@ class OrderExecutor:
         exchange: Uma implementação de BaseExchange inicializada.
     """
 
-    def __init__(self, exchange: BaseExchange) -> None:
+    def __init__(self, exchange: BaseExchange, intent_ledger: OrderIntentLedger | None = None) -> None:
         self._exchange = exchange
+        # Nenhuma ordem sai sem intencao duravel: o ledger e sempre obrigatorio.
+        self._ledger = intent_ledger if intent_ledger is not None else OrderIntentLedger()
 
     @property
     def exchange(self) -> BaseExchange:
         """Disponibiliza o adaptador de exchange configurado."""
         return self._exchange
+
+    @property
+    def intent_ledger(self) -> OrderIntentLedger:
+        return self._ledger
+
+    def _free_balance(self, asset: str) -> Decimal:
+        try:
+            balance = self._exchange.fetch_balance()
+            return to_decimal((balance.get("free") or {}).get(asset, 0) or 0)
+        except Exception as exc:
+            raise EntryBlocked(f"FREE_BALANCE_UNAVAILABLE:{type(exc).__name__}") from exc
+
+    def _exact_quantity(self, symbol: str, side: str, quantity: float, price: float) -> Decimal:
+        """Arredonda PARA BAIXO aos passos da exchange e valida; nunca aumenta a quantidade."""
+        value = to_decimal(quantity)
+        reader = getattr(self._exchange, "fetch_exact_symbol_filters", None)
+        if not callable(reader):
+            return value
+        try:
+            filters = reader(symbol)
+        except Exception as exc:
+            raise EntryBlocked(f"FILTERS_UNAVAILABLE:{type(exc).__name__}") from exc
+        rounded = floor_market_quantity(filters, value)
+        check = check_market_order(filters, rounded, to_decimal(price),
+                                   notional_buffer=Decimal("0.01") if side == "BUY" else Decimal(0))
+        if not check.ok:
+            raise EntryBlocked("EXCHANGE_FILTERS:" + ",".join(check.reasons))
+        return rounded
+
+    def _register_intent(
+        self, *, trade: Trade, symbol: str, side: str, quantity: float, price: float,
+        available: float | None, cash_floor: float,
+    ) -> IntentRecord:
+        base, quote = symbol.split("/", maxsplit=1)
+        exact_quantity = self._exact_quantity(symbol, side, quantity, price)
+        free = to_decimal(available) if available is not None else self._free_balance(quote if side == "BUY" else base)
+        trade_id = getattr(trade, "id", None)
+        if side == "BUY":
+            decision_key = f"trade:{trade_id}:BUY"
+        else:
+            prior = sum(1 for r in self._ledger.list_intents(symbol=symbol)
+                        if r.side == "SELL" and r.context.get("trade_id") == trade_id)
+            decision_key = f"trade:{trade_id}:SELL:{prior}"
+        return self._ledger.create_intent(
+            IntentRequest(
+                symbol=symbol, side=side, quantity=exact_quantity, reference_price=to_decimal(price),
+                strategy=str(getattr(trade, "strategy_name", "") or "UNKNOWN"), decision_key=decision_key,
+                context={"trade_id": trade_id, "timeframe": getattr(trade, "timeframe", "")},
+                cash_floor=to_decimal(cash_floor)),
+            available=free)
+
+    def _dispatch(self, record: IntentRecord, *, trade_id: int, symbol: str, side: str, quantity: float,
+                  price: float) -> OrderExecution:
+        """Persisted intent -> irreversible claim -> single send -> evidence. Never resends."""
+        if record.state == OrderState.REJECTED:
+            raise EntryBlocked(f"LOCAL_REJECTION:{record.reason}")
+        claimed = self._ledger.claim_dispatch(record.id)
+        if claimed is None:
+            # Someone else may already have sent this order: never treat it as 'not sent'.
+            raise ExecutionUncertain(record.id, record.client_order_id, "DISPATCH_ALREADY_CLAIMED_OR_NOT_RESERVED")
+        try:
+            # Send EXACTLY what was persisted (already rounded to the exchange steps).
+            quantity = float(record.quantity)
+            raw_order = self._exchange.create_market_order(
+                symbol, side.lower(), quantity, client_order_id=record.client_order_id)
+        except BaseException as exc:
+            definitive = is_definitive_rejection(exc)
+            self._ledger.record_submission_error(
+                record.id, definitive_rejection=definitive, reason=f"{type(exc).__name__}")
+            if definitive or not isinstance(exc, Exception):
+                raise
+            raise ExecutionUncertain(record.id, record.client_order_id, type(exc).__name__) from exc
+        try:
+            recorded = self._ledger.record_observation(
+                record.id, normalize_exchange_order(raw_order, symbol=symbol))
+        except Exception as exc:
+            # The order was sent: the ledger stays SUBMITTING/UNKNOWN and the reconciler resolves it.
+            raise ExecutionUncertain(record.id, record.client_order_id,
+                                     f"RESPONSE_NOT_RECORDED:{type(exc).__name__}") from exc
+        if recorded.state == OrderState.RECONCILIATION_REQUIRED:
+            raise ExecutionUncertain(record.id, record.client_order_id, "EXCHANGE_EVIDENCE_CONFLICT")
+        try:
+            execution = self._normalize_and_persist(
+                raw_order=raw_order, trade_id=trade_id, symbol=symbol, side=side, quantity=quantity,
+                fallback_price=price, intent_id=record.id)
+        except Exception as exc:
+            # Fills already live in the ledger; the position is rebuilt from it by the reconciliation step.
+            raise ExecutionUncertain(record.id, record.client_order_id,
+                                     f"POST_FILL_PROCESSING_FAILED:{type(exc).__name__}") from exc
+        return replace(execution, intent_id=record.id, client_order_id=record.client_order_id)
 
     def execute_market_buy(
         self,
@@ -72,9 +201,15 @@ class OrderExecutor:
         symbol: str,
         quantity: float,
         price: float,
+        *,
+        available_quote: float | None = None,
+        cash_floor: float = 0.0,
     ) -> OrderExecution:
         """
         Envia uma compra a mercado ao vivo e persiste o registro da ordem.
+
+        A intencao e a reserva de capital sao gravadas ANTES do envio; um timeout levanta
+        ExecutionUncertain (nunca cancela nem reenvia).
 
         Argumentos:
             trade: Objeto ORM Trade relacionado (deve já estar persistido).
@@ -93,16 +228,9 @@ class OrderExecutor:
             quantity,
             price,
         )
-        raw_order = self._exchange.create_market_order(symbol, "buy", quantity)
-
-        return self._normalize_and_persist(
-            raw_order=raw_order,
-            trade_id=trade.id,
-            symbol=symbol,
-            side="BUY",
-            quantity=quantity,
-            fallback_price=price,
-        )
+        record = self._register_intent(trade=trade, symbol=symbol, side="BUY", quantity=quantity, price=price,
+                                       available=available_quote, cash_floor=cash_floor)
+        return self._dispatch(record, trade_id=trade.id, symbol=symbol, side="BUY", quantity=quantity, price=price)
 
     def execute_market_sell(
         self,
@@ -110,6 +238,8 @@ class OrderExecutor:
         symbol: str,
         quantity: float,
         price: float,
+        *,
+        available_base: float | None = None,
     ) -> OrderExecution:
         """
         Envia uma venda a mercado ao vivo e persiste o registro da ordem.
@@ -131,16 +261,9 @@ class OrderExecutor:
             quantity,
             price,
         )
-        raw_order = self._exchange.create_market_order(symbol, "sell", quantity)
-
-        return self._normalize_and_persist(
-            raw_order=raw_order,
-            trade_id=trade.id,
-            symbol=symbol,
-            side="SELL",
-            quantity=quantity,
-            fallback_price=price,
-        )
+        record = self._register_intent(trade=trade, symbol=symbol, side="SELL", quantity=quantity, price=price,
+                                       available=available_base, cash_floor=0.0)
+        return self._dispatch(record, trade_id=trade.id, symbol=symbol, side="SELL", quantity=quantity, price=price)
 
     def _normalize_and_persist(
         self,
@@ -151,6 +274,7 @@ class OrderExecutor:
         side: str,
         quantity: float,
         fallback_price: float,
+        intent_id: str | None = None,
     ) -> OrderExecution:
         exchange_order_id = str(raw_order.get("id") or "")
         status = str(raw_order.get("status") or "unknown").upper()
@@ -164,28 +288,35 @@ class OrderExecutor:
             else float(raw_order.get("average") or raw_order.get("price") or fallback_price)
         )
 
-        with get_session() as session:
-            for fill in fills:
-                session.add(
-                    Order(
-                        trade_id=trade_id,
-                        exchange_order_id=exchange_order_id,
-                        symbol=symbol,
-                        order_type="MARKET",
-                        side=side,
-                        status=status,
-                        price=fill.price,
-                        quantity=fill.quantity,
-                        filled_quantity=fill.quantity,
-                        fee=float(fill.fee_cost or 0.0),
-                        fee_currency=fill.fee_currency,
-                        fee_usdt=fill.fee_usdt,
-                        fee_source=fill.fee_source,
-                        fee_conversion_price=fill.fee_conversion_price,
-                        base_fee_quantity=fill.base_fee_quantity,
-                        timestamp=utc_now(),
+        try:
+            with get_session() as session:
+                for fill in fills:
+                    session.add(
+                        Order(
+                            trade_id=trade_id,
+                            exchange_order_id=exchange_order_id,
+                            symbol=symbol,
+                            order_type="MARKET",
+                            side=side,
+                            status=status,
+                            price=fill.price,
+                            quantity=fill.quantity,
+                            filled_quantity=fill.quantity,
+                            fee=float(fill.fee_cost or 0.0),
+                            fee_currency=fill.fee_currency,
+                            fee_usdt=fill.fee_usdt,
+                            fee_source=fill.fee_source,
+                            fee_conversion_price=fill.fee_conversion_price,
+                            base_fee_quantity=fill.base_fee_quantity,
+                            timestamp=utc_now(),
+                        )
                     )
-                )
+        except Exception as exc:
+            if intent_id is None:
+                raise
+            # A ordem JA existe na exchange e no ledger: nunca converter isto em "ordem nao executada".
+            logger.error("ORDERS_TABLE_WRITE_FAILED intent=%s order_id=%s: %s", intent_id, exchange_order_id, type(exc).__name__)
+            self._ledger.record_anomaly(intent_id, "ORDERS_TABLE_WRITE_FAILED", {"error": type(exc).__name__})
 
         fee_currencies = {fill.fee_currency for fill in fills if fill.fee_currency}
         fee_costs = [fill.fee_cost for fill in fills]

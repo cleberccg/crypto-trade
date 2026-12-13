@@ -9,13 +9,15 @@ por ccxt.
 from __future__ import annotations
 
 import os
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import ccxt
 import pandas as pd
 
 from config.settings import settings
-from exchange.base_exchange import BaseExchange
+from exchange.base_exchange import BaseExchange, OrderNotSentError
+from risk.exchange_filters import SymbolFilters, filters_from_ccxt_market
 from utils.helpers import normalize_ohlcv_dataframe, retry, timeit, timestamp_to_datetime
 from utils.logger import get_logger
 from utils.validators import validate_symbol, validate_timeframe
@@ -46,6 +48,7 @@ class BinanceClient(BaseExchange):
 
     def __init__(self) -> None:
         self._exchange: ccxt.binance | None = None
+        self._markets_loaded_at: datetime | None = None
 
     # ------------------------------------------------------------------
     # Conexao
@@ -76,6 +79,7 @@ class BinanceClient(BaseExchange):
 
         # Carrega os mercados antecipadamente para que as chamadas seguintes não gerem solicitações extras
         self._exchange.load_markets()
+        self._markets_loaded_at = datetime.now(timezone.utc)
         self._sync_time_offset(context="connect")
         logger.debug("Markets loaded - %d symbols available.", len(self._exchange.markets))
 
@@ -213,14 +217,17 @@ class BinanceClient(BaseExchange):
         symbol: str,
         side: str,
         quantity: float,
+        client_order_id: str | None = None,
     ) -> dict[str, Any]:
-        """Envia uma ordem a mercado."""
+        """Envia uma ordem a mercado. Sem retry automatico: o resultado de um timeout e desconhecido."""
         self._guard_live_trading()
         symbol = validate_symbol(symbol)
         logger.info(
             "create_market_order - symbol=%s side=%s qty=%s", symbol, side, quantity
         )
-        order = self._client.create_order(symbol, "market", side, quantity)
+        # ccxt traduz 'clientOrderId' para newClientOrderId; sem ele injeta um id aleatorio perdido em timeouts.
+        params = {"clientOrderId": client_order_id} if client_order_id else {}
+        order = self._client.create_order(symbol, "market", side, quantity, None, params)
         logger.info("Market order placed - id=%s status=%s", order["id"], order["status"])
         return order
 
@@ -268,6 +275,28 @@ class BinanceClient(BaseExchange):
         orders = self._client.fetch_open_orders(symbol)
         logger.debug("fetch_open_orders - found %d open orders.", len(orders))
         return orders
+
+    def fetch_order_by_client_id(self, symbol: str, client_order_id: str) -> dict[str, Any] | None:
+        """GET de ordem por client id. None = 'nao encontrada' (NAO prova ausencia). Sem retry."""
+        symbol = validate_symbol(symbol)
+        try:
+            return self._client.fetch_order(None, symbol, {"origClientOrderId": client_order_id})
+        except ccxt.OrderNotFound:
+            return None
+
+    def fetch_order_trades(self, symbol: str, exchange_order_id: str) -> list[dict[str, Any]]:
+        """GET dos trades (fills com tradeId e comissao) de uma ordem. Somente leitura."""
+        symbol = validate_symbol(symbol)
+        return list(self._client.fetch_my_trades(symbol, None, None, {"orderId": exchange_order_id}))
+
+    def fetch_exact_symbol_filters(self, symbol: str, *, max_age: timedelta = timedelta(hours=6)) -> SymbolFilters:
+        """Filtros exatos (Decimal) do simbolo; recarrega os mercados (endpoint publico) quando o snapshot envelhece."""
+        symbol = validate_symbol(symbol)
+        now = datetime.now(timezone.utc)
+        if self._markets_loaded_at is None or now - self._markets_loaded_at > max_age:
+            self._client.load_markets(True)
+            self._markets_loaded_at = now
+        return filters_from_ccxt_market(self._client.market(symbol), captured_at=self._markets_loaded_at)
 
     def fetch_symbol_trading_filters(self, symbol: str) -> dict[str, float]:
         """Retorna os filtros oficiais de negociação da Binance para um ativo."""
@@ -323,12 +352,12 @@ class BinanceClient(BaseExchange):
         Isso evita o envio acidental de ordens reais durante os testes.
         """
         if settings.is_paper_trading:
-            raise RuntimeError(
+            raise OrderNotSentError(
                 "Live order rejected: paper trading mode is active. "
                 "Set PAPER_TRADING=false in .env to enable real orders."
             )
         if not _REAL_ORDERS_ARMED:
-            raise RuntimeError(
+            raise OrderNotSentError(
                 "Live order rejected: real orders are not armed. "
                 "Start 'main.py live' with --enable-real-orders to allow them."
             )

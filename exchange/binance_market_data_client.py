@@ -181,7 +181,7 @@ class BinanceMarketDataClient(BaseExchange):
     def fetch_balance(self) -> dict[str, Any]:
         raise RuntimeError("Read-only market data client does not expose account balance.")
 
-    def create_market_order(self, symbol: str, side: str, quantity: float) -> dict[str, Any]:
+    def create_market_order(self, symbol: str, side: str, quantity: float, client_order_id: str | None = None) -> dict[str, Any]:
         raise RuntimeError("Read-only market data client cannot place orders.")
 
     def create_limit_order(

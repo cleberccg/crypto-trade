@@ -1,0 +1,50 @@
+# CryptoTrade — Roadmap de Recuperação Técnica e Validação Econômica
+
+Atualizado: 2026-12-13 (sessão de implementação local; nenhum push, deploy, ordem real ou acesso a endpoint privado).
+
+Regra do programa: aprovação técnica ≠ aprovação econômica. Um NO-GO fundamentado é resultado válido.
+
+## Linha de base verificada
+
+| Item | Valor |
+|---|---|
+| Commit de referência da Etapa 1 | `cc0192df` (existe; `git cat-file -t` = commit) |
+| Estado Git no início | árvore limpa, HEAD = `cc0192df` |
+| Processos Python/worker em execução (somente leitura) | nenhum |
+| CCXT instalado | 4.5.60 (user site); `clientOrderId` → `newClientOrderId`; sem id, CCXT injeta id aleatório que se perde em timeout |
+
+SHA-256 dos artefatos operacionais (antes; devem permanecer idênticos — o harness isolado recomputa antes/depois):
+
+| Artefato | SHA-256 |
+|---|---|
+| .env | FFDC49A4B16D05446D74B7A51525BCA724AD3165C7899AC855474F00F8A2270A |
+| optimization/results/live_positions.json | 4AC327579F3D33461F014F2D5DF42E8177EE6E38E9835A7E4F60F316D01D3D1B |
+| optimization/results/live_engine_diagnostics.json | 46A593FEEC76638EBF70218984F1C5D964D373BD42E3D852A1BBB2ABEE2D2C66 |
+| logs/application.log | F7E7682C804B0A575FD5038B0B2591754B550EFECED38D066A6B43200A2F5727 |
+| optimization/results/platform_last_audit.json | 5E932B959896FF73070386F56653149E188F0FC270F5255151D56045925736BE |
+
+Testes: `python -B scripts/run_isolated_tests.py <arquivos>` copia código rastreado/novo para um diretório temporário, remove ambiente herdado, desabilita dotenv, usa banco sintético e bloqueia rede, subprocessos, leitura da árvore original e escrita fora do laboratório. (Interpretador sem `-I`: pytest está no user site.)
+
+## Etapas
+
+| # | Etapa | Status | Commit | Documento |
+|---|---|---|---|---|
+| 1 | Segurança operacional | CONCLUÍDA (local); provisionamento produtivo PENDENTE | `cc0192df` | `ETAPA_01_SEGURANCA.md` |
+| 2 | Integridade financeira e execução confiável | CONCLUÍDA — GO técnico em simulação (semântica real da exchange NÃO validada) | `fix(execution): implement durable order intents and reconciliation` (hash na etapa seguinte) | `ETAPA_02_INTEGRIDADE_FINANCEIRA.md` |
+| 3 | Risco, capital e inventário | NÃO INICIADA | — | `ETAPA_03_RISCO_E_CAPITAL.md` |
+| 4 | Backtesting e simulação confiável | NÃO INICIADA | — | `ETAPA_04_SIMULACAO_CONFIAVEL.md` |
+| 5 | Base histórica e protocolo de pesquisa | NÃO INICIADA | — | `ETAPA_05_DADOS_E_PROTOCOLO.md` |
+| 6 | Pesquisa quantitativa | NÃO INICIADA | — | `ETAPA_06_PESQUISA_QUANTITATIVA.md` |
+| 7 | Validação prospectiva / paper | NÃO INICIADA (depende de GO econômico da Etapa 6) | — | `ETAPA_07_VALIDACAO_PROSPECTIVA.md` |
+| 8 | Preparação para retorno ao LIVE | NÃO INICIADA (depende de 1–7) | — | `ETAPA_08_PREPARACAO_LIVE.md` |
+| C | Organização e qualidade | NÃO INICIADA | — | `QUALIDADE_E_MANUTENIBILIDADE.md` |
+
+Dependências: 2 → 3 → 4 → 5 → 6 → 7 → 8. A etapa 6 só aprova estratégia com evidência pré-registrada; sem aprovação, 7 e 8 não avançam.
+
+## Bloqueios e riscos globais
+
+- Testes pré-existentes que falham de forma idêntica no commit de referência (não introduzidos pelo programa): `test_asset_ranking_monitor`, `test_binance_audit_env`, `test_donchian_three_year`, `test_execution_framework_optimization`, `test_legacy_close_mysql` (exige MySQL), `test_logging_multiprocess`, `test_manual_close_accounting`, `test_order_capital_safety(_mysql)`, `test_spot_economic_audit`, `test_strategies`. Pendência de correção separada.
+- Ledger de intenções é SQLite local (host único); persistência MySQL/InnoDB e consultas reais (`fetch_order_by_client_id`) pendentes de validação autorizada.
+- Configuração segura (Etapa 1) ainda não provisionada em produção.
+- O processo LIVE em execução (se houver) mantém código antigo em memória; alterações locais só valem após reinício autorizado.
+- LIVE (Sma200RegimeGated v1, BNB/USDT, 4h) permanece SEM evidência econômica suficiente.

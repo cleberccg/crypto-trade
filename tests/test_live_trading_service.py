@@ -86,7 +86,7 @@ class _FakeExchange:
     def fetch_order_book(self, symbol: str, limit: int = 20) -> dict:
         return {"bids": [], "asks": []}
 
-    def create_market_order(self, symbol: str, side: str, quantity: float) -> dict:
+    def create_market_order(self, symbol: str, side: str, quantity: float, client_order_id: str | None = None) -> dict:
         return {"id": "1", "status": "closed", "filled": quantity, "price": 100.0}
 
     def create_limit_order(self, symbol: str, side: str, quantity: float, price: float) -> dict:

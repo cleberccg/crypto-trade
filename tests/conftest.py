@@ -78,6 +78,12 @@ def make_ohlcv(
 # ---------------------------------------------------------------------------
 
 
+@pytest.fixture(autouse=True)
+def _isolated_order_intent_ledger(tmp_path, monkeypatch):
+    """Nenhum teste pode tocar o ledger de intencoes real (data/order_intents)."""
+    monkeypatch.setenv("ORDER_INTENT_DB_PATH", str(tmp_path / "order_intents.sqlite3"))
+
+
 @pytest.fixture
 def ohlcv_df() -> pd.DataFrame:
     """DataFrame OHLCV padrão com 200 candles."""

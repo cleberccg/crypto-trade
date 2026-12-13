@@ -134,7 +134,7 @@ class _ScriptedExchange:
     def fetch_open_orders(self, symbol=None) -> list:
         return list(self._open_orders)
 
-    def create_market_order(self, symbol: str, side: str, quantity: float) -> dict:
+    def create_market_order(self, symbol: str, side: str, quantity: float, client_order_id: str | None = None) -> dict:
         return {
             "id": "fake_market_order",
             "status": "closed",

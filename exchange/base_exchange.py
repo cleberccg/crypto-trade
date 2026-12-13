@@ -14,6 +14,10 @@ from typing import Any
 import pandas as pd
 
 
+class OrderNotSentError(RuntimeError):
+    """Levantada ANTES de qualquer requisicao de ordem: comprovadamente nada foi enviado."""
+
+
 class BaseExchange(ABC):
     """
     Interface abstrata que todo adaptador de exchange deve implementar.
@@ -90,6 +94,7 @@ class BaseExchange(ABC):
         symbol: str,
         side: str,
         quantity: float,
+        client_order_id: str | None = None,
     ) -> dict[str, Any]:
         """
         Envia uma ordem a mercado.
@@ -98,6 +103,7 @@ class BaseExchange(ABC):
             symbol: Par de negociação.
             side: ``buy`` ou ``sell``.
             quantity: Quantidade na moeda base.
+            client_order_id: Identificador persistido antes do envio (permite consulta posterior).
 
         Retorno:
             Dict de resposta da ordem da exchange.

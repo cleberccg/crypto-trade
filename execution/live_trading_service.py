@@ -20,6 +20,8 @@ from exchange.base_exchange import BaseExchange
 from execution.hypothesis_runtime import hypothesis_gate_config_from_payload, wrap_strategy_with_hypothesis
 from execution.live_risk_service import LiveRiskService
 from execution.order_executor import OrderExecutor
+from execution.order_intents import EntryBlocked, ExecutionUncertain, IntentRecord, OrderIntentLedger, OrderState
+from execution.order_reconciler import OrderReconciler
 from monitoring.asset_ranking import AssetRankingMonitor
 from monitoring.live_diagnostics import record_evaluation
 from risk.portfolio_value_provider import BinancePortfolioValueProvider
@@ -191,10 +193,24 @@ class _LivePositionStore:
 class _TradeStub:
     """Objeto mínimo semelhante a Trade que contém somente o ID persistido."""
 
-    __slots__ = ("id",)
+    __slots__ = ("id", "strategy_name", "timeframe")
 
-    def __init__(self, trade_id: int) -> None:
+    def __init__(self, trade_id: int, strategy_name: str = "", timeframe: str = "") -> None:
         self.id = trade_id
+        self.strategy_name = strategy_name
+        self.timeframe = timeframe
+
+
+@dataclass(frozen=True)
+class _RecoveredOrder:
+    """Resultado de SELL reconstruido do ledger duravel (mesma interface usada pela contabilidade de saida)."""
+
+    price: float
+    filled_quantity: float
+    base_fee_quantity: float
+    fee_usdt: float | None
+    status: str
+    intent_id: str
 
 
 # ---------------------------------------------------------------------------
@@ -258,6 +274,7 @@ class LiveTradingService:
         self._saved_positions: dict[int, LivePositionState] = {}
         self._active_positions: dict[tuple[str, str, str], LivePositionState] = {}
         self._runtime_store: Any = None
+        self._intent_ledger: OrderIntentLedger | None = None
         self._sell_blocks: dict[int, str] = {}
         self._last_exit_filled = False
         self._last_terminal_position_summary: tuple[str, ...] | None = None
@@ -276,6 +293,8 @@ class LiveTradingService:
             live_risk_service = startup["live_risk_service"]
             risk_manager = startup["risk_manager"]
             order_executor = startup["order_executor"]
+            ledger_candidate = getattr(order_executor, "intent_ledger", None)
+            self._intent_ledger = ledger_candidate if isinstance(ledger_candidate, OrderIntentLedger) else None
             last_known_free_usdt = float(startup["free_usdt"])
             cycles = 0
 
@@ -311,12 +330,14 @@ class LiveTradingService:
                 )
 
             # Reconcilia quaisquer posições abertas existentes ao reiniciar
+            self._resolve_order_intents(exchange, None)
             open_positions = self._reconcile_on_startup(
                 cfg=cfg,
                 exchange=exchange,
                 store=store,
                 target_contexts=target_contexts,
             )
+            self._apply_pending_intents(open_positions)
             self._store_save_positions(store=store, positions=open_positions)
             self._wait_for_startup_release(cfg, open_positions)
 
@@ -344,6 +365,8 @@ class LiveTradingService:
 
             while True:
                 cycles += 1
+                if self._intent_ledger is not None and self._resolve_order_intents(exchange, open_positions):
+                    self._store_save_positions(store=store, positions=open_positions)
                 if self._legacy_close_coordinator is not None:
                     try:
                         self._legacy_close_coordinator.tick(self, exchange, target_contexts)
@@ -893,6 +916,11 @@ class LiveTradingService:
             raise RuntimeError("MANUAL_CLOSE_JSON_RECOVERY_REQUIRED")
         db_states = self._db_load_all_open_trade_states_with_retry(cfg=cfg)
         states = dict(db_states)
+        # Entradas com resultado ainda nao aplicado (ex.: UNKNOWN) tem Trade OPEN com qtd 0: o ledger e o dono.
+        for pending_trade_id in self._pending_entry_trade_ids():
+            pending_state = states.get(pending_trade_id)
+            if pending_state is not None and pending_state.quantity <= 0:
+                states.pop(pending_trade_id)
         for trade_id, saved in self._saved_positions.items():
             current = states.get(trade_id)
             if current is None:
@@ -1006,6 +1034,149 @@ class LiveTradingService:
             self._sleep_fn(1.0)
 
     # ------------------------------------------------------------------
+    # Ledger de intencoes de ordem
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _ledger_of(service: Any) -> OrderIntentLedger | None:
+        ledger = getattr(getattr(service, "_order_executor", None), "intent_ledger", None)
+        return ledger if isinstance(ledger, OrderIntentLedger) else None
+
+    @staticmethod
+    def _mark_applied(ledger: OrderIntentLedger | None, intent_id: str | None) -> None:
+        if ledger is None or not intent_id:
+            return
+        try:
+            ledger.mark_position_applied(intent_id)
+        except Exception as exc:  # fica pendente: novas entradas continuam bloqueadas
+            logger.error("Falha ao marcar intent %s como aplicada: %s", intent_id, type(exc).__name__)
+
+    def _cancel_entry_trade(self, ledger: OrderIntentLedger | None, trade_id: int) -> None:
+        """Cancela o Trade da entrada SOMENTE se o ledger comprova que nenhuma ordem pode existir."""
+        if ledger is not None:
+            record = ledger.find(decision_key=f"trade:{trade_id}:BUY")
+            if record is not None:
+                if record.state in (OrderState.CREATED, OrderState.RESERVED) and not record.attempts:
+                    ledger.abort_never_dispatched(record.id, "TRADE_CANCELLED_BEFORE_DISPATCH")
+                    record = ledger.get(record.id)
+                provably_unsent = record.state == OrderState.REJECTED or (
+                    record.state == OrderState.CANCELED and record.executed_quantity == 0)
+                if not provably_unsent:
+                    logger.critical(
+                        "Trade %d NAO cancelado: ordem BUY pode existir (intent=%s estado=%s). "
+                        "Reconciliacao obrigatoria.", trade_id, record.id, record.state.value)
+                    return
+                self._db_cancel_trade(trade_id)
+                self._mark_applied(ledger, record.id)
+                return
+        self._db_cancel_trade(trade_id)
+
+    def _resolve_order_intents(
+        self, exchange: BaseExchange, open_positions: dict[tuple[str, str, str], LivePositionState] | None,
+    ) -> bool:
+        """Consulta (somente leitura) ordens incertas e aplica resultados terminais uma unica vez."""
+        ledger = self._intent_ledger
+        if ledger is None:
+            return False
+        try:
+            if ledger.unresolved():
+                OrderReconciler(ledger, exchange).reconcile_all()
+        except Exception as exc:  # estado permanece no ledger; entradas seguem bloqueadas
+            logger.error("Reconciliacao de intencoes falhou: %s", type(exc).__name__)
+        if open_positions is None:
+            return False
+        return self._apply_pending_intents(open_positions)
+
+    def _pending_entry_trade_ids(self) -> set[int]:
+        ledger = self._intent_ledger
+        if ledger is None:
+            return set()
+        pending: set[int] = set()
+        for record in ledger.list_intents():
+            if record.side == "BUY" and record.position_applied_at is None and record.context.get("trade_id") is not None:
+                pending.add(int(record.context["trade_id"]))
+        return pending
+
+    def _apply_pending_intents(self, open_positions: dict[tuple[str, str, str], LivePositionState]) -> bool:
+        ledger = self._intent_ledger
+        if ledger is None:
+            return False
+        changed = False
+        for record in ledger.pending_position_application():
+            if record.context.get("trade_id") is None:
+                continue
+            try:
+                applied = (self._apply_buy_intent(ledger, record, open_positions) if record.side == "BUY"
+                           else self._apply_sell_intent(ledger, record, open_positions))
+            except Exception:
+                logger.exception("Aplicacao do intent %s falhou; permanece pendente e bloqueante.", record.id)
+                continue
+            changed = changed or applied
+        return changed
+
+    @staticmethod
+    def _intent_fee_usdt(record: IntentRecord, avg_price: float) -> tuple[float | None, bool]:
+        """USDT-equivalent fee only when every fee asset is quote or base (no guessed conversions)."""
+        total = 0.0
+        for asset, amount in record.fees.items():
+            if asset == record.quote_asset:
+                total += float(amount)
+            elif asset == record.base_asset:
+                total += float(amount) * avg_price
+            elif amount:
+                return None, False
+        return total, bool(record.accounting_complete)
+
+    def _apply_buy_intent(self, ledger: OrderIntentLedger, record: IntentRecord,
+                          open_positions: dict[tuple[str, str, str], LivePositionState]) -> bool:
+        trade_id = int(record.context["trade_id"])
+        position_qty = float(record.base_delta)
+        if record.executed_quantity <= 0 or position_qty <= 0:
+            self._db_cancel_trade(trade_id)
+            ledger.mark_position_applied(record.id)
+            return False
+        avg_price = float(record.cumulative_quote / record.executed_quantity)
+        fee_usdt, fee_complete = self._intent_fee_usdt(record, avg_price)
+        self._db_update_trade_after_buy(
+            trade_id=trade_id, fill_price=avg_price, fill_qty=position_qty,
+            stake_amount=float(-record.quote_delta), entry_fee_usdt=fee_usdt,
+            fee_accounting_complete=fee_complete and fee_usdt is not None)
+        state = self._db_load_trade_state(trade_id)
+        if state is None:
+            logger.error("Intent %s aplicado ao DB mas trade %d nao carregavel; permanece pendente.", record.id, trade_id)
+            return False
+        state = replace(state, exchange_order_id=record.exchange_order_id or "")
+        open_positions[state.context_key] = state
+        ledger.mark_position_applied(record.id)
+        logger.warning("Posicao recuperada do ledger: trade_id=%d qty=%.8f intent=%s", trade_id, position_qty, record.id)
+        return True
+
+    def _apply_sell_intent(self, ledger: OrderIntentLedger, record: IntentRecord,
+                           open_positions: dict[tuple[str, str, str], LivePositionState]) -> bool:
+        trade_id = int(record.context["trade_id"])
+        position = next((p for p in open_positions.values() if p.trade_id == trade_id), None)
+        if position is None:
+            logger.error("Intent SELL %s sem posicao carregada para trade %d; permanece pendente.", record.id, trade_id)
+            return False
+        if record.executed_quantity <= 0:
+            position.exit_pending = False
+            self._sell_blocks.pop(trade_id, None)
+            ledger.mark_position_applied(record.id)
+            return True
+        avg_price = float(record.cumulative_quote / record.executed_quantity)
+        fee_usdt, _ = self._intent_fee_usdt(record, avg_price)
+        recovered = _RecoveredOrder(
+            price=avg_price, filled_quantity=float(record.executed_quantity),
+            base_fee_quantity=float(record.fees.get(record.base_asset, 0)), fee_usdt=fee_usdt,
+            status="FILLED" if record.state == OrderState.FILLED else "CANCELED", intent_id=record.id)
+        closed = self._apply_sell_result(
+            position=position, order=recovered, close_price=avg_price, reason="RECOVERED_FROM_INTENT",
+            sell_quantity=float(position.quantity), order_quantity=float(record.quantity), exchange=None)
+        if closed:
+            open_positions.pop(position.context_key, None)
+        return True
+
+    # ------------------------------------------------------------------
     # Entrada na posição
     # ------------------------------------------------------------------
 
@@ -1070,6 +1241,12 @@ class LiveTradingService:
             return None
 
         # Persiste Trade ANTES de enviar a ordem (a chave estrangeira de Order exige trade.id)
+        ledger = self._ledger_of(live_risk_service)
+        if ledger is not None:
+            block = ledger.entry_block_reason(cfg.symbol)
+            if block:
+                logger.error("BUY bloqueado pelo ledger de intencoes: %s", block)
+                return None
         trade_id = self._db_create_trade(
             symbol=cfg.symbol,
             strategy_name=cfg.strategy_name,
@@ -1086,7 +1263,7 @@ class LiveTradingService:
             logger.error("Falha ao criar Trade no banco. Abortando entrada.")
             return None
 
-        trade_stub = _TradeStub(trade_id)
+        trade_stub = _TradeStub(trade_id, cfg.strategy_name, cfg.timeframe)
 
         original_provider = getattr(live_risk_service, "_portfolio_value_provider", None)
 
@@ -1110,32 +1287,46 @@ class LiveTradingService:
                 trailing_stop_pct=signal.trailing_stop_pct,
                 strategy_score=float(signal.score or 1.0),
             )
+        except EntryBlocked as exc:
+            # Bloqueio local antes de qualquer envio: comprovadamente nada foi enviado.
+            logger.warning("Entrada bloqueada antes do envio (%s). Trade id=%d cancelado.", exc.reason, trade_id)
+            self._db_cancel_trade(trade_id)
+            return None
+        except ExecutionUncertain as exc:
+            # Timeout/falha de comunicacao NAO e cancelamento: a ordem pode existir. O trade permanece
+            # OPEN (qtd 0) como dono da futura reconciliacao; novas entradas ficam bloqueadas pelo ledger.
+            logger.critical(
+                "EXECUCAO_INCERTA BUY trade_id=%d intent=%s client_order_id=%s motivo=%s. "
+                "Trade preservado; entradas bloqueadas ate reconciliacao.",
+                trade_id, exc.intent_id, exc.client_order_id, exc.reason,
+            )
+            return None
         except ccxt.InsufficientFunds as exc:
             logger.warning(
                 "Entrada rejeitada - saldo insuficiente: %s. Continuando loop.", exc
             )
-            self._db_cancel_trade(trade_id)
+            self._cancel_entry_trade(ledger, trade_id)
             return None
         except (ccxt.InvalidOrder, ccxt.BadRequest, ccxt.BadSymbol) as exc:
             logger.warning(
                 "Entrada rejeitada - filtro/ordem invalida Binance: %s. "
                 "Continuando loop.", exc,
             )
-            self._db_cancel_trade(trade_id)
+            self._cancel_entry_trade(ledger, trade_id)
             return None
         except ccxt.NetworkError as exc:
             logger.warning(
                 "Falha de rede ao enviar ordem de compra: %s. "
                 "Trade id=%d cancelado. Continuando loop.", exc, trade_id,
             )
-            self._db_cancel_trade(trade_id)
+            self._cancel_entry_trade(ledger, trade_id)
             return None
         except Exception as exc:
             logger.error(
                 "Erro inesperado ao executar compra: %s. "
                 "Trade id=%d cancelado. Continuando loop.", exc, trade_id,
             )
-            self._db_cancel_trade(trade_id)
+            self._cancel_entry_trade(ledger, trade_id)
             return None
         finally:
             if original_provider is not None:
@@ -1145,10 +1336,11 @@ class LiveTradingService:
         fill_qty = max(0.0, float(result.order.filled_quantity or 0.0))
         if fill_qty <= 0.0:
             logger.error(
-                "Ordem BUY sem quantidade executada (status=%s). Trade id=%d cancelado.",
+                "Ordem BUY sem quantidade executada (status=%s). Trade id=%d "
+                "cancelado somente se o ledger comprovar estado terminal sem fills.",
                 getattr(result.order, "status", "?"), trade_id,
             )
-            self._db_cancel_trade(trade_id)
+            self._cancel_entry_trade(ledger, trade_id)
             return None
         base_fee_qty = max(0.0, float(result.order.base_fee_quantity or 0.0))
         position_qty = max(0.0, fill_qty - base_fee_qty)
@@ -1168,6 +1360,7 @@ class LiveTradingService:
             entry_fee_usdt=entry_fee_usdt,
             fee_accounting_complete=fee_complete,
         )
+        self._mark_applied(ledger, getattr(result.order, "intent_id", None))
 
         state = LivePositionState(
             trade_id=trade_id,
@@ -1366,7 +1559,7 @@ class LiveTradingService:
             if dust_reason:
                 self._detach_dust(position, dust_reason)
                 return False
-        trade_stub = _TradeStub(position.trade_id)
+        trade_stub = _TradeStub(position.trade_id, position.strategy, position.timeframe)
         sell_quantity = float(position.quantity)
         order_quantity = sell_quantity
         if exchange is not None:
@@ -1438,10 +1631,25 @@ class LiveTradingService:
                 exc,
             )
             return False
+        except EntryBlocked as exc:
+            # Bloqueio local antes do envio: nenhuma ordem existe, a posicao permanece intacta.
+            position.exit_pending = False
+            self._record_sell_block(position, "LEDGER_" + exc.reason.split(":")[0])
+            return False
         except Exception as exc:
             self._record_sell_block(position, "EXECUTION_UNCERTAIN_RECONCILE_REQUIRED")
             return False
 
+        return self._apply_sell_result(
+            position=position, order=order, close_price=close_price, reason=reason,
+            sell_quantity=sell_quantity, order_quantity=order_quantity, exchange=exchange,
+        )
+
+    def _apply_sell_result(
+        self, *, position: LivePositionState, order: Any, close_price: float, reason: str,
+        sell_quantity: float, order_quantity: float, exchange: BaseExchange | None,
+    ) -> bool:
+        """Contabiliza um SELL confirmado (ordem real ou reconstruida do ledger)."""
         fill_price = float(order.price or close_price)
         fill_qty = min(sell_quantity, max(0.0, float(order.filled_quantity or 0.0)))
         if fill_qty <= 0.0:
@@ -1506,6 +1714,7 @@ class LiveTradingService:
             exit_time=datetime.now(tz=timezone.utc),
             fully_closed=fully_closed,
         )
+        self._mark_applied(self._intent_ledger, getattr(order, "intent_id", None))
         position.exit_pending = str(getattr(order, "status", "CLOSED")).upper() not in (
             "CLOSED", "FILLED", "CANCELED", "CANCELLED", "EXPIRED", "REJECTED")
         self._last_exit_filled = True

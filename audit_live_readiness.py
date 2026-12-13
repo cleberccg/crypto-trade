@@ -41,7 +41,7 @@ class DryRunExchange(bc.BinanceClient):
         super().__init__()
         self.would_send: list[dict] = []
 
-    def create_market_order(self, symbol, side, quantity):
+    def create_market_order(self, symbol, side, quantity, client_order_id=None):
         amount = float(self._client.amount_to_precision(symbol, quantity))
         price = float(self._client.fetch_ticker(symbol)["last"])
         self.would_send.append({"SIDE": side.upper(), "SYMBOL": symbol, "QUANTITY": amount, "ORDER_TYPE": "MARKET",

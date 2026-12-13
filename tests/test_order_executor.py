@@ -26,8 +26,20 @@ class _Exchange:
         self.response = response
         self.tickers: list[str] = []
 
-    def create_market_order(self, symbol: str, side: str, quantity: float) -> dict:
-        return self.response
+    def create_market_order(self, symbol: str, side: str, quantity: float, client_order_id: str | None = None) -> dict:
+        # Eco minimo do que a Binance sempre devolve: id do cliente, simbolo, lado, quantidade original e executada.
+        response = dict(self.response)
+        response.setdefault("clientOrderId", client_order_id)
+        response.setdefault("symbol", symbol)
+        response.setdefault("side", side)
+        response.setdefault("amount", quantity)
+        if "filled" not in response:
+            fills = (response.get("info") or {}).get("fills") or response.get("trades") or []
+            response["filled"] = round(sum(float(f.get("qty", f.get("amount", 0))) for f in fills), 12)
+        return response
+
+    def fetch_balance(self) -> dict:
+        return {"free": {"USDT": 1000.0, "BNB": 10.0}}
 
     def fetch_ticker(self, symbol: str) -> dict:
         self.tickers.append(symbol)
