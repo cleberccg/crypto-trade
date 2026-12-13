@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
+const API_BASE_URL = import.meta.env.VITE_RESEARCH_MODE === "1" ? (import.meta.env.VITE_RESEARCH_API_URL ?? "http://127.0.0.1:8010/api/v2") : (import.meta.env.VITE_API_BASE_URL ?? "/api/v1");
 export const simulatedDataEnabled = import.meta.env.VITE_SIMULATED_DATA === "1";
 const mockSections = ["/jobs", "/timeline", "/notifications", "/scheduler", "/research", "/scanner", "/dashboard/status", "/execution", "/execution-metrics", "/next-phase"];
 const apiPath = (path: string) => simulatedDataEnabled && mockSections.some(prefix => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`)) ? `/mock${path}` : path;

@@ -6,6 +6,7 @@ import { AUTH_REQUIRED_EVENT, isAuthenticated } from "./api/client";
 
 import { AppLayout } from "./layout/AppLayout";
 import { LiveHistoryPage } from "./pages/LiveHistoryPage";
+import { ResearchApp } from "./research/ResearchApp";
 import { LoginPage } from "./pages/LoginPage";
 
 const DashboardPage = lazy(() => import("./pages/DashboardPage").then((m) => ({ default: m.DashboardPage })));
@@ -59,6 +60,8 @@ export function App() {
     window.addEventListener(AUTH_REQUIRED_EVENT, onAuthRequired);
     return () => window.removeEventListener(AUTH_REQUIRED_EVENT, onAuthRequired);
   }, []);
+
+  if (import.meta.env.VITE_RESEARCH_MODE === "1") return <ResearchApp />;
 
   if (!authenticated) {
     return <LoginPage onAuthenticated={() => setAuthenticated(true)} />;
