@@ -10,6 +10,9 @@ if role=='backend':
 elif role=='research-worker':
     from research_platform.worker import run_worker
     run_worker()
+elif role=='prospective-eth':
+    from research_platform.prospective_eth import run
+    run()
 elif role=='market-data':
     from research_platform.services import run_market_data
     run_market_data()

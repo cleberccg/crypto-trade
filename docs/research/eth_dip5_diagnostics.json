@@ -1,0 +1,618 @@
+{
+  "reference_plan_sha256": "15cf4e5d6393d343ac24bccc5122febc717bd2bc3058e4fcd0238b4d4fa6a287",
+  "reproduced_final_equity": "50.212474000646",
+  "original_return_match": true,
+  "entry_context": [
+    {
+      "signal_at": "2021-08-18T00:00:00+00:00",
+      "pnl": 1.0642662490152,
+      "volatility_20d_annual": 0.8664388298352511,
+      "momentum_20d": 0.26506554982962083,
+      "distance_sma200": 0.3145827390844891
+    },
+    {
+      "signal_at": "2021-09-07T00:00:00+00:00",
+      "pnl": 0.3322220775748,
+      "volatility_20d_annual": 0.9481095828938712,
+      "momentum_20d": 0.1393309117447048,
+      "distance_sma200": 0.39262921861854405
+    },
+    {
+      "signal_at": "2021-09-09T00:00:00+00:00",
+      "pnl": 1.1082883745528,
+      "volatility_20d_annual": 0.9437891685671306,
+      "momentum_20d": 0.042653783160112146,
+      "distance_sma200": 0.3801099009012481
+    },
+    {
+      "signal_at": "2021-09-20T00:00:00+00:00",
+      "pnl": 2.42841008277,
+      "volatility_20d_annual": 0.9304182821666533,
+      "momentum_20d": -0.13178583926280174,
+      "distance_sma200": 0.15330514128354045
+    },
+    {
+      "signal_at": "2021-11-16T00:00:00+00:00",
+      "pnl": 1.7857083249404,
+      "volatility_20d_annual": 0.5639628409526282,
+      "momentum_20d": 0.07337072921978582,
+      "distance_sma200": 0.35567972987394825
+    },
+    {
+      "signal_at": "2021-12-05T00:00:00+00:00",
+      "pnl": 0.8767612126476,
+      "volatility_20d_annual": 0.9474278659235045,
+      "momentum_20d": -0.08049029532536633,
+      "distance_sma200": 0.320254681131126
+    },
+    {
+      "signal_at": "2021-12-13T00:00:00+00:00",
+      "pnl": 2.2927641825312,
+      "volatility_20d_annual": 0.9618963281747278,
+      "momentum_20d": -0.1284751027782386,
+      "distance_sma200": 0.16685574687092042
+    },
+    {
+      "signal_at": "2021-12-29T00:00:00+00:00",
+      "pnl": -3.61669672812,
+      "volatility_20d_annual": 0.6414028438485849,
+      "momentum_20d": -0.11580411336600394,
+      "distance_sma200": 0.08263580045662766
+    },
+    {
+      "signal_at": "2023-02-12T00:00:00+00:00",
+      "pnl": 2.692475605092,
+      "volatility_20d_annual": 0.543074346559705,
+      "momentum_20d": -0.06853636190347356,
+      "distance_sma200": 0.05049826424688364
+    },
+    {
+      "signal_at": "2023-03-09T00:00:00+00:00",
+      "pnl": 4.6584771120048,
+      "volatility_20d_annual": 0.44175526324400194,
+      "momentum_20d": -0.15145790408945192,
+      "distance_sma200": 0.008981551787540898
+    },
+    {
+      "signal_at": "2023-04-21T00:00:00+00:00",
+      "pnl": 2.5186359925972,
+      "volatility_20d_annual": 0.5898701730595807,
+      "momentum_20d": 0.015372448223023971,
+      "distance_sma200": 0.23614743343851097
+    },
+    {
+      "signal_at": "2023-06-14T00:00:00+00:00",
+      "pnl": 2.9695947010688,
+      "volatility_20d_annual": 0.4854390604906397,
+      "momentum_20d": -0.08565019937970753,
+      "distance_sma200": 0.012684425248453257
+    },
+    {
+      "signal_at": "2024-01-22T00:00:00+00:00",
+      "pnl": 0.8715583863168,
+      "volatility_20d_annual": 0.6838651437042034,
+      "momentum_20d": -0.01746669270678558,
+      "distance_sma200": 0.2030734049451921
+    },
+    {
+      "signal_at": "2024-03-16T00:00:00+00:00",
+      "pnl": 1.267456780744,
+      "volatility_20d_annual": 0.6251370154259522,
+      "momentum_20d": 0.13188373669516373,
+      "distance_sma200": 0.577913360303034
+    },
+    {
+      "signal_at": "2024-04-05T00:00:00+00:00",
+      "pnl": 1.573177888296,
+      "volatility_20d_annual": 0.874213515847775,
+      "momentum_20d": -0.05825567896363715,
+      "distance_sma200": 0.3737338940999124
+    },
+    {
+      "signal_at": "2024-04-13T00:00:00+00:00",
+      "pnl": 3.4047697189072,
+      "volatility_20d_annual": 0.733823787432573,
+      "momentum_20d": -0.12965921655118118,
+      "distance_sma200": 0.20874806696924408
+    },
+    {
+      "signal_at": "2024-05-02T00:00:00+00:00",
+      "pnl": 2.1812318848936,
+      "volatility_20d_annual": 0.5034602540846509,
+      "momentum_20d": -0.0776047667439913,
+      "distance_sma200": 0.13518242505763767
+    },
+    {
+      "signal_at": "2024-06-11T00:00:00+00:00",
+      "pnl": -6.1659782353176,
+      "volatility_20d_annual": 0.33969123818703,
+      "momentum_20d": -0.06431711225797476,
+      "distance_sma200": 0.1872997596734156
+    },
+    {
+      "signal_at": "2024-12-19T00:00:00+00:00",
+      "pnl": 2.2404900523908,
+      "volatility_20d_annual": 0.7224695099633104,
+      "momentum_20d": -0.04877220429763285,
+      "distance_sma200": 0.13790320851134452
+    },
+    {
+      "signal_at": "2025-01-09T00:00:00+00:00",
+      "pnl": 3.0547040552588,
+      "volatility_20d_annual": 0.5834670146633166,
+      "momentum_20d": -0.07286713649232046,
+      "distance_sma200": 0.07872768573102484
+    },
+    {
+      "signal_at": "2025-08-01T00:00:00+00:00",
+      "pnl": 3.0285460983232,
+      "volatility_20d_annual": 0.5834783455704297,
+      "momentum_20d": 0.18514038759479212,
+      "distance_sma200": 0.3965872056244646
+    },
+    {
+      "signal_at": "2025-08-18T00:00:00+00:00",
+      "pnl": -2.9151028876788,
+      "volatility_20d_annual": 0.7932370619847943,
+      "momentum_20d": 0.13685522920351412,
+      "distance_sma200": 0.6783051281368313
+    },
+    {
+      "signal_at": "2025-08-29T00:00:00+00:00",
+      "pnl": 0.8496020272208,
+      "volatility_20d_annual": 1.0296534087548779,
+      "momentum_20d": 0.02336749111631642,
+      "distance_sma200": 0.6378256905906501
+    },
+    {
+      "signal_at": "2025-09-22T00:00:00+00:00",
+      "pnl": 1.575202053124,
+      "volatility_20d_annual": 0.4481848030619718,
+      "momentum_20d": -0.029451057436727157,
+      "distance_sma200": 0.4527747694330526
+    },
+    {
+      "signal_at": "2025-10-10T00:00:00+00:00",
+      "pnl": 4.128236833448,
+      "volatility_20d_annual": 0.8315197750914163,
+      "momentum_20d": -0.145231920221765,
+      "distance_sma200": 0.23653125686367393
+    },
+    {
+      "signal_at": "2025-11-05T00:00:00+00:00",
+      "pnl": -1.873646881428,
+      "volatility_20d_annual": 0.676238404848938,
+      "momentum_20d": -0.12073919440443093,
+      "distance_sma200": 0.013353965650831245
+    },
+    {
+      "signal_at": "2025-11-07T00:00:00+00:00",
+      "pnl": -0.6703592739424,
+      "volatility_20d_annual": 0.6927786786305216,
+      "momentum_20d": -0.11651723614821519,
+      "distance_sma200": 0.011469815431964125
+    },
+    {
+      "signal_at": "2026-10-09T00:00:00+00:00",
+      "pnl": -1.4483216865852,
+      "volatility_20d_annual": 0.3820002461442655,
+      "momentum_20d": -0.05507294820126951,
+      "distance_sma200": 0.1672014013360812
+    }
+  ],
+  "trades": [
+    {
+      "entry_time": "2021-08-19T00:00:00+00:00",
+      "exit_time": "2021-08-20T00:00:00+00:00",
+      "entry_bar": 230,
+      "exit_bar": 231,
+      "bars_held": 1,
+      "pnl": 1.0642662490152,
+      "return": 0.05342313989790643,
+      "entry_cost": 19.9214469806352,
+      "fees": 0.0409082653848,
+      "slippage": 0.0163634856,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2021-09-08T00:00:00+00:00",
+      "exit_time": "2021-09-09T00:00:00+00:00",
+      "entry_bar": 250,
+      "exit_bar": 251,
+      "bars_held": 1,
+      "pnl": 0.3322220775748,
+      "return": 0.01583377183549128,
+      "entry_cost": 20.9818659146096,
+      "fees": 0.0422963284252,
+      "slippage": 0.016918594,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2021-09-10T00:00:00+00:00",
+      "exit_time": "2021-09-16T00:00:00+00:00",
+      "entry_bar": 252,
+      "exit_bar": 258,
+      "bars_held": 6,
+      "pnl": 1.1082883745528,
+      "return": 0.05211951431220064,
+      "entry_cost": 21.2643649730512,
+      "fees": 0.0436381702472,
+      "slippage": 0.0174554552,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2021-09-21T00:00:00+00:00",
+      "exit_time": "2021-10-02T00:00:00+00:00",
+      "entry_bar": 263,
+      "exit_bar": 274,
+      "bars_held": 11,
+      "pnl": 2.42841008277,
+      "return": 0.10859941571767519,
+      "entry_cost": 22.36117079196,
+      "fees": 0.04715322723,
+      "slippage": 0.01886169,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2021-11-17T00:00:00+00:00",
+      "exit_time": "2021-11-26T00:00:00+00:00",
+      "entry_bar": 320,
+      "exit_bar": 329,
+      "bars_held": 9,
+      "pnl": 1.7857083249404,
+      "return": 0.07179776943104298,
+      "entry_cost": 24.8713621480324,
+      "fees": 0.0515302698596,
+      "slippage": 0.0206124052,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2021-12-06T00:00:00+00:00",
+      "exit_time": "2021-12-07T00:00:00+00:00",
+      "entry_bar": 339,
+      "exit_bar": 340,
+      "bars_held": 1,
+      "pnl": 0.8767612126476,
+      "return": 0.03311707721401079,
+      "entry_cost": 26.4745951758288,
+      "fees": 0.0538268821524,
+      "slippage": 0.0215309052,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2021-12-14T00:00:00+00:00",
+      "exit_time": "2021-12-24T00:00:00+00:00",
+      "entry_bar": 347,
+      "exit_bar": 357,
+      "bars_held": 10,
+      "pnl": 2.2927641825312,
+      "return": 0.08408272802894762,
+      "entry_cost": 27.2679566455296,
+      "fees": 0.0568310270688,
+      "slippage": 0.0227327904,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2021-12-30T00:00:00+00:00",
+      "exit_time": "2022-01-08T00:00:00+00:00",
+      "entry_bar": 363,
+      "exit_bar": 372,
+      "bars_held": 9,
+      "pnl": -3.61669672812,
+      "return": -0.12132835813422584,
+      "entry_cost": 29.8091623733904,
+      "fees": 0.05599806732,
+      "slippage": 0.0223986608,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2023-02-13T00:00:00+00:00",
+      "exit_time": "2023-02-16T00:00:00+00:00",
+      "entry_bar": 773,
+      "exit_bar": 776,
+      "bars_held": 3,
+      "pnl": 2.692475605092,
+      "return": 0.1025975247078583,
+      "entry_cost": 26.2430854229544,
+      "fees": 0.055181394108,
+      "slippage": 0.0220730008,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2023-03-10T00:00:00+00:00",
+      "exit_time": "2023-03-14T00:00:00+00:00",
+      "entry_bar": 798,
+      "exit_bar": 802,
+      "bars_held": 4,
+      "pnl": 4.6584771120048,
+      "return": 0.16102254235856722,
+      "entry_cost": 28.9305897408528,
+      "fees": 0.0625243775952,
+      "slippage": 0.0250105104,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2023-04-22T00:00:00+00:00",
+      "exit_time": "2023-05-06T00:00:00+00:00",
+      "entry_bar": 841,
+      "exit_bar": 855,
+      "bars_held": 14,
+      "pnl": 2.5186359925972,
+      "return": 0.0751616291038476,
+      "entry_cost": 33.5095982168948,
+      "fees": 0.0695404206028,
+      "slippage": 0.0278165868,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2023-06-15T00:00:00+00:00",
+      "exit_time": "2023-06-21T00:00:00+00:00",
+      "entry_bar": 895,
+      "exit_bar": 901,
+      "bars_held": 6,
+      "pnl": 2.9695947010688,
+      "return": 0.08239464840336046,
+      "entry_cost": 36.041111390284,
+      "fees": 0.0750548621312,
+      "slippage": 0.0300224368,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2024-01-23T00:00:00+00:00",
+      "exit_time": "2024-02-07T00:00:00+00:00",
+      "entry_bar": 1117,
+      "exit_bar": 1132,
+      "bars_held": 15,
+      "pnl": 0.8715583863168,
+      "return": 0.022386202669932045,
+      "entry_cost": 38.9328373001568,
+      "fees": 0.0787381832832,
+      "slippage": 0.0314954304,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2024-03-17T00:00:00+00:00",
+      "exit_time": "2024-04-01T00:00:00+00:00",
+      "entry_bar": 1171,
+      "exit_bar": 1186,
+      "bars_held": 15,
+      "pnl": 1.267456780744,
+      "return": 0.03179239293652229,
+      "entry_cost": 39.8666682081668,
+      "fees": 0.081002141656,
+      "slippage": 0.0324010776,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2024-04-06T00:00:00+00:00",
+      "exit_time": "2024-04-08T00:00:00+00:00",
+      "entry_bar": 1191,
+      "exit_bar": 1193,
+      "bars_held": 2,
+      "pnl": 1.573177888296,
+      "return": 0.03818489847092105,
+      "entry_cost": 41.198954332536,
+      "fees": 0.083972743704,
+      "slippage": 0.033589368,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2024-04-14T00:00:00+00:00",
+      "exit_time": "2024-04-28T00:00:00+00:00",
+      "entry_bar": 1199,
+      "exit_bar": 1213,
+      "bars_held": 14,
+      "pnl": 3.4047697189072,
+      "return": 0.07962634229701471,
+      "entry_cost": 42.7593384386168,
+      "fees": 0.0889269402928,
+      "slippage": 0.0355713408,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2024-05-03T00:00:00+00:00",
+      "exit_time": "2024-05-06T00:00:00+00:00",
+      "entry_bar": 1218,
+      "exit_bar": 1221,
+      "bars_held": 3,
+      "pnl": 2.1812318848936,
+      "return": 0.04736482306968149,
+      "entry_cost": 46.0517266513304,
+      "fees": 0.0942869607064,
+      "slippage": 0.0377151544,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2024-06-12T00:00:00+00:00",
+      "exit_time": "2024-07-05T00:00:00+00:00",
+      "entry_bar": 1258,
+      "exit_bar": 1281,
+      "bars_held": 23,
+      "pnl": -6.1659782353176,
+      "return": -0.1275788042097459,
+      "entry_cost": 48.3307417208616,
+      "fees": 0.0904894297176,
+      "slippage": 0.0361948056,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2024-12-20T00:00:00+00:00",
+      "exit_time": "2025-01-04T00:00:00+00:00",
+      "entry_bar": 1449,
+      "exit_bar": 1464,
+      "bars_held": 15,
+      "pnl": 2.2404900523908,
+      "return": 0.05323336236425477,
+      "entry_cost": 42.0880807238892,
+      "fees": 0.0864189784092,
+      "slippage": 0.0345679692,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2025-01-10T00:00:00+00:00",
+      "exit_time": "2025-01-16T00:00:00+00:00",
+      "entry_bar": 1470,
+      "exit_bar": 1476,
+      "bars_held": 6,
+      "pnl": 3.0547040552588,
+      "return": 0.06916603095759291,
+      "entry_cost": 44.164801897216,
+      "fees": 0.0913874539412,
+      "slippage": 0.0365554908,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2025-08-02T00:00:00+00:00",
+      "exit_time": "2025-08-05T00:00:00+00:00",
+      "entry_bar": 1674,
+      "exit_bar": 1677,
+      "bars_held": 3,
+      "pnl": 3.0285460983232,
+      "return": 0.06375069105484435,
+      "entry_cost": 47.5060904942624,
+      "fees": 0.0980438536768,
+      "slippage": 0.039218048,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2025-08-19T00:00:00+00:00",
+      "exit_time": "2025-08-20T00:00:00+00:00",
+      "entry_bar": 1691,
+      "exit_bar": 1692,
+      "bars_held": 1,
+      "pnl": -2.9151028876788,
+      "return": -0.05768751272551519,
+      "entry_cost": 50.5326499609932,
+      "fees": 0.0981473800788,
+      "slippage": 0.0392585076,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2025-08-30T00:00:00+00:00",
+      "exit_time": "2025-09-04T00:00:00+00:00",
+      "entry_bar": 1702,
+      "exit_bar": 1707,
+      "bars_held": 5,
+      "pnl": 0.8496020272208,
+      "return": 0.017851588325208435,
+      "entry_cost": 47.5925173571848,
+      "fees": 0.0960355823792,
+      "slippage": 0.0384143904,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2025-09-23T00:00:00+00:00",
+      "exit_time": "2025-10-02T00:00:00+00:00",
+      "entry_bar": 1726,
+      "exit_bar": 1735,
+      "bars_held": 9,
+      "pnl": 1.575202053124,
+      "return": 0.032574329510716905,
+      "entry_cost": 48.357159664814,
+      "fees": 0.098291194876,
+      "slippage": 0.039316752,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2025-10-11T00:00:00+00:00",
+      "exit_time": "2025-10-27T00:00:00+00:00",
+      "entry_bar": 1744,
+      "exit_bar": 1760,
+      "bars_held": 16,
+      "pnl": 4.128236833448,
+      "return": 0.08280307568645669,
+      "entry_cost": 49.856080818544,
+      "fees": 0.103844630552,
+      "slippage": 0.041538536,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2025-11-06T00:00:00+00:00",
+      "exit_time": "2025-11-07T00:00:00+00:00",
+      "entry_bar": 1770,
+      "exit_bar": 1771,
+      "bars_held": 1,
+      "pnl": -1.873646881428,
+      "return": -0.03458217940556209,
+      "entry_cost": 54.1795489363128,
+      "fees": 0.106483683828,
+      "slippage": 0.0425931976,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2025-11-08T00:00:00+00:00",
+      "exit_time": "2025-11-09T00:00:00+00:00",
+      "entry_bar": 1772,
+      "exit_bar": 1773,
+      "bars_held": 1,
+      "pnl": -0.6703592739424,
+      "return": -0.012817344653480178,
+      "entry_cost": 52.3009478223232,
+      "fees": 0.1039309699424,
+      "slippage": 0.041572304,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    },
+    {
+      "entry_time": "2026-10-10T00:00:00+00:00",
+      "exit_time": "2026-11-05T00:00:00+00:00",
+      "entry_bar": 2108,
+      "exit_bar": 2134,
+      "bars_held": 26,
+      "pnl": -1.4483216865852,
+      "return": -0.028086050170093076,
+      "entry_cost": 51.5672968542732,
+      "fees": 0.1016849253852,
+      "slippage": 0.0406737612,
+      "exit_reason": "target_flat",
+      "dust_left": "0E-8"
+    }
+  ],
+  "distribution": {
+    "count": 28,
+    "wins": 22,
+    "losses": 6,
+    "median": 1.57418997071,
+    "min": -6.1659782353176,
+    "max": 4.6584771120048,
+    "q10": -2.1860836833032398,
+    "q90": 3.1597237543533203,
+    "annual_returns": {
+      "2021": 0.5112172065320795,
+      "2022": -0.13077605051228935,
+      "2023": 0.4887073082937483,
+      "2024": 0.053663539174203745,
+      "2025": 0.2536065403513277,
+      "2026": -0.028035218337590817
+    },
+    "positive_total_net_profit": 46.902579693718,
+    "top_three_profit": 12.19148366436
+  },
+  "risk_note": "Descriptive post-selection; no independent OOS, no confidence of future return, filters historical unknown."
+}

@@ -123,6 +123,20 @@ services:
       timeout: 5s
       start_period: 20s
       retries: 3
+  crypto-trade-prospective-eth:
+    <<: *runtime
+    container_name: crypto-trade-prospective-eth
+    command: [python, -B, scripts/run_research_service.py, prospective-eth]
+    networks: [market_egress]
+    volumes: [research_state:/app/.research-local]
+    mem_limit: 128m
+    cpus: 0.25
+    healthcheck:
+      test: [CMD, python, -c, "import json,datetime,pathlib; p=pathlib.Path('/app/.research-local/prospective/heartbeat.json'); h=json.loads(p.read_text()); assert (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(h['at'])).total_seconds()<180"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
   crypto-trade-frontend:
     image: crypto-trade-frontend:local
     container_name: crypto-trade-frontend

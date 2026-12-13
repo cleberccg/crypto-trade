@@ -1,4 +1,4 @@
-﻿# CryptoTrade — política de engenharia
+# CryptoTrade — política de engenharia
 
 Preservar instruções e trabalho existentes. Continuar as Etapas 9–31 conforme ROADMAP_FASE_2.md e prioridades atuais do usuário: infraestrutura Compose/PG, frontend acessível, dados históricos, backtests, evidência econômica e monitoramento.
 
@@ -19,3 +19,7 @@ Preservar testes funcionais Playwright. Não gerar screenshots em massa; captura
 ## Publicação independente expressamente autorizada
 
 O usuário autorizou criar repositórios públicos independentes de bibliotecas elegíveis na conta cleberccg e publicar pacotes revisados no PyPI, sem solicitar autorização novamente. Confirmar identidade autenticada, disponibilidade do nome, titularidade, licença e CI. Usar histórico novo, allowlist de arquivos, verificar segredos, wheel/sdist e instalação limpa. Preferir MIT para código comprovadamente próprio, sem alterar a licença principal. Não publicar estratégias, dados, valores da carteira, informações pessoais, código de clientes/empregadores ou infraestrutura privada. Não copiar histórico do projeto principal. Repositórios irmãos, nunca Git aninhado. Pacotes com versão fixada, testes de propriedades/integração/equivalência e consumidor real antes de remover código original. Bloqueios de autenticação/licença/titularidade afetam só o pacote; continuar tarefas independentes. Publicação via mecanismos oficiais, sem recuperar tokens de arquivos do projeto ou pedir senhas em texto aberto.
+
+## Diretriz econômica atual
+
+O objetivo principal do CryptoTrade é gerar lucro líquido utilizando o capital existente. Perfeição técnica não é objetivo; melhorias devem ter justificativa econômica ou operacional concreta. Economizar créditos, processamento e tempo, executar autonomamente tarefas autorizadas e não repetir otimizações indiscriminadas. Observação prospectiva experimental da reversão ETH em ambiente isolado é autorizada; ordens reais exigem autorização específica e informação privada da Binance requer autorização prévia somente leitura.

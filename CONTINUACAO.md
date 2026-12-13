@@ -4,3 +4,6 @@ A Fase 2 original e complementar está em [ROADMAP_FASE_2.md](ROADMAP_FASE_2.md)
 
 
 Checkpoint atual: [rentabilidade e preparação incremental](docs/research/PROFITABILITY_FIRST.md). Reversão ETH em RESEARCH; nenhum piloto ou paper autorizado automaticamente. Teste de capital experimental isolado: 40 aprovados, sem certificar caminho LIVE.
+
+
+Observação ETH prospectiva experimental ativa: container `crypto-trade-prospective-eth`, configuração e limitações em [PROFITABILITY_FIRST.md](docs/research/PROFITABILITY_FIRST.md). Nenhuma ordem real autorizada.
