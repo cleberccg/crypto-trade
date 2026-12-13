@@ -36,7 +36,7 @@ class PublicCollector:
     def get(self,path):
         if path not in PUBLIC_PATHS: raise ValueError('Public path not allowed')
         with httpx.Client(base_url='https://data-api.binance.vision',timeout=12,trust_env=False,follow_redirects=False,headers={'User-Agent':'CryptoTrade-Research-Public/2'}) as client:
-            return public_json(client,path).data
+            return public_json(client,path,{'showPermissionSets':'false'} if path=='/api/v3/exchangeInfo' else None).data
     def cache(self,key,value):
         with self.engine.begin() as c: c.execute(text('INSERT INTO research.market_cache(key,value) VALUES (:key,CAST(:value AS jsonb)) ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value,updated_at=now()'),{'key':key,'value':dumps(value)})
     def refresh(self,include_instruments=True):

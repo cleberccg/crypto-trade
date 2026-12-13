@@ -41,6 +41,8 @@ before = {p:hashlib.sha256((PROJECT/p).read_bytes()).hexdigest() for p in protec
 (LAB/'protected-before.json').write_text(json.dumps(before,indent=2))
 keep = {k:v for k,v in os.environ.items() if k.upper() in {'PATH','SYSTEMROOT','WINDIR','COMSPEC'}}
 os.environ.clear()
+for key in list(os.environ):
+    if key.startswith('BINANCE_') or key in {'DATABASE_URL','API_PASSWORD','ORDER_INTENT_DB_PATH'}:os.environ.pop(key,None)
 os.environ.update(keep)
 for d in ('tmp','home','logs','mpl'):
     (LAB/d).mkdir()

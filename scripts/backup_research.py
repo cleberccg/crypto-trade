@@ -52,4 +52,25 @@ def backup_and_check():
         if created and target.startswith('cryptotrade_research_restore_'):
             with connect('cryptotrade_research') as admin:
                 admin.autocommit=True;admin.execute(sql.SQL('DROP DATABASE {}').format(sql.Identifier(target)))
-if __name__=='__main__':backup_and_check()
+def restore_latest_copy():
+    report=json.loads((ROOT/'docs/phase2/research_backup_validation.json').read_text(encoding='utf-8'))
+    path=(ROOT/report['backup_file_private']).resolve()
+    if PRIVATE/'backups' not in path.parents or path.suffix!='.dump':raise RuntimeError('Backup path outside private research directory')
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=report['sha256']:raise RuntimeError('Backup checksum mismatch')
+    target='cryptotrade_research_restore_'+secrets.token_hex(5)
+    with connect('cryptotrade_research') as c:
+        c.autocommit=True;c.execute(sql.SQL('CREATE DATABASE {} TEMPLATE template0 ENCODING \'UTF8\'').format(sql.Identifier(target)))
+    with path.open('rb') as stream:
+        result=subprocess.run(['docker','exec','-i',CONTAINER,'pg_restore','-U','research_bootstrap','-d',target,'--no-owner','--no-privileges','--exit-on-error'],stdin=stream,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+    if result.returncode:raise RuntimeError('Restore failed in isolated new research copy; original database preserved')
+    with connect(target) as c:restored=counts(c)
+    if restored!=report['row_counts']:raise RuntimeError('Restored copy counts diverged; do not use it')
+    print(dumps({'restored_database':target,'tables':len(restored),'counts_match_validated_backup':True,'kept_for_review':True,'original_mariadb_touched':False,'research_primary_overwritten':False}))
+
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--restore-latest-copy',action='store_true',help='Restore the latest validated backup into a fresh database; never overwrite the running research database')
+    options=parser.parse_args()
+    if options.restore_latest_copy:restore_latest_copy()
+    else:backup_and_check()
