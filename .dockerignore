@@ -16,6 +16,8 @@
 !scripts/
 !scripts/serve_research.py
 !scripts/run_research_service.py
+!scripts/observe_public_microstructure.py
+!scripts/collect_public_microstructure.py
 !frontend/
 !frontend/package.json
 !frontend/package-lock.json

@@ -137,6 +137,22 @@ services:
       timeout: 5s
       start_period: 30s
       retries: 3
+  crypto-trade-microstructure:
+    <<: *runtime
+    image: crypto-trade-microstructure:local
+    build: {context: ., dockerfile: infra/research/Dockerfile.microstructure}
+    container_name: crypto-trade-microstructure
+    command: [python, -B, scripts/collect_public_microstructure.py]
+    networks: [market_egress]
+    volumes: [research_state:/app/.research-local]
+    mem_limit: 96m
+    cpus: 0.25
+    healthcheck:
+      test: [CMD, python, -c, "import json,datetime,pathlib; h=json.loads(pathlib.Path('/app/.research-local/microstructure-continuous/heartbeat.json').read_text()); assert h['state']=='collecting' and (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(h['at'])).total_seconds()<180"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 3
   crypto-trade-frontend:
     image: crypto-trade-frontend:local
     container_name: crypto-trade-frontend

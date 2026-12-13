@@ -1,0 +1,7 @@
+FROM python:3.13-slim-bookworm
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+RUN pip install --no-cache-dir websockets==16.0 && useradd --uid 10001 --create-home research
+WORKDIR /app
+COPY scripts/observe_public_microstructure.py scripts/collect_public_microstructure.py /app/scripts/
+USER 10001:10001
+CMD ["python", "-B", "scripts/collect_public_microstructure.py"]
