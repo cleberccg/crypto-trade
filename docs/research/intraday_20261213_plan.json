@@ -1,0 +1,296 @@
+{
+  "created_at": "2026-12-13T21:33:20.262300+00:00",
+  "code_commit": "b3a96fc8df16d593a4355e332f14b2751dade9f9",
+  "runner_sha256": "c5660f3f80b8b6c17f88feaaa6afc174c458b1581327dfbe290b1182c1ef3b38",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "timeframes": {
+    "15m": 900000,
+    "1h": 3600000
+  },
+  "start": "2026-10-01T00:00:00Z",
+  "end_exclusive": "2026-12-13T00:00:00Z",
+  "kinds": [
+    "dip4",
+    "breakout20"
+  ],
+  "definitions": {
+    "dip4": "Buy after four-bar fall >=1.5% when close above SMA200; exit at close above SMA20 or below SMA200.",
+    "breakout20": "Buy at close above prior 20-bar high when above SMA200; exit when close below SMA20."
+  },
+  "capital_simulated_usdt": "20",
+  "fee_per_side": "0.001",
+  "spread_bps": "2",
+  "slippage_bps": "3",
+  "multipliers": [
+    "1",
+    "2"
+  ],
+  "latency_bars": 1,
+  "filters": {
+    "BTCUSDT": {
+      "info": {
+        "status": "TRADING",
+        "symbol": "BTCUSDT",
+        "filters": [
+          {
+            "maxPrice": "1000000.00000000",
+            "minPrice": "0.01000000",
+            "tickSize": "0.01000000",
+            "filterType": "PRICE_FILTER"
+          },
+          {
+            "maxQty": "9000.00000000",
+            "minQty": "0.00001000",
+            "stepSize": "0.00001000",
+            "filterType": "LOT_SIZE"
+          },
+          {
+            "limit": 100,
+            "filterType": "ICEBERG_PARTS"
+          },
+          {
+            "maxQty": "185.24429929",
+            "minQty": "0.00000000",
+            "stepSize": "0.00000000",
+            "filterType": "MARKET_LOT_SIZE"
+          },
+          {
+            "filterType": "TRAILING_DELTA",
+            "maxTrailingAboveDelta": 2000,
+            "maxTrailingBelowDelta": 2000,
+            "minTrailingAboveDelta": 10,
+            "minTrailingBelowDelta": 10
+          },
+          {
+            "filterType": "PERCENT_PRICE_BY_SIDE",
+            "avgPriceMins": 5,
+            "askMultiplierUp": "2",
+            "bidMultiplierUp": "1.2",
+            "askMultiplierDown": "0.8",
+            "bidMultiplierDown": "0.5"
+          },
+          {
+            "filterType": "NOTIONAL",
+            "maxNotional": "9000000.00000000",
+            "minNotional": "5.00000000",
+            "avgPriceMins": 5,
+            "applyMaxToMarket": false,
+            "applyMinToMarket": true
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "maxNumOrders": 200
+          },
+          {
+            "filterType": "MAX_NUM_ORDER_LISTS",
+            "maxNumOrderLists": 20
+          },
+          {
+            "filterType": "MAX_NUM_ALGO_ORDERS",
+            "maxNumAlgoOrders": 5
+          },
+          {
+            "filterType": "MAX_NUM_ORDER_AMENDS",
+            "maxNumOrderAmends": 10
+          }
+        ],
+        "baseAsset": "BTC",
+        "orderTypes": [
+          "LIMIT",
+          "LIMIT_MAKER",
+          "MARKET",
+          "STOP_LOSS",
+          "STOP_LOSS_LIMIT",
+          "TAKE_PROFIT",
+          "TAKE_PROFIT_LIMIT"
+        ],
+        "quoteAsset": "USDT",
+        "baseAssetPrecision": 8,
+        "quoteAssetPrecision": 8
+      },
+      "captured_at": "2026-12-13T20:46:27.766060+00:00"
+    },
+    "ETHUSDT": {
+      "info": {
+        "status": "TRADING",
+        "symbol": "ETHUSDT",
+        "filters": [
+          {
+            "maxPrice": "1000000.00000000",
+            "minPrice": "0.01000000",
+            "tickSize": "0.01000000",
+            "filterType": "PRICE_FILTER"
+          },
+          {
+            "maxQty": "9000.00000000",
+            "minQty": "0.00010000",
+            "stepSize": "0.00010000",
+            "filterType": "LOT_SIZE"
+          },
+          {
+            "limit": 100,
+            "filterType": "ICEBERG_PARTS"
+          },
+          {
+            "maxQty": "5800.47636500",
+            "minQty": "0.00000000",
+            "stepSize": "0.00000000",
+            "filterType": "MARKET_LOT_SIZE"
+          },
+          {
+            "filterType": "TRAILING_DELTA",
+            "maxTrailingAboveDelta": 2000,
+            "maxTrailingBelowDelta": 2000,
+            "minTrailingAboveDelta": 10,
+            "minTrailingBelowDelta": 10
+          },
+          {
+            "filterType": "PERCENT_PRICE_BY_SIDE",
+            "avgPriceMins": 5,
+            "askMultiplierUp": "2",
+            "bidMultiplierUp": "1.2",
+            "askMultiplierDown": "0.8",
+            "bidMultiplierDown": "0.5"
+          },
+          {
+            "filterType": "NOTIONAL",
+            "maxNotional": "9000000.00000000",
+            "minNotional": "5.00000000",
+            "avgPriceMins": 5,
+            "applyMaxToMarket": false,
+            "applyMinToMarket": true
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "maxNumOrders": 200
+          },
+          {
+            "filterType": "MAX_NUM_ORDER_LISTS",
+            "maxNumOrderLists": 20
+          },
+          {
+            "filterType": "MAX_NUM_ALGO_ORDERS",
+            "maxNumAlgoOrders": 5
+          },
+          {
+            "filterType": "MAX_NUM_ORDER_AMENDS",
+            "maxNumOrderAmends": 10
+          }
+        ],
+        "baseAsset": "ETH",
+        "orderTypes": [
+          "LIMIT",
+          "LIMIT_MAKER",
+          "MARKET",
+          "STOP_LOSS",
+          "STOP_LOSS_LIMIT",
+          "TAKE_PROFIT",
+          "TAKE_PROFIT_LIMIT"
+        ],
+        "quoteAsset": "USDT",
+        "baseAssetPrecision": 8,
+        "quoteAssetPrecision": 8
+      },
+      "captured_at": "2026-12-13T20:46:27.766060+00:00"
+    },
+    "SOLUSDT": {
+      "info": {
+        "status": "TRADING",
+        "symbol": "SOLUSDT",
+        "filters": [
+          {
+            "maxPrice": "10000.00000000",
+            "minPrice": "0.01000000",
+            "tickSize": "0.01000000",
+            "filterType": "PRICE_FILTER"
+          },
+          {
+            "maxQty": "90000.00000000",
+            "minQty": "0.00100000",
+            "stepSize": "0.00100000",
+            "filterType": "LOT_SIZE"
+          },
+          {
+            "limit": 100,
+            "filterType": "ICEBERG_PARTS"
+          },
+          {
+            "maxQty": "57347.51642916",
+            "minQty": "0.00000000",
+            "stepSize": "0.00000000",
+            "filterType": "MARKET_LOT_SIZE"
+          },
+          {
+            "filterType": "TRAILING_DELTA",
+            "maxTrailingAboveDelta": 2000,
+            "maxTrailingBelowDelta": 2000,
+            "minTrailingAboveDelta": 10,
+            "minTrailingBelowDelta": 10
+          },
+          {
+            "filterType": "PERCENT_PRICE_BY_SIDE",
+            "avgPriceMins": 5,
+            "askMultiplierUp": "2",
+            "bidMultiplierUp": "1.2",
+            "askMultiplierDown": "0.8",
+            "bidMultiplierDown": "0.5"
+          },
+          {
+            "filterType": "NOTIONAL",
+            "maxNotional": "9000000.00000000",
+            "minNotional": "5.00000000",
+            "avgPriceMins": 5,
+            "applyMaxToMarket": false,
+            "applyMinToMarket": true
+          },
+          {
+            "filterType": "MAX_NUM_ORDERS",
+            "maxNumOrders": 200
+          },
+          {
+            "filterType": "MAX_NUM_ORDER_LISTS",
+            "maxNumOrderLists": 20
+          },
+          {
+            "filterType": "MAX_NUM_ALGO_ORDERS",
+            "maxNumAlgoOrders": 5
+          },
+          {
+            "filterType": "MAX_NUM_ORDER_AMENDS",
+            "maxNumOrderAmends": 10
+          }
+        ],
+        "baseAsset": "SOL",
+        "orderTypes": [
+          "LIMIT",
+          "LIMIT_MAKER",
+          "MARKET",
+          "STOP_LOSS",
+          "STOP_LOSS_LIMIT",
+          "TAKE_PROFIT",
+          "TAKE_PROFIT_LIMIT"
+        ],
+        "quoteAsset": "USDT",
+        "baseAssetPrecision": 8,
+        "quoteAssetPrecision": 8
+      },
+      "captured_at": "2026-12-13T20:46:27.766060+00:00"
+    }
+  },
+  "filters_historical": false,
+  "independent_oos": false,
+  "dataset_purpose": "DEVELOPMENT_PREVIOUSLY_EXAMINED",
+  "max_requests": 80,
+  "max_response_bytes": 8388608,
+  "criteria": {
+    "positive_net_expectancy": true,
+    "risk_adjusted_benchmark_advantage": true,
+    "independent_prospective": true,
+    "stress_2x_positive": true
+  },
+  "financial_execution_authorized": false
+}

@@ -7,3 +7,6 @@ Checkpoint atual: [rentabilidade e preparação incremental](docs/research/PROFI
 
 
 Observação ETH prospectiva experimental ativa: container `crypto-trade-prospective-eth`, configuração e limitações em [PROFITABILITY_FIRST.md](docs/research/PROFITABILITY_FIRST.md). Nenhuma ordem real autorizada.
+
+
+Consulta Binance somente leitura concluída; resultados de conta são privados e não versionados. Novo ciclo intradiário em [relatório](docs/research/INTRADAY_20261213.md), 24 cenários; nenhuma candidata nova. Monitor ETH ativo.

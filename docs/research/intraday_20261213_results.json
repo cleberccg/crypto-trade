@@ -1,0 +1,1641 @@
+{
+  "plan_sha256": "da8cd693aa54bfcfeb73fac519cd777f5a62ad1f8bce8c9406e4a90a74fc5a46",
+  "quality": [
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m",
+      "status": "VALID_FOR_EXPLORATION",
+      "rows": 7008,
+      "dataset_sha256": "a54306c1f4307cdb3414d01b012eab89bc21c93cff3a270d6080df9bb3ef3924",
+      "pages": [
+        {
+          "start": 1790812800000,
+          "sha256": "edc2a46006c7c7b861ad0a5c81ab6d5b3657717682888a53a3fd87f229611806",
+          "count": 1000
+        },
+        {
+          "start": 1791712800000,
+          "sha256": "7debf70f7dfe31cdbee63b7cdcd6a1a34110b1fbd150f323e6cce306a7d94b9d",
+          "count": 1000
+        },
+        {
+          "start": 1792612800000,
+          "sha256": "b587a17b61af01dcca9e6b8fba948e9f7f56b9ed197b576fe46b49965560c7fa",
+          "count": 1000
+        },
+        {
+          "start": 1793512800000,
+          "sha256": "197763759b68563ec6b13fac1df66acff343818211b46601ddeeac7b344baea7",
+          "count": 1000
+        },
+        {
+          "start": 1794412800000,
+          "sha256": "b183541d602a5c647266f26583ace7b37edfc781180005982a66e9d512f386bb",
+          "count": 1000
+        },
+        {
+          "start": 1795312800000,
+          "sha256": "0fbfa8b3b92ed6235c4bf18fed80a2f501696a41d424ba0d67d47e2a142c06c7",
+          "count": 1000
+        },
+        {
+          "start": 1796212800000,
+          "sha256": "aeab74c950d848832599f0127dc512f91ed115280458ca9cc04919ae0c24b985",
+          "count": 1000
+        },
+        {
+          "start": 1797112800000,
+          "sha256": "93b3e3e402d6ccf026a244630f1aa954316e23abd1e602b3f75a976243458105",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "status": "VALID_FOR_EXPLORATION",
+      "rows": 1752,
+      "dataset_sha256": "28cd43e0c8bd40b881154386af93bf2b265c0794321c1d41e48d2e9cc7361600",
+      "pages": [
+        {
+          "start": 1790812800000,
+          "sha256": "32b6f22bf31b62c2b4fc57362d8c2c55303abea6a5ef7eb552e8cf9c2bf281ff",
+          "count": 1000
+        },
+        {
+          "start": 1794412800000,
+          "sha256": "6ba0cbe5609d79d4bf8d2492d70890398d9b9de72e8b69eade147df163f0ee35",
+          "count": 752
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "status": "VALID_FOR_EXPLORATION",
+      "rows": 7008,
+      "dataset_sha256": "11fd08de78680ccc376b3f7269f586fd60c18a4a989b9aff16620d527a013410",
+      "pages": [
+        {
+          "start": 1790812800000,
+          "sha256": "17714facc392ef9b925e5ad14397204cde9fbe076ebbde04134e239a76c8a023",
+          "count": 1000
+        },
+        {
+          "start": 1791712800000,
+          "sha256": "ac35d0b8a0057e969d002c3c4cdc4294eec6620fbc77ffb809309ed67c343f1e",
+          "count": 1000
+        },
+        {
+          "start": 1792612800000,
+          "sha256": "4a547be33088c64c1a453ade66e797031edd95520afc97578ba6bd83fba888d1",
+          "count": 1000
+        },
+        {
+          "start": 1793512800000,
+          "sha256": "5df927d1a3e3347ba8251fae056470e7dc91a31f9c30f940709c58b27b5bac28",
+          "count": 1000
+        },
+        {
+          "start": 1794412800000,
+          "sha256": "5fde6aa9ce8bb36f4bbebe37b14bd3d8439895ddd50e1682ead717d184a91b06",
+          "count": 1000
+        },
+        {
+          "start": 1795312800000,
+          "sha256": "91066dcc7ce5131ba845c05c897c8ae6ad737ffe031dd126371dcb3ad4799e31",
+          "count": 1000
+        },
+        {
+          "start": 1796212800000,
+          "sha256": "a57c9ffe0ec661d458e105845c99af9e92b9642c937ba2cf980cf61e1e6d2806",
+          "count": 1000
+        },
+        {
+          "start": 1797112800000,
+          "sha256": "e8df562fbc2feb0fd37993e39c3049e0ebabe631b471f6918d210ee85b4da709",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "status": "VALID_FOR_EXPLORATION",
+      "rows": 1752,
+      "dataset_sha256": "17053f7cc8c8f942fdc23e74c308315c90e3145d0b9ef7a097815b851b421b60",
+      "pages": [
+        {
+          "start": 1790812800000,
+          "sha256": "9ac1991d03f22c5a4f8db2ca3b3638a064b270d666f270945c0eb8cc934ae77b",
+          "count": 1000
+        },
+        {
+          "start": 1794412800000,
+          "sha256": "3cf1a9479d983471e321c75fb26d33da5063a61b25eb9d13db8f7ba1fd647345",
+          "count": 752
+        }
+      ]
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "15m",
+      "status": "VALID_FOR_EXPLORATION",
+      "rows": 7008,
+      "dataset_sha256": "4a4926bf827e7cdf5548087b37eb6dcf1c510760702dd98c30f08bbe46093d1d",
+      "pages": [
+        {
+          "start": 1790812800000,
+          "sha256": "3c4a8386fd44db9fabdf08d109fd37cb36cc630a534b1934cf4b99c17cdb6626",
+          "count": 1000
+        },
+        {
+          "start": 1791712800000,
+          "sha256": "c5f4e3e87d835673bbd224eebf37e43038275ac60754be69fb6ab24e084798d7",
+          "count": 1000
+        },
+        {
+          "start": 1792612800000,
+          "sha256": "61d42af4d13432c0588cd90b523c9fa3c7d80bbc3be90b4f71ce9d759684ecd2",
+          "count": 1000
+        },
+        {
+          "start": 1793512800000,
+          "sha256": "fcbb927812c73c04c36e7b53ddab333e65d5be2b0dfb344e92d9abdfdceddf38",
+          "count": 1000
+        },
+        {
+          "start": 1794412800000,
+          "sha256": "63fbde4aca25987bd6066bf9345027fb2bafb4881f708120b62d950d5a15bbcf",
+          "count": 1000
+        },
+        {
+          "start": 1795312800000,
+          "sha256": "8a998e825179e57377639c91564c09b9f9f562a6982863035ced2220cc84d650",
+          "count": 1000
+        },
+        {
+          "start": 1796212800000,
+          "sha256": "f28242025bcb19858a3630a08a0b0f517602cd748141b13d4c4f5ebbf2d766af",
+          "count": 1000
+        },
+        {
+          "start": 1797112800000,
+          "sha256": "2d77c05fa8c0db218c5c4862935dc63c39d7bbf87a988e0981285e83126b8011",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "status": "VALID_FOR_EXPLORATION",
+      "rows": 1752,
+      "dataset_sha256": "1a06b7f4eb5694acec5f2e9fdd3506e7d744e885502c7a831cc0ca7cd9f48d95",
+      "pages": [
+        {
+          "start": 1790812800000,
+          "sha256": "3e552fa3a32bc4845b25ba19c477df4ef81709eccb2cd9cefdef45036a217468",
+          "count": 1000
+        },
+        {
+          "start": 1794412800000,
+          "sha256": "3c416123f8d15d6b9adefcad2ccf984a395bdee0a39e99101b3d8b5d4bdf0ffe",
+          "count": 752
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m",
+      "strategy": "dip4",
+      "cost_multiplier": "1",
+      "data_sha256": "a54306c1f4307cdb3414d01b012eab89bc21c93cff3a270d6080df9bb3ef3924",
+      "final_usdt": "20.02128767745524",
+      "net_profit_usdt": 0.02128767745524,
+      "benchmark_final_usdt": "11.71986060628832",
+      "monthly_net_usdt": {
+        "2026-10-31": 0.0,
+        "2026-11-30": -0.14581237736576114,
+        "2026-12-31": 0.16710005482100243
+      },
+      "median_monthly_return": 0.0,
+      "metrics": {
+        "net_return": 0.0010643838727619759,
+        "cagr": 0.005334023718642555,
+        "final_equity": 20.02128767745524,
+        "profit_factor": 1.0312650628491955,
+        "expectancy_per_trade": 0.002660959681905002,
+        "max_drawdown": 0.024196639299411394,
+        "sharpe": 0.10734097616248305,
+        "sortino": 0.014758668881920952,
+        "calmar": 0.22044481684579686,
+        "avg_exposure": 0.013833277236838403,
+        "time_in_position": 0.013984018264840182,
+        "turnover_per_year": 79.9109813961114,
+        "total_costs": 0.44720042254476,
+        "costs_pct_of_initial": 0.022360021127238,
+        "fees_quote": 0.31942881970476,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.12777160284,
+        "gap_cost": 0.0,
+        "trades": 8,
+        "hit_rate": 0.625,
+        "avg_win": 0.14043303309308003,
+        "avg_loss": -0.22695916267005334,
+        "return_per_unit_exposure": 0.07694372450857068,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.3492587614047971,
+        "top3_share_of_gross_profit": 0.9296280829619212,
+        "herfindahl_of_gains": 0.2947607451790665,
+        "mean_return_ci95": [
+          -8.122152927905929e-06,
+          9.560333464027485e-06
+        ],
+        "sharpe_ci95": [
+          -3.846943366065037,
+          3.933449977185192
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m",
+      "strategy": "dip4",
+      "cost_multiplier": "2",
+      "data_sha256": "a54306c1f4307cdb3414d01b012eab89bc21c93cff3a270d6080df9bb3ef3924",
+      "final_usdt": "19.58564233519072",
+      "net_profit_usdt": -0.41435766480928,
+      "benchmark_final_usdt": "11.69294764691328",
+      "monthly_net_usdt": {
+        "2026-10-31": 0.0,
+        "2026-11-30": -0.2010104272230393,
+        "2026-12-31": -0.21334723758624108
+      },
+      "median_monthly_return": -0.01005052136115192,
+      "metrics": {
+        "net_return": -0.020717883240463975,
+        "cagr": -0.09939857365918414,
+        "final_equity": 19.58564233519072,
+        "profit_factor": 0.5372487026725808,
+        "expectancy_per_trade": -0.051794708101159985,
+        "max_drawdown": 0.028167903810554205,
+        "sharpe": -1.259547714182401,
+        "sortino": -0.1608770948503438,
+        "calmar": -3.528788451128571,
+        "avg_exposure": 0.013813941669781078,
+        "time_in_position": 0.013984018264840182,
+        "turnover_per_year": 79.12584493227929,
+        "total_costs": 0.88380186480928,
+        "costs_pct_of_initial": 0.044190093240464,
+        "fees_quote": 0.63128683168928,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.25251503312,
+        "gap_cost": 0.0,
+        "trades": 8,
+        "hit_rate": 0.375,
+        "avg_win": 0.16035475869861335,
+        "avg_loss": -0.17908438818102398,
+        "return_per_unit_exposure": -1.4997807096424716,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.3846453139043224,
+        "top3_share_of_gross_profit": 1.0,
+        "herfindahl_of_gains": 0.3382304386149222,
+        "mean_return_ci95": [
+          -1.1211418843493832e-05,
+          4.459125126943595e-06
+        ],
+        "sharpe_ci95": [
+          -4.666273399605457,
+          2.553174248999137
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m",
+      "strategy": "breakout20",
+      "cost_multiplier": "1",
+      "data_sha256": "a54306c1f4307cdb3414d01b012eab89bc21c93cff3a270d6080df9bb3ef3924",
+      "final_usdt": "15.66392978104792",
+      "net_profit_usdt": -4.33607021895208,
+      "benchmark_final_usdt": "11.71986060628832",
+      "monthly_net_usdt": {
+        "2026-10-31": -2.2047133993805197,
+        "2026-11-30": -2.150692561096321,
+        "2026-12-31": 0.019335741524759698
+      },
+      "median_monthly_return": -0.110235669969026,
+      "metrics": {
+        "net_return": -0.21680351094760408,
+        "cagr": -0.7053693467075062,
+        "final_equity": 15.66392978104792,
+        "profit_factor": 0.344624362657834,
+        "expectancy_per_trade": -0.058595543499352434,
+        "max_drawdown": 0.23347140925402105,
+        "sharpe": -5.84556058256789,
+        "sortino": -2.5015788986061365,
+        "calmar": -3.0212236648644706,
+        "avg_exposure": 0.1433239585828583,
+        "time_in_position": 0.14626141552511415,
+        "turnover_per_year": 733.5149264543323,
+        "total_costs": 3.56899001895208,
+        "costs_pct_of_initial": 0.17844950094760398,
+        "fees_quote": 2.54927867263208,
+        "fees_base_value": 0.0,
+        "spread_slippage": 1.01971134632,
+        "gap_cost": 0.0,
+        "trades": 74,
+        "hit_rate": 0.2702702702702703,
+        "avg_win": 0.11400449990070398,
+        "avg_loss": -0.12252148549937336,
+        "return_per_unit_exposure": -1.5126815718131723,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.18126357055125672,
+        "top3_share_of_gross_profit": 0.41939433620076555,
+        "herfindahl_of_gains": 0.0957913603802863,
+        "mean_return_ci95": [
+          -5.488835003421972e-05,
+          -1.1210094307275032e-05
+        ],
+        "sharpe_ci95": [
+          -11.952116662023485,
+          -1.8307558949205691
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m",
+      "strategy": "breakout20",
+      "cost_multiplier": "2",
+      "data_sha256": "a54306c1f4307cdb3414d01b012eab89bc21c93cff3a270d6080df9bb3ef3924",
+      "final_usdt": "12.80873854822288",
+      "net_profit_usdt": -7.19126145177712,
+      "benchmark_final_usdt": "11.69294764691328",
+      "monthly_net_usdt": {
+        "2026-10-31": -3.86207374251984,
+        "2026-11-30": -2.96217331674368,
+        "2026-12-31": -0.3670143925135996
+      },
+      "median_monthly_return": -0.18355352908931966,
+      "metrics": {
+        "net_return": -0.359563072588856,
+        "cagr": -0.8922930486715059,
+        "final_equity": 12.80873854822288,
+        "profit_factor": 0.16000211738015696,
+        "expectancy_per_trade": -0.09717920880779893,
+        "max_drawdown": 0.3660009923156387,
+        "sharpe": -10.295281900906469,
+        "sortino": -4.196875513672762,
+        "calmar": -2.4379525394892747,
+        "avg_exposure": 0.14329957912687283,
+        "time_in_position": 0.14626141552511415,
+        "turnover_per_year": 738.7288606762074,
+        "total_costs": 6.48672575177712,
+        "costs_pct_of_initial": 0.324336287588856,
+        "fees_quote": 4.63337585905712,
+        "fees_base_value": 0.0,
+        "spread_slippage": 1.85334989272,
+        "gap_cost": 0.0,
+        "trades": 74,
+        "hit_rate": 0.16216216216216217,
+        "avg_win": 0.11414880548369333,
+        "avg_loss": -0.1380814051222813,
+        "return_per_unit_exposure": -2.509170471955891,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.21914197435627253,
+        "top3_share_of_gross_profit": 0.5052318038177981,
+        "herfindahl_of_gains": 0.12437625089873862,
+        "mean_return_ci95": [
+          -8.727328403128667e-05,
+          -3.73429318803013e-05
+        ],
+        "sharpe_ci95": [
+          -17.736425392519816,
+          -5.804603088394551
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "strategy": "dip4",
+      "cost_multiplier": "1",
+      "data_sha256": "28cd43e0c8bd40b881154386af93bf2b265c0794321c1d41e48d2e9cc7361600",
+      "final_usdt": "19.59203025707828",
+      "net_profit_usdt": -0.40796974292172,
+      "benchmark_final_usdt": "11.71986290950924",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.4079697429217184,
+        "2026-11-30": 0.0,
+        "2026-12-31": 0.0
+      },
+      "median_monthly_return": 0.0,
+      "metrics": {
+        "net_return": -0.020398487146085942,
+        "cagr": -0.09796855502056612,
+        "final_equity": 19.59203025707828,
+        "profit_factor": 0.0,
+        "expectancy_per_trade": -0.40796974292172,
+        "max_drawdown": 0.02039848714608592,
+        "sharpe": -4.761721209251809,
+        "sortino": -0.30078308747490656,
+        "calmar": -4.802736316617696,
+        "avg_exposure": 0.0038358526585954,
+        "time_in_position": 0.003995433789954338,
+        "turnover_per_year": 9.647780801610145,
+        "total_costs": 0.05321544292172,
+        "costs_pct_of_initial": 0.002660772146086,
+        "fees_quote": 0.03801107120172,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.01520437172,
+        "gap_cost": 0.0,
+        "trades": 1,
+        "hit_rate": 0.0,
+        "avg_win": null,
+        "avg_loss": -0.40796974292172,
+        "return_per_unit_exposure": -5.317849500912633,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": null,
+        "top3_share_of_gross_profit": null,
+        "herfindahl_of_gains": null,
+        "mean_return_ci95": [
+          -3.522987097733223e-05,
+          0.0
+        ],
+        "sharpe_ci95": [
+          -8.303686284521023,
+          -2.205768205226948
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "strategy": "dip4",
+      "cost_multiplier": "2",
+      "data_sha256": "28cd43e0c8bd40b881154386af93bf2b265c0794321c1d41e48d2e9cc7361600",
+      "final_usdt": "19.53881453035312",
+      "net_profit_usdt": -0.46118546964688,
+      "benchmark_final_usdt": "11.69294995335696",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.46118546964687823,
+        "2026-11-30": 0.0,
+        "2026-12-31": 0.0
+      },
+      "median_monthly_return": 0.0,
+      "metrics": {
+        "net_return": -0.023059273482343934,
+        "cagr": -0.11015955294528101,
+        "final_equity": 19.53881453035312,
+        "profit_factor": 0.0,
+        "expectancy_per_trade": -0.46118546964688,
+        "max_drawdown": 0.023059273482343913,
+        "sharpe": -4.766148099504839,
+        "sortino": -0.3010588439354329,
+        "calmar": -4.777234331759336,
+        "avg_exposure": 0.0038410705329744175,
+        "time_in_position": 0.003995433789954338,
+        "turnover_per_year": 9.666325502072155,
+        "total_costs": 0.10643116964688,
+        "costs_pct_of_initial": 0.005321558482344,
+        "fees_quote": 0.07602242620688,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.03040874344,
+        "gap_cost": 0.0,
+        "trades": 1,
+        "hit_rate": 0.0,
+        "avg_win": null,
+        "avg_loss": -0.46118546964688,
+        "return_per_unit_exposure": -6.003345495581795,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": null,
+        "top3_share_of_gross_profit": null,
+        "herfindahl_of_gains": null,
+        "mean_return_ci95": [
+          -3.986744774348305e-05,
+          0.0
+        ],
+        "sharpe_ci95": [
+          -8.329664287671577,
+          -2.21077959258589
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "strategy": "breakout20",
+      "cost_multiplier": "1",
+      "data_sha256": "28cd43e0c8bd40b881154386af93bf2b265c0794321c1d41e48d2e9cc7361600",
+      "final_usdt": "18.04770062915968",
+      "net_profit_usdt": -1.95229937084032,
+      "benchmark_final_usdt": "11.71986290950924",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.45167764264391863,
+        "2026-11-30": -1.5650949114371215,
+        "2026-12-31": 0.06447318324072171
+      },
+      "median_monthly_return": -0.022583882132195976,
+      "metrics": {
+        "net_return": -0.0976149685420159,
+        "cagr": -0.4018197985514733,
+        "final_equity": 18.04770062915968,
+        "profit_factor": 0.16066088208118282,
+        "expectancy_per_trade": -0.24797411583511,
+        "max_drawdown": 0.10773571263571596,
+        "sharpe": -3.886294394654178,
+        "sortino": -0.9064739150997656,
+        "calmar": -3.7296806112021224,
+        "avg_exposure": 0.07306377543883245,
+        "time_in_position": 0.0747716894977169,
+        "turnover_per_year": 82.26434494254339,
+        "total_costs": 0.44768917084032,
+        "costs_pct_of_initial": 0.022384458542016,
+        "fees_quote": 0.31978016500032,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.12790900584,
+        "gap_cost": 0.0,
+        "trades": 8,
+        "hit_rate": 0.25,
+        "avg_win": 0.18986242548616,
+        "avg_loss": -0.3939196296088667,
+        "return_per_unit_exposure": -1.3360241508972832,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": {
+          "entry_time": "2026-12-12T02:00:00+00:00",
+          "unrealized": 0.03149355584056,
+          "pnl_realized_so_far": 0.0
+        },
+        "top1_share_of_gross_profit": 0.913148619807967,
+        "top3_share_of_gross_profit": 1.0,
+        "herfindahl_of_gains": 0.8413835640984562,
+        "mean_return_ci95": [
+          -0.00012139928627557698,
+          -2.487504960967188e-06
+        ],
+        "sharpe_ci95": [
+          -7.209394966193881,
+          -0.23076293664083333
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "strategy": "breakout20",
+      "cost_multiplier": "2",
+      "data_sha256": "28cd43e0c8bd40b881154386af93bf2b265c0794321c1d41e48d2e9cc7361600",
+      "final_usdt": "17.667209594388",
+      "net_profit_usdt": -2.332790405612,
+      "benchmark_final_usdt": "11.69294995335696",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.6152457157756785,
+        "2026-11-30": -1.7083846696792016,
+        "2026-12-31": -0.009160020157118254
+      },
+      "median_monthly_return": -0.030762285788783927,
+      "metrics": {
+        "net_return": -0.11663952028059987,
+        "cagr": -0.46230496709998703,
+        "final_equity": 17.667209594388,
+        "profit_factor": 0.1114154275119658,
+        "expectancy_per_trade": -0.29245893313178,
+        "max_drawdown": 0.12305078898769002,
+        "sharpe": -4.63148379241035,
+        "sortino": -1.0832902405397455,
+        "calmar": -3.757025622535715,
+        "avg_exposure": 0.07350006825630202,
+        "time_in_position": 0.0747716894977169,
+        "turnover_per_year": 82.04002724154613,
+        "total_costs": 0.885148505612,
+        "costs_pct_of_initial": 0.0442574252806,
+        "fees_quote": 0.632257649852,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.25289085576,
+        "gap_cost": 0.0,
+        "trades": 8,
+        "hit_rate": 0.125,
+        "avg_win": 0.29336036724864,
+        "avg_loss": -0.37614740461469715,
+        "return_per_unit_exposure": -1.5869307750010013,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": {
+          "entry_time": "2026-12-12T02:00:00+00:00",
+          "unrealized": 0.00688105944224,
+          "pnl_realized_so_far": 0.0
+        },
+        "top1_share_of_gross_profit": 1.0,
+        "top3_share_of_gross_profit": 1.0,
+        "herfindahl_of_gains": 1.0,
+        "mean_return_ci95": [
+          -0.00013609830419915504,
+          -1.4693329185982155e-05
+        ],
+        "sharpe_ci95": [
+          -8.028485810038665,
+          -1.1867308672381949
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "strategy": "dip4",
+      "cost_multiplier": "1",
+      "data_sha256": "11fd08de78680ccc376b3f7269f586fd60c18a4a989b9aff16620d527a013410",
+      "final_usdt": "19.6888444564116",
+      "net_profit_usdt": -0.3111555435884,
+      "benchmark_final_usdt": "10.914973432392",
+      "monthly_net_usdt": {
+        "2026-10-31": 0.0,
+        "2026-11-30": -0.6112376789316016,
+        "2026-12-31": 0.30008213534320305
+      },
+      "median_monthly_return": 0.0,
+      "metrics": {
+        "net_return": -0.015557777179419974,
+        "cagr": -0.07541615140440183,
+        "final_equity": 19.6888444564116,
+        "profit_factor": 0.5706124548431715,
+        "expectancy_per_trade": -0.03457283817648888,
+        "max_drawdown": 0.03779951653454905,
+        "sharpe": -1.3700607564348248,
+        "sortino": -0.13723456765084718,
+        "calmar": -1.9951617988412864,
+        "avg_exposure": 0.007235334101793645,
+        "time_in_position": 0.007277397260273972,
+        "turnover_per_year": 88.65422917162903,
+        "total_costs": 0.4926845435884,
+        "costs_pct_of_initial": 0.02463422717942,
+        "fees_quote": 0.3519175103884,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.1407670332,
+        "gap_cost": 0.0,
+        "trades": 9,
+        "hit_rate": 0.3333333333333333,
+        "avg_win": 0.13783137600493334,
+        "avg_loss": -0.12077494526719999,
+        "return_per_unit_exposure": -2.1502500037369647,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.6245015044052993,
+        "top3_share_of_gross_profit": 1.0,
+        "herfindahl_of_gains": 0.4619070874476443,
+        "mean_return_ci95": [
+          -1.2199082141769594e-05,
+          4.967014240684512e-06
+        ],
+        "sharpe_ci95": [
+          -7.066023286724198,
+          2.930132066678998
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "strategy": "dip4",
+      "cost_multiplier": "2",
+      "data_sha256": "11fd08de78680ccc376b3f7269f586fd60c18a4a989b9aff16620d527a013410",
+      "final_usdt": "19.2015204253648",
+      "net_profit_usdt": -0.7984795746352,
+      "benchmark_final_usdt": "10.887160985568",
+      "monthly_net_usdt": {
+        "2026-10-31": 0.0,
+        "2026-11-30": -0.8258294459600002,
+        "2026-12-31": 0.02734987132480171
+      },
+      "median_monthly_return": 0.0,
+      "metrics": {
+        "net_return": -0.0399239787317599,
+        "cagr": -0.18432812357050277,
+        "final_equity": 19.2015204253648,
+        "profit_factor": 0.23475724406531018,
+        "expectancy_per_trade": -0.08871995273724444,
+        "max_drawdown": 0.056871247442959925,
+        "sharpe": -3.382177379780519,
+        "sortino": -0.32468723186413145,
+        "calmar": -3.2411478885772302,
+        "avg_exposure": 0.007236161373419673,
+        "time_in_position": 0.007277397260273972,
+        "turnover_per_year": 87.85284473119017,
+        "total_costs": 0.9725825746352,
+        "costs_pct_of_initial": 0.04862912873176,
+        "fees_quote": 0.6947017594352,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.2778808152,
+        "gap_cost": 0.0,
+        "trades": 9,
+        "hit_rate": 0.3333333333333333,
+        "avg_win": 0.08165115489173333,
+        "avg_loss": -0.1739055065517333,
+        "return_per_unit_exposure": -5.517286952500975,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.8133359238538288,
+        "top3_share_of_gross_profit": 1.0,
+        "herfindahl_of_gains": 0.6830433472136135,
+        "mean_return_ci95": [
+          -1.737188402448616e-05,
+          1.8855739868068034e-06
+        ],
+        "sharpe_ci95": [
+          -9.069859424438555,
+          1.199373602635099
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "strategy": "breakout20",
+      "cost_multiplier": "1",
+      "data_sha256": "11fd08de78680ccc376b3f7269f586fd60c18a4a989b9aff16620d527a013410",
+      "final_usdt": "15.9130138502668",
+      "net_profit_usdt": -4.0869861497332,
+      "benchmark_final_usdt": "10.914973432392",
+      "monthly_net_usdt": {
+        "2026-10-31": -1.7023274979340002,
+        "2026-11-30": -1.9091983494247984,
+        "2026-12-31": -0.47546030237440107
+      },
+      "median_monthly_return": -0.08511637489669999,
+      "metrics": {
+        "net_return": -0.20434930748666003,
+        "cagr": -0.6811830638518368,
+        "final_equity": 15.9130138502668,
+        "profit_factor": 0.4124590415809588,
+        "expectancy_per_trade": -0.06287670999589538,
+        "max_drawdown": 0.21921346020310004,
+        "sharpe": -5.190199980755392,
+        "sortino": -2.240999170116157,
+        "calmar": -3.107396157246569,
+        "avg_exposure": 0.13111126371164492,
+        "time_in_position": 0.13184931506849315,
+        "turnover_per_year": 646.4657114563009,
+        "total_costs": 3.2611531497332,
+        "costs_pct_of_initial": 0.16305765748665998,
+        "fees_quote": 2.3293952013332,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.9317579484,
+        "gap_cost": 0.0,
+        "trades": 65,
+        "hit_rate": 0.26153846153846155,
+        "avg_win": 0.16877065095668237,
+        "avg_loss": -0.1449184836666,
+        "return_per_unit_exposure": -1.55859459898189,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.18351141763035628,
+        "top3_share_of_gross_profit": 0.4681740326135271,
+        "herfindahl_of_gains": 0.10790623595624628,
+        "mean_return_ci95": [
+          -5.959159886636471e-05,
+          -2.554096052020929e-06
+        ],
+        "sharpe_ci95": [
+          -10.466146891883717,
+          -0.3673640054641477
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "strategy": "breakout20",
+      "cost_multiplier": "2",
+      "data_sha256": "11fd08de78680ccc376b3f7269f586fd60c18a4a989b9aff16620d527a013410",
+      "final_usdt": "13.272405653056",
+      "net_profit_usdt": -6.727594346944,
+      "benchmark_final_usdt": "10.887160985568",
+      "monthly_net_usdt": {
+        "2026-10-31": -3.171668987143999,
+        "2026-11-30": -2.7118523078304015,
+        "2026-12-31": -0.8440730519696
+      },
+      "median_monthly_return": -0.15858344935719992,
+      "metrics": {
+        "net_return": -0.33637971734720007,
+        "cagr": -0.871331812664319,
+        "final_equity": 13.272405653056,
+        "profit_factor": 0.21844181028802856,
+        "expectancy_per_trade": -0.10350145149144616,
+        "max_drawdown": 0.337216793652,
+        "sharpe": -9.076162404659192,
+        "sortino": -3.7312781468946308,
+        "calmar": -2.5838921105557793,
+        "avg_exposure": 0.130975723620702,
+        "time_in_position": 0.13184931506849315,
+        "turnover_per_year": 648.1319979611792,
+        "total_costs": 5.981754346944,
+        "costs_pct_of_initial": 0.2990877173472,
+        "fees_quote": 4.272682017344,
+        "fees_base_value": 0.0,
+        "spread_slippage": 1.7090723296,
+        "gap_cost": 0.0,
+        "trades": 65,
+        "hit_rate": 0.2153846153846154,
+        "avg_win": 0.1343093384632,
+        "avg_loss": -0.1687828448123294,
+        "return_per_unit_exposure": -2.568260041237382,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.2138022021087381,
+        "top3_share_of_gross_profit": 0.54989336129898,
+        "herfindahl_of_gains": 0.13647528093323238,
+        "mean_return_ci95": [
+          -8.92305399985431e-05,
+          -2.505565019459831e-05
+        ],
+        "sharpe_ci95": [
+          -14.81913931850364,
+          -3.6808866560741214
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "strategy": "dip4",
+      "cost_multiplier": "1",
+      "data_sha256": "17053f7cc8c8f942fdc23e74c308315c90e3145d0b9ef7a097815b851b421b60",
+      "final_usdt": "18.632480475174",
+      "net_profit_usdt": -1.367519524826,
+      "benchmark_final_usdt": "10.895335970548",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.2300801972867994,
+        "2026-11-30": -0.8224916161728011,
+        "2026-12-31": -0.31494771136640054
+      },
+      "median_monthly_return": -0.016622187890920626,
+      "metrics": {
+        "net_return": -0.0683759762413001,
+        "cagr": -0.2983580253375472,
+        "final_equity": 18.632480475174,
+        "profit_factor": 0.0,
+        "expectancy_per_trade": -0.4558398416086667,
+        "max_drawdown": 0.06837597624130005,
+        "sharpe": -3.640860500450828,
+        "sortino": -0.3158941606707786,
+        "calmar": -4.363492000240498,
+        "avg_exposure": 0.007394029712140956,
+        "time_in_position": 0.007420091324200913,
+        "turnover_per_year": 29.881694189907435,
+        "total_costs": 0.161954524826,
+        "costs_pct_of_initial": 0.0080977262413,
+        "fees_quote": 0.115681941226,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.0462725836,
+        "gap_cost": 0.0,
+        "trades": 3,
+        "hit_rate": 0.0,
+        "avg_win": null,
+        "avg_loss": -0.4558398416086667,
+        "return_per_unit_exposure": -9.247457597989783,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": null,
+        "top3_share_of_gross_profit": null,
+        "herfindahl_of_gains": null,
+        "mean_return_ci95": [
+          -8.55774445353286e-05,
+          0.0
+        ],
+        "sharpe_ci95": [
+          -6.2685827549143465,
+          -2.292290724198464
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "strategy": "dip4",
+      "cost_multiplier": "2",
+      "data_sha256": "17053f7cc8c8f942fdc23e74c308315c90e3145d0b9ef7a097815b851b421b60",
+      "final_usdt": "18.4842411950816",
+      "net_profit_usdt": -1.5157588049184,
+      "benchmark_final_usdt": "10.867496046192",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.2854435343471984,
+        "2026-11-30": -0.8661167060544024,
+        "2026-12-31": -0.3641985645167978
+      },
+      "median_monthly_return": -0.01932247810227017,
+      "metrics": {
+        "net_return": -0.07578794024591995,
+        "cagr": -0.32584398079443877,
+        "final_equity": 18.4842411950816,
+        "profit_factor": 0.0,
+        "expectancy_per_trade": -0.5052529349728,
+        "max_drawdown": 0.07578794024591992,
+        "sharpe": -3.917578099366424,
+        "sortino": -0.33968561206665704,
+        "calmar": -4.2994172916842235,
+        "avg_exposure": 0.007386186445064969,
+        "time_in_position": 0.007420091324200913,
+        "turnover_per_year": 29.782851183307656,
+        "total_costs": 0.3216848049184,
+        "costs_pct_of_initial": 0.01608424024592,
+        "fees_quote": 0.2297754065184,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.0919093984,
+        "gap_cost": 0.0,
+        "trades": 3,
+        "hit_rate": 0.0,
+        "avg_win": null,
+        "avg_loss": -0.5052529349728,
+        "return_per_unit_exposure": -10.260767286284407,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": null,
+        "top3_share_of_gross_profit": null,
+        "herfindahl_of_gains": null,
+        "mean_return_ci95": [
+          -9.329139279623254e-05,
+          -2.5181577427081714e-07
+        ],
+        "sharpe_ci95": [
+          -6.839442132238559,
+          -2.4719701424011724
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "strategy": "breakout20",
+      "cost_multiplier": "1",
+      "data_sha256": "17053f7cc8c8f942fdc23e74c308315c90e3145d0b9ef7a097815b851b421b60",
+      "final_usdt": "17.3207023755924",
+      "net_profit_usdt": -2.6792976244076,
+      "benchmark_final_usdt": "10.895335970548",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.6728371785463985,
+        "2026-11-30": -1.3060806425828027,
+        "2026-12-31": -0.7003798032783983
+      },
+      "median_monthly_return": -0.03886446975418456,
+      "metrics": {
+        "net_return": -0.13396488122037997,
+        "cagr": -0.5130334283062304,
+        "final_equity": 17.3207023755924,
+        "profit_factor": 0.2139643492369082,
+        "expectancy_per_trade": -0.33491220305095,
+        "max_drawdown": 0.13396488122037997,
+        "sharpe": -4.33169674348671,
+        "sortino": -1.030209164640905,
+        "calmar": -3.829611340171017,
+        "avg_exposure": 0.05901305406966849,
+        "time_in_position": 0.0593607305936073,
+        "turnover_per_year": 78.06022191472773,
+        "total_costs": 0.4207786244076,
+        "costs_pct_of_initial": 0.02103893122038,
+        "fees_quote": 0.3005564184076,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.120222206,
+        "gap_cost": 0.0,
+        "trades": 8,
+        "hit_rate": 0.125,
+        "avg_win": 0.7293233736432,
+        "avg_loss": -0.4869458568644,
+        "return_per_unit_exposure": -2.270088937648038,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 1.0,
+        "top3_share_of_gross_profit": 1.0,
+        "herfindahl_of_gains": 1.0,
+        "mean_return_ci95": [
+          -0.00017505341916716733,
+          1.5195461001129167e-05
+        ],
+        "sharpe_ci95": [
+          -8.928170519539552,
+          0.7290160999622672
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "strategy": "breakout20",
+      "cost_multiplier": "2",
+      "data_sha256": "17053f7cc8c8f942fdc23e74c308315c90e3145d0b9ef7a097815b851b421b60",
+      "final_usdt": "16.9349277032976",
+      "net_profit_usdt": -3.0650722967024,
+      "benchmark_final_usdt": "10.867496046192",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.7770356347824006,
+        "2026-11-30": -1.5023692469311989,
+        "2026-12-31": -0.7856674149888008
+      },
+      "median_monthly_return": -0.04433640121815363,
+      "metrics": {
+        "net_return": -0.15325361483512,
+        "cagr": -0.5649286801603275,
+        "final_equity": 16.9349277032976,
+        "profit_factor": 0.17876495577745102,
+        "expectancy_per_trade": -0.38313403708780003,
+        "max_drawdown": 0.15325361483512,
+        "sharpe": -4.9556713806872486,
+        "sortino": -1.1667128632361419,
+        "calmar": -3.68623396432191,
+        "avg_exposure": 0.059004092506573146,
+        "time_in_position": 0.0593607305936073,
+        "turnover_per_year": 77.88061335349104,
+        "total_costs": 0.8323832967024,
+        "costs_pct_of_initial": 0.04161916483512,
+        "fees_quote": 0.5945605183024,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.2378227784,
+        "gap_cost": 0.0,
+        "trades": 8,
+        "hit_rate": 0.125,
+        "avg_win": 0.667199381504,
+        "avg_loss": -0.5331816683152,
+        "return_per_unit_exposure": -2.597338732360765,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 1.0,
+        "top3_share_of_gross_profit": 1.0,
+        "herfindahl_of_gains": 1.0,
+        "mean_return_ci95": [
+          -0.00019396661562745706,
+          3.322254231686969e-06
+        ],
+        "sharpe_ci95": [
+          -9.726406047168252,
+          0.1211029614182447
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "15m",
+      "strategy": "dip4",
+      "cost_multiplier": "1",
+      "data_sha256": "4a4926bf827e7cdf5548087b37eb6dcf1c510760702dd98c30f08bbe46093d1d",
+      "final_usdt": "19.330502113404",
+      "net_profit_usdt": -0.669497886596,
+      "benchmark_final_usdt": "9.678278489848",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.10806879865599939,
+        "2026-11-30": -0.7235161148879996,
+        "2026-12-31": 0.16208702694799726
+      },
+      "median_monthly_return": -0.005403439932800014,
+      "metrics": {
+        "net_return": -0.03347489432980011,
+        "cagr": -0.15655815121297334,
+        "final_equity": 19.330502113404,
+        "profit_factor": 0.5621748302724001,
+        "expectancy_per_trade": -0.051499837430461534,
+        "max_drawdown": 0.04919971498976131,
+        "sharpe": -1.5881570278749102,
+        "sortino": -0.2270085932341699,
+        "calmar": -3.1820946776938404,
+        "avg_exposure": 0.017380551048181026,
+        "time_in_position": 0.017408675799086757,
+        "turnover_per_year": 128.02857412247727,
+        "total_costs": 0.708007886596,
+        "costs_pct_of_initial": 0.0354003943298,
+        "fees_quote": 0.505719914596,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.202287972,
+        "gap_cost": 0.0,
+        "trades": 13,
+        "hit_rate": 0.5384615384615384,
+        "avg_win": 0.12280663828800001,
+        "avg_loss": -0.25485739243533334,
+        "return_per_unit_exposure": -1.9259972964610605,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.2547654290692947,
+        "top3_share_of_gross_profit": 0.648332248728121,
+        "herfindahl_of_gains": 0.1821205514585058,
+        "mean_return_ci95": [
+          -1.7262465610867734e-05,
+          5.026678649560045e-06
+        ],
+        "sharpe_ci95": [
+          -5.176586595249989,
+          2.106247486682489
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "15m",
+      "strategy": "dip4",
+      "cost_multiplier": "2",
+      "data_sha256": "4a4926bf827e7cdf5548087b37eb6dcf1c510760702dd98c30f08bbe46093d1d",
+      "final_usdt": "18.643138921296",
+      "net_profit_usdt": -1.356861078704,
+      "benchmark_final_usdt": "9.711571668224",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.21833532265599942,
+        "2026-11-30": -1.0352518351360018,
+        "2026-12-31": -0.10327392091199883
+      },
+      "median_monthly_return": -0.010916766132800015,
+      "metrics": {
+        "net_return": -0.06784305393519996,
+        "cagr": -0.2962418638074831,
+        "final_equity": 18.643138921296,
+        "profit_factor": 0.2691254600877114,
+        "expectancy_per_trade": -0.10437392913107695,
+        "max_drawdown": 0.0739523072152,
+        "sharpe": -3.185966514403163,
+        "sortino": -0.4369543426091841,
+        "calmar": -4.005850188627978,
+        "avg_exposure": 0.017364887352100324,
+        "time_in_position": 0.017408675799086757,
+        "turnover_per_year": 126.82834736114403,
+        "total_costs": 1.390171078704,
+        "costs_pct_of_initial": 0.0695085539352,
+        "fees_quote": 0.992979326704,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.397191752,
+        "gap_cost": 0.0,
+        "trades": 13,
+        "hit_rate": 0.46153846153846156,
+        "avg_win": 0.08327144221066667,
+        "avg_loss": -0.2652128188525714,
+        "return_per_unit_exposure": -3.906910108863688,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.32046201416594505,
+        "top3_share_of_gross_profit": 0.772280206988285,
+        "herfindahl_of_gains": 0.23333841244841427,
+        "mean_return_ci95": [
+          -2.371078900045202e-05,
+          1.6946634178008553e-06
+        ],
+        "sharpe_ci95": [
+          -6.832810651953043,
+          0.7627684300086656
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "15m",
+      "strategy": "breakout20",
+      "cost_multiplier": "1",
+      "data_sha256": "4a4926bf827e7cdf5548087b37eb6dcf1c510760702dd98c30f08bbe46093d1d",
+      "final_usdt": "14.5601741855",
+      "net_profit_usdt": -5.4398258145,
+      "benchmark_final_usdt": "9.678278489848",
+      "monthly_net_usdt": {
+        "2026-10-31": -2.7930031675560016,
+        "2026-11-30": -2.222028910139999,
+        "2026-12-31": -0.42479373680400023
+      },
+      "median_monthly_return": -0.12913519609362256,
+      "metrics": {
+        "net_return": -0.27199129072500006,
+        "cagr": -0.7955512315260678,
+        "final_equity": 14.5601741855,
+        "profit_factor": 0.27207295633400463,
+        "expectancy_per_trade": -0.09066376357500001,
+        "max_drawdown": 0.2938109934330752,
+        "sharpe": -6.5847349863136,
+        "sortino": -2.6421633224875047,
+        "calmar": -2.7076972928423793,
+        "avg_exposure": 0.12510072311547904,
+        "time_in_position": 0.1254280821917808,
+        "turnover_per_year": 602.4482648471493,
+        "total_costs": 2.8585758145,
+        "costs_pct_of_initial": 0.142928790725,
+        "fees_quote": 2.0418401625,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.816735652,
+        "gap_cost": 0.0,
+        "trades": 60,
+        "hit_rate": 0.21666666666666667,
+        "avg_win": 0.1564008692873846,
+        "avg_loss": -0.15900078968587233,
+        "return_per_unit_exposure": -2.1741784056190308,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.18336162072926007,
+        "top3_share_of_gross_profit": 0.4826413129499998,
+        "herfindahl_of_gains": 0.11963542095203342,
+        "mean_return_ci95": [
+          -7.391900157150381e-05,
+          -2.4019787399895064e-05
+        ],
+        "sharpe_ci95": [
+          -11.683086409165417,
+          -3.487871342953688
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "15m",
+      "strategy": "breakout20",
+      "cost_multiplier": "2",
+      "data_sha256": "4a4926bf827e7cdf5548087b37eb6dcf1c510760702dd98c30f08bbe46093d1d",
+      "final_usdt": "12.313107349168",
+      "net_profit_usdt": -7.686892650832,
+      "benchmark_final_usdt": "9.711571668224",
+      "monthly_net_usdt": {
+        "2026-10-31": -4.172248432896,
+        "2026-11-30": -2.851434286432001,
+        "2026-12-31": -0.6632099315039994
+      },
+      "median_monthly_return": -0.1801540967043197,
+      "metrics": {
+        "net_return": -0.3843446325416,
+        "cagr": -0.9115825413745368,
+        "final_equity": 12.313107349168,
+        "profit_factor": 0.14539525038675424,
+        "expectancy_per_trade": -0.1281148775138667,
+        "max_drawdown": 0.3977348053476101,
+        "sharpe": -9.805749657761222,
+        "sortino": -3.7797606644873696,
+        "calmar": -2.2919355538367756,
+        "avg_exposure": 0.12502072599629196,
+        "time_in_position": 0.1254280821917808,
+        "turnover_per_year": 604.8508727880861,
+        "total_costs": 5.287622650832,
+        "costs_pct_of_initial": 0.2643811325416,
+        "fees_quote": 3.776874418832,
+        "fees_base_value": 0.0,
+        "spread_slippage": 1.510748232,
+        "gap_cost": 0.0,
+        "trades": 60,
+        "hit_rate": 0.18333333333333332,
+        "avg_win": 0.11888937623127273,
+        "avg_loss": -0.18356481202808164,
+        "return_per_unit_exposure": -3.0742473256234284,
+        "periods_per_year": 35040.0,
+        "years": 0.19997146118721462,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.21785250095607842,
+        "top3_share_of_gross_profit": 0.5615674207037431,
+        "herfindahl_of_gains": 0.15078272338086407,
+        "mean_return_ci95": [
+          -0.00010069380895083283,
+          -4.5329057535284147e-05
+        ],
+        "sharpe_ci95": [
+          -15.33878028844252,
+          -6.322346640755861
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "strategy": "dip4",
+      "cost_multiplier": "1",
+      "data_sha256": "1a06b7f4eb5694acec5f2e9fdd3506e7d744e885502c7a831cc0ca7cd9f48d95",
+      "final_usdt": "18.570385171652",
+      "net_profit_usdt": -1.429614828348,
+      "benchmark_final_usdt": "9.683355589876",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.38392225516399847,
+        "2026-11-30": -1.0601419197040016,
+        "2026-12-31": 0.014449346519999295
+      },
+      "median_monthly_return": -0.01919611275819988,
+      "metrics": {
+        "net_return": -0.07148074141740002,
+        "cagr": -0.3099785262928437,
+        "final_equity": 18.570385171652,
+        "profit_factor": 0.010006027967088648,
+        "expectancy_per_trade": -0.23826913805799999,
+        "max_drawdown": 0.07961752494239996,
+        "sharpe": -5.498030746079421,
+        "sortino": -0.9514813610888472,
+        "calmar": -3.8933454225950954,
+        "avg_exposure": 0.029615112406194324,
+        "time_in_position": 0.02968036529680365,
+        "turnover_per_year": 59.38455724974492,
+        "total_costs": 0.323744828348,
+        "costs_pct_of_initial": 0.0161872414174,
+        "fees_quote": 0.231246432348,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.092498396,
+        "gap_cost": 0.0,
+        "trades": 6,
+        "hit_rate": 0.16666666666666666,
+        "avg_win": 0.01444934652,
+        "avg_loss": -0.2888128349736,
+        "return_per_unit_exposure": -2.413657609567237,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 1.0,
+        "top3_share_of_gross_profit": 1.0,
+        "herfindahl_of_gains": 1.0,
+        "mean_return_ci95": [
+          -8.982418838897625e-05,
+          -5.131981533691856e-06
+        ],
+        "sharpe_ci95": [
+          -9.700600686218579,
+          -1.5956296919635657
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "strategy": "dip4",
+      "cost_multiplier": "2",
+      "data_sha256": "1a06b7f4eb5694acec5f2e9fdd3506e7d744e885502c7a831cc0ca7cd9f48d95",
+      "final_usdt": "18.261470958272",
+      "net_profit_usdt": -1.738529041728,
+      "benchmark_final_usdt": "9.655415227504",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.49277445814400167,
+        "2026-11-30": -1.2089400159999997,
+        "2026-12-31": -0.036814567583999036
+      },
+      "median_monthly_return": -0.02463872290720004,
+      "metrics": {
+        "net_return": -0.08692645208640004,
+        "cagr": -0.3655227855340898,
+        "final_equity": 18.261470958272,
+        "profit_factor": 0.0,
+        "expectancy_per_trade": -0.28975484028799997,
+        "max_drawdown": 0.09365847790640007,
+        "sharpe": -6.376607784115411,
+        "sortino": -1.0808050679870902,
+        "calmar": -3.9027196865123526,
+        "avg_exposure": 0.02961997107279921,
+        "time_in_position": 0.02968036529680365,
+        "turnover_per_year": 59.29394148169948,
+        "total_costs": 0.642449041728,
+        "costs_pct_of_initial": 0.0321224520864,
+        "fees_quote": 0.458892673728,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.183556368,
+        "gap_cost": 0.0,
+        "trades": 6,
+        "hit_rate": 0.0,
+        "avg_win": null,
+        "avg_loss": -0.28975484028799997,
+        "return_per_unit_exposure": -2.934724408499739,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": null,
+        "top3_share_of_gross_profit": null,
+        "herfindahl_of_gains": null,
+        "mean_return_ci95": [
+          -0.0001077703050929332,
+          -9.189744155991629e-06
+        ],
+        "sharpe_ci95": [
+          -10.643470080731031,
+          -2.0253830197500835
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "strategy": "breakout20",
+      "cost_multiplier": "1",
+      "data_sha256": "1a06b7f4eb5694acec5f2e9fdd3506e7d744e885502c7a831cc0ca7cd9f48d95",
+      "final_usdt": "18.06708435422",
+      "net_profit_usdt": -1.93291564578,
+      "benchmark_final_usdt": "9.683355589876",
+      "monthly_net_usdt": {
+        "2026-10-31": -0.9695078045239995,
+        "2026-11-30": -1.041478664631999,
+        "2026-12-31": 0.0780708233759988
+      },
+      "median_monthly_return": -0.048475390226199955,
+      "metrics": {
+        "net_return": -0.096645782289,
+        "cagr": -0.39859873783071187,
+        "final_equity": 18.06708435422,
+        "profit_factor": 0.12629911185997866,
+        "expectancy_per_trade": -0.2147684050866667,
+        "max_drawdown": 0.10711491725359998,
+        "sharpe": -2.4394912512264955,
+        "sortino": -0.7393488984563269,
+        "calmar": -3.721225278893781,
+        "avg_exposure": 0.05807353945154034,
+        "time_in_position": 0.05821917808219178,
+        "turnover_per_year": 88.93555743797971,
+        "total_costs": 0.47346564578,
+        "costs_pct_of_initial": 0.023673282289,
+        "fees_quote": 0.33818991378,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.135275732,
+        "gap_cost": 0.0,
+        "trades": 9,
+        "hit_rate": 0.2222222222222222,
+        "avg_win": 0.139707726452,
+        "avg_loss": -0.316047299812,
+        "return_per_unit_exposure": -1.6641965205107982,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.7205923202721966,
+        "top3_share_of_gross_profit": 1.0,
+        "herfindahl_of_gains": 0.5973219435261428,
+        "mean_return_ci95": [
+          -0.00011667024339361657,
+          1.1220138631168452e-05
+        ],
+        "sharpe_ci95": [
+          -5.555746406293864,
+          0.4433097877604258
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "strategy": "breakout20",
+      "cost_multiplier": "2",
+      "data_sha256": "1a06b7f4eb5694acec5f2e9fdd3506e7d744e885502c7a831cc0ca7cd9f48d95",
+      "final_usdt": "17.618286433616",
+      "net_profit_usdt": -2.381713566384,
+      "benchmark_final_usdt": "9.655415227504",
+      "monthly_net_usdt": {
+        "2026-10-31": -1.1274719445599999,
+        "2026-11-30": -1.2812704543359992,
+        "2026-12-31": 0.027028832511998502
+      },
+      "median_monthly_return": -0.05637359722799995,
+      "metrics": {
+        "net_return": -0.11908567831920003,
+        "cagr": -0.46971284073000275,
+        "final_equity": 17.618286433616,
+        "profit_factor": 0.06814616747673709,
+        "expectancy_per_trade": -0.26463484070933335,
+        "max_drawdown": 0.12806853089439993,
+        "sharpe": -3.0324800813327815,
+        "sortino": -0.9105238178699798,
+        "calmar": -3.667667907561997,
+        "avg_exposure": 0.058079829015144725,
+        "time_in_position": 0.05821917808219178,
+        "turnover_per_year": 88.71489812311519,
+        "total_costs": 0.935223566384,
+        "costs_pct_of_initial": 0.0467611783192,
+        "fees_quote": 0.668017494384,
+        "fees_base_value": 0.0,
+        "spread_slippage": 0.267206072,
+        "gap_cost": 0.0,
+        "trades": 9,
+        "hit_rate": 0.2222222222222222,
+        "avg_win": 0.08708696896,
+        "avg_loss": -0.3651267863291428,
+        "return_per_unit_exposure": -2.0503792855200658,
+        "periods_per_year": 8760.0,
+        "years": 0.19988584474885845,
+        "rejections": 0,
+        "open_cycle": null,
+        "top1_share_of_gross_profit": 0.8448170097387667,
+        "top3_share_of_gross_profit": 1.0,
+        "herfindahl_of_gains": 0.7377975404103696,
+        "mean_return_ci95": [
+          -0.00013701461088907896,
+          1.6697923033237714e-06
+        ],
+        "sharpe_ci95": [
+          -6.42547308097479,
+          0.06617090098855521
+        ]
+      },
+      "classification": "RESEARCH_NOT_PAPER_READY",
+      "filters_are_historical": false,
+      "financial_execution_authorized": false
+    }
+  ],
+  "requests": 30,
+  "elapsed_seconds": 30.2,
+  "account_usdt_free_assumed": false,
+  "capital_note": "20 USDT is synthetic, no claim it is free",
+  "independent_oos": false,
+  "approved": 0
+}
