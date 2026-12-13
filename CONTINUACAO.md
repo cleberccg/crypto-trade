@@ -31,3 +31,6 @@ Consulta Binance somente leitura concluída; resultados de conta são privados e
 3. Monitorar passivamente o prêmio de stablecoins contra referência cambial oficial disponível no momento, incluindo rotas reais bid/ask, filtros, DUST e custos; separar câmbio de lucro e não supor paridade. Nenhuma conversão. Elegibilidade e conta devem ser verificadas antes de qualquer proposta operacional.
 
 Pré-registrar cada hipótese e orçamento antes de testar, preservar períodos já observados como DEVELOPMENT e usar dados prospectivos para validação. Não abrir observadores adicionais até existir fundamento suficiente. Falhas anteriores de `test_order_capital_safety.py` decorreram de harness inadequado; 40 testes standalone isolados passaram, mas não certificam caminho LIVE completo. Ainda faltam validação prospectiva, integridade operacional e saldo Spot utilizável para propor piloto.
+
+
+Pesquisa retomada: 120 segundos de microestrutura WS, 28 ciclos hipotéticos negativos e 106 amostras FX sem oportunidade líquida teórica. APRs atuais verificadas somente leitura; detalhes e limitações em [microestrutura](docs/research/MICROESTRUTURA_20261213.md) e [rendimento privado](secrets/research-local/RENDIMENTOS_ATUAIS.md). Nenhuma ordem, resgate ou movimentação.

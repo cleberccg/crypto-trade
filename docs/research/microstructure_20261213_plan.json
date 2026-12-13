@@ -1,0 +1,41 @@
+{
+  "registered_at": "2026-12-13T21:47:55.083525+00:00",
+  "streams": [
+    "btcusdt@depth5@100ms",
+    "ethusdt@depth5@100ms",
+    "bnbusdt@depth5@100ms",
+    "usdtbrl@depth5@100ms",
+    "usdcbrl@depth5@100ms",
+    "usdcusdt@depth5@100ms",
+    "bnbusdt@aggTrade",
+    "btcusdt@aggTrade",
+    "ethusdt@aggTrade"
+  ],
+  "duration_seconds": 120,
+  "sample_interval_seconds": 1,
+  "max_messages": 200000,
+  "max_raw_bytes": 10485760,
+  "max_depth_age_ms": 1500,
+  "hypothesis": "top-5 quote depth imbalance >0.60 predicts positive five-second taker round-trip, after one-side latency and realistic fees",
+  "threshold": ".60",
+  "execution_latency_min_ms": 150,
+  "horizon_seconds": 5,
+  "notional_quote": "20",
+  "fee_per_side": ".001",
+  "slippage_per_side": ".0003",
+  "max_simulated_positions_per_symbol": 1,
+  "eligibility": "USDT Spot free observed 0; scenario hypothetical only",
+  "no_financial_orders": true,
+  "limitations": [
+    "Partial top-five snapshots, not full depth reconstruction",
+    "Depth feed lacks exchange timestamp; received-time only",
+    "Fees conservative account standard, no promotional discount",
+    "No historical filters/market impact beyond top level",
+    "Finite short observation; no economic approval"
+  ],
+  "sources": [
+    "https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams",
+    "https://github.com/ccxt/ccxt",
+    "https://github.com/ccakirr/binance-microstructure-recorder"
+  ]
+}

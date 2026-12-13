@@ -1,0 +1,29 @@
+{
+  "samples_sha256": "2f84f65939a5afd73f5cb928ebe207ce6fc6c5db4e311ac44552e65288652ba8",
+  "fx_method": "POST_HOC_DESCRIPTIVE top-of-book same sampling second, local receipt age<=1500ms, 20 USDT hypothetical, 10bps fee +3bps slippage each leg. No filters/rounding/partial fills, not synchronized at exchange; not executable.",
+  "fx_samples": 106,
+  "one_max_pnl_usdt": -0.08348132384073818,
+  "two_max_pnl_usdt": -0.07300566667528725,
+  "one_positive": 0,
+  "two_positive": 0,
+  "per_asset": {
+    "BTCUSDT": {
+      "samples": 115,
+      "median_spread_bps": 0.0020896237538398144,
+      "buyer_taker_quote_sum": "169460.8657769000000000",
+      "seller_taker_quote_sum": "47204.4341316000000000"
+    },
+    "ETHUSDT": {
+      "samples": 115,
+      "median_spread_bps": 0.06780143671244393,
+      "buyer_taker_quote_sum": "238955.9986760000000000",
+      "seller_taker_quote_sum": "307848.1583230000000000"
+    },
+    "BNBUSDT": {
+      "samples": 116,
+      "median_spread_bps": 0.22206677547938666,
+      "buyer_taker_quote_sum": "1272.3524000000000000",
+      "seller_taker_quote_sum": "2202.0588900000000000"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "status": "COMPLETE",
+  "error_type": null,
+  "plan_sha256": "e33b343fb8cba4f413db4aeed7860b71cb36771627b5ab854e060a0b26b0ef77",
+  "samples_sha256": "2f84f65939a5afd73f5cb928ebe207ce6fc6c5db4e311ac44552e65288652ba8",
+  "raw_file_ignored": ".research-local/microstructure/samples.jsonl",
+  "messages": 4857,
+  "samples": 691,
+  "elapsed_seconds": 125.1,
+  "signals": [
+    {
+      "symbol": "ETHUSDT",
+      "valid_seconds": 115,
+      "signals": 17,
+      "hypothetical_roundtrips": 11,
+      "insufficient_quotes_or_depth": 6,
+      "pnl_usdt": "-0.56882372363583381036082972",
+      "mean_pnl_usdt": "-0.05171124760325761912371179273",
+      "profitable_roundtrips": 0,
+      "executable": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "valid_seconds": 115,
+      "signals": 20,
+      "hypothetical_roundtrips": 15,
+      "insufficient_quotes_or_depth": 5,
+      "pnl_usdt": "-0.76807231614920164475495883",
+      "mean_pnl_usdt": "-0.051204821076613442983663922",
+      "profitable_roundtrips": 0,
+      "executable": false
+    },
+    {
+      "symbol": "BNBUSDT",
+      "valid_seconds": 116,
+      "signals": 2,
+      "hypothetical_roundtrips": 2,
+      "insufficient_quotes_or_depth": 0,
+      "pnl_usdt": "-0.09855023314270583733518268",
+      "mean_pnl_usdt": "-0.04927511657135291866759134",
+      "profitable_roundtrips": 0,
+      "executable": false
+    }
+  ],
+  "financial_execution_authorized": false
+}
