@@ -1,0 +1,1232 @@
+{
+ "datasets": {
+  "BNBUSDT|1d": {
+   "aggregation_checks": {
+    "from_1h": {
+     "compared": 3295,
+     "mismatches": {
+      "close": 1,
+      "high": 0,
+      "low": 0,
+      "open": 2,
+      "volume": 5
+     },
+     "ok": false
+    },
+    "from_4h": {
+     "compared": 3315,
+     "mismatches": {
+      "close": 0,
+      "high": 0,
+      "low": 0,
+      "open": 0,
+      "volume": 0
+     },
+     "ok": true
+    }
+   },
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2017-11-06T00:00:00+00:00",
+   "gaps": {
+    "count": 0,
+    "first_20": [],
+    "missing_bars": 0
+   },
+   "last_candle": "2026-12-12T00:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 121
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2017-11-06T00:00:00+00:00",
+    "gap_bars_missing": 0,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T00:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 0,
+    "ohlc_violations": 0,
+    "ok": true,
+    "rows": 3324,
+    "symbol": "BNBUSDT",
+    "timeframe": "1d",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [],
+   "rows": 3324,
+   "sha256": "d7384b929e8b0fd28a8ea59721d4dfe7dc592641b1d4fd761b5f97f66c8cde1f",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "BNBUSDT",
+   "timeframe": "1d",
+   "usage_history": []
+  },
+  "BNBUSDT|1h": {
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2017-11-06T03:00:00+00:00",
+   "gaps": {
+    "count": 27,
+    "first_20": [
+     {
+      "after": "2018-01-04T03:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-01-04T05:00:00+00:00"
+     },
+     {
+      "after": "2018-02-08T00:00:00+00:00",
+      "missing_bars": 32,
+      "resumes": "2018-02-09T09:28:15.787000+00:00"
+     },
+     {
+      "after": "2018-06-26T01:00:00+00:00",
+      "missing_bars": 10,
+      "resumes": "2018-06-26T12:00:00+00:00"
+     },
+     {
+      "after": "2018-06-27T12:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-06-27T14:00:00+00:00"
+     },
+     {
+      "after": "2018-07-04T00:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2018-07-04T08:00:00+00:00"
+     },
+     {
+      "after": "2018-10-19T05:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2018-10-19T09:00:00+00:00"
+     },
+     {
+      "after": "2018-11-14T01:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2018-11-14T09:00:00+00:00"
+     },
+     {
+      "after": "2019-03-12T01:00:00+00:00",
+      "missing_bars": 6,
+      "resumes": "2019-03-12T08:00:00+00:00"
+     },
+     {
+      "after": "2019-05-15T02:00:00+00:00",
+      "missing_bars": 10,
+      "resumes": "2019-05-15T13:00:00+00:00"
+     },
+     {
+      "after": "2019-08-15T01:00:00+00:00",
+      "missing_bars": 8,
+      "resumes": "2019-08-15T10:00:00+00:00"
+     },
+     {
+      "after": "2019-11-13T01:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2019-11-13T04:00:00+00:00"
+     },
+     {
+      "after": "2019-11-25T01:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2019-11-25T04:00:00+00:00"
+     },
+     {
+      "after": "2020-02-09T01:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-02-09T03:00:00+00:00"
+     },
+     {
+      "after": "2020-02-19T11:00:00+00:00",
+      "missing_bars": 5,
+      "resumes": "2020-02-19T17:00:00+00:00"
+     },
+     {
+      "after": "2020-03-04T09:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-03-04T11:00:00+00:00"
+     },
+     {
+      "after": "2020-04-25T01:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2020-04-25T04:00:00+00:00"
+     },
+     {
+      "after": "2020-06-28T01:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2020-06-28T05:00:00+00:00"
+     },
+     {
+      "after": "2020-11-30T05:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-11-30T07:00:00+00:00"
+     },
+     {
+      "after": "2020-12-21T14:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2020-12-21T18:00:00+00:00"
+     },
+     {
+      "after": "2020-12-25T01:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-12-25T03:00:00+00:00"
+     }
+    ],
+    "missing_bars": 120
+   },
+   "last_candle": "2026-12-12T23:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 121
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2017-11-06T03:00:00+00:00",
+    "gap_bars_missing": 120,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T23:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 43,
+    "ohlc_violations": 0,
+    "ok": false,
+    "rows": 79653,
+    "symbol": "BNBUSDT",
+    "timeframe": "1h",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [
+    "OFF_GRID_TIMESTAMPS",
+    "GAPS_PRESENT"
+   ],
+   "rows": 79653,
+   "sha256": "18c149f4cd7827ab2db85491682c826ff1535c032a68ef09574b0791a8e43a96",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "BNBUSDT",
+   "timeframe": "1h",
+   "usage_history": []
+  },
+  "BNBUSDT|4h": {
+   "aggregation_checks": {
+    "from_1h": {
+     "compared": 19891,
+     "mismatches": {
+      "close": 10,
+      "high": 3,
+      "low": 4,
+      "open": 10,
+      "volume": 14
+     },
+     "ok": false
+    }
+   },
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2017-11-06T00:00:00+00:00",
+   "gaps": {
+    "count": 8,
+    "first_20": [
+     {
+      "after": "2018-02-08T00:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2018-02-09T08:00:00+00:00"
+     },
+     {
+      "after": "2018-06-26T00:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2018-06-26T12:00:00+00:00"
+     },
+     {
+      "after": "2018-07-04T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-07-04T08:00:00+00:00"
+     },
+     {
+      "after": "2018-11-14T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-11-14T08:00:00+00:00"
+     },
+     {
+      "after": "2019-03-12T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2019-03-12T08:00:00+00:00"
+     },
+     {
+      "after": "2019-05-15T00:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2019-05-15T12:00:00+00:00"
+     },
+     {
+      "after": "2019-08-15T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2019-08-15T08:00:00+00:00"
+     },
+     {
+      "after": "2020-02-19T08:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-02-19T16:00:00+00:00"
+     }
+    ],
+    "missing_bars": 16
+   },
+   "last_candle": "2026-12-12T20:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 121
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2017-11-06T00:00:00+00:00",
+    "gap_bars_missing": 16,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T20:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 0,
+    "ohlc_violations": 0,
+    "ok": false,
+    "rows": 19928,
+    "symbol": "BNBUSDT",
+    "timeframe": "4h",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [
+    "GAPS_PRESENT"
+   ],
+   "rows": 19928,
+   "sha256": "987102cce89750971028ea668e434db99e469ebf7265f4ea1ee83e4deb9c3784",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "BNBUSDT",
+   "timeframe": "4h",
+   "usage_history": []
+  },
+  "BTCUSDT|1d": {
+   "aggregation_checks": {
+    "from_1h": {
+     "compared": 3375,
+     "mismatches": {
+      "close": 1,
+      "high": 1,
+      "low": 0,
+      "open": 2,
+      "volume": 6
+     },
+     "ok": false
+    },
+    "from_4h": {
+     "compared": 3394,
+     "mismatches": {
+      "close": 0,
+      "high": 0,
+      "low": 0,
+      "open": 0,
+      "volume": 0
+     },
+     "ok": true
+    }
+   },
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2017-08-17T00:00:00+00:00",
+   "gaps": {
+    "count": 0,
+    "first_20": [],
+    "missing_bars": 0
+   },
+   "last_candle": "2026-12-12T00:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 124
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2017-08-17T00:00:00+00:00",
+    "gap_bars_missing": 0,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T00:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 0,
+    "ohlc_violations": 0,
+    "ok": true,
+    "rows": 3405,
+    "symbol": "BTCUSDT",
+    "timeframe": "1d",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [],
+   "rows": 3405,
+   "sha256": "58a6667bb079529faf0cfa4d94a7b4da47b5f854c7f24def49ec053836370ab7",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "BTCUSDT",
+   "timeframe": "1d",
+   "usage_history": []
+  },
+  "BTCUSDT|1h": {
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2017-08-17T04:00:00+00:00",
+   "gaps": {
+    "count": 28,
+    "first_20": [
+     {
+      "after": "2017-09-06T15:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2017-09-06T23:00:00+00:00"
+     },
+     {
+      "after": "2018-01-04T03:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-01-04T05:00:00+00:00"
+     },
+     {
+      "after": "2018-02-08T00:00:00+00:00",
+      "missing_bars": 32,
+      "resumes": "2018-02-09T09:28:14.789000+00:00"
+     },
+     {
+      "after": "2018-06-26T01:00:00+00:00",
+      "missing_bars": 10,
+      "resumes": "2018-06-26T12:00:00+00:00"
+     },
+     {
+      "after": "2018-06-27T12:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-06-27T14:00:00+00:00"
+     },
+     {
+      "after": "2018-07-04T00:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2018-07-04T08:00:00+00:00"
+     },
+     {
+      "after": "2018-10-19T05:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2018-10-19T09:00:00+00:00"
+     },
+     {
+      "after": "2018-11-14T01:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2018-11-14T09:00:00+00:00"
+     },
+     {
+      "after": "2019-03-12T01:00:00+00:00",
+      "missing_bars": 6,
+      "resumes": "2019-03-12T08:00:00+00:00"
+     },
+     {
+      "after": "2019-05-15T02:00:00+00:00",
+      "missing_bars": 10,
+      "resumes": "2019-05-15T13:00:00+00:00"
+     },
+     {
+      "after": "2019-08-15T01:00:00+00:00",
+      "missing_bars": 8,
+      "resumes": "2019-08-15T10:00:00+00:00"
+     },
+     {
+      "after": "2019-11-13T01:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2019-11-13T04:00:00+00:00"
+     },
+     {
+      "after": "2019-11-25T01:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2019-11-25T04:00:00+00:00"
+     },
+     {
+      "after": "2020-02-09T01:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-02-09T03:00:00+00:00"
+     },
+     {
+      "after": "2020-02-19T11:00:00+00:00",
+      "missing_bars": 5,
+      "resumes": "2020-02-19T17:00:00+00:00"
+     },
+     {
+      "after": "2020-03-04T09:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-03-04T11:00:00+00:00"
+     },
+     {
+      "after": "2020-04-25T01:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2020-04-25T04:00:00+00:00"
+     },
+     {
+      "after": "2020-06-28T01:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2020-06-28T05:00:00+00:00"
+     },
+     {
+      "after": "2020-11-30T05:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-11-30T07:00:00+00:00"
+     },
+     {
+      "after": "2020-12-21T14:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2020-12-21T18:00:00+00:00"
+     }
+    ],
+    "missing_bars": 127
+   },
+   "last_candle": "2026-12-12T23:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 124
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2017-08-17T04:00:00+00:00",
+    "gap_bars_missing": 127,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T23:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 43,
+    "ohlc_violations": 0,
+    "ok": false,
+    "rows": 81589,
+    "symbol": "BTCUSDT",
+    "timeframe": "1h",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [
+    "OFF_GRID_TIMESTAMPS",
+    "GAPS_PRESENT"
+   ],
+   "rows": 81589,
+   "sha256": "a702be02d5d2775c757d4c8a5faca0199024af00460cdc9cfacf407690df7f51",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "BTCUSDT",
+   "timeframe": "1h",
+   "usage_history": []
+  },
+  "BTCUSDT|4h": {
+   "aggregation_checks": {
+    "from_1h": {
+     "compared": 20375,
+     "mismatches": {
+      "close": 10,
+      "high": 3,
+      "low": 3,
+      "open": 11,
+      "volume": 15
+     },
+     "ok": false
+    }
+   },
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2017-08-17T04:00:00+00:00",
+   "gaps": {
+    "count": 9,
+    "first_20": [
+     {
+      "after": "2017-09-06T12:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2017-09-06T20:00:00+00:00"
+     },
+     {
+      "after": "2018-02-08T00:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2018-02-09T08:00:00+00:00"
+     },
+     {
+      "after": "2018-06-26T00:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2018-06-26T12:00:00+00:00"
+     },
+     {
+      "after": "2018-07-04T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-07-04T08:00:00+00:00"
+     },
+     {
+      "after": "2018-11-14T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-11-14T08:00:00+00:00"
+     },
+     {
+      "after": "2019-03-12T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2019-03-12T08:00:00+00:00"
+     },
+     {
+      "after": "2019-05-15T00:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2019-05-15T12:00:00+00:00"
+     },
+     {
+      "after": "2019-08-15T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2019-08-15T08:00:00+00:00"
+     },
+     {
+      "after": "2020-02-19T08:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-02-19T16:00:00+00:00"
+     }
+    ],
+    "missing_bars": 17
+   },
+   "last_candle": "2026-12-12T20:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 124
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2017-08-17T04:00:00+00:00",
+    "gap_bars_missing": 17,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T20:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 0,
+    "ohlc_violations": 0,
+    "ok": false,
+    "rows": 20412,
+    "symbol": "BTCUSDT",
+    "timeframe": "4h",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [
+    "GAPS_PRESENT"
+   ],
+   "rows": 20412,
+   "sha256": "06c3bc52f23cd70c36d79b6ce5c6b232b94e0af7a3fb08ca048a5ce2756e05f5",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "BTCUSDT",
+   "timeframe": "4h",
+   "usage_history": []
+  },
+  "ETHUSDT|1d": {
+   "aggregation_checks": {
+    "from_1h": {
+     "compared": 3375,
+     "mismatches": {
+      "close": 1,
+      "high": 0,
+      "low": 0,
+      "open": 2,
+      "volume": 5
+     },
+     "ok": false
+    },
+    "from_4h": {
+     "compared": 3394,
+     "mismatches": {
+      "close": 0,
+      "high": 0,
+      "low": 0,
+      "open": 0,
+      "volume": 0
+     },
+     "ok": true
+    }
+   },
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2017-08-17T00:00:00+00:00",
+   "gaps": {
+    "count": 0,
+    "first_20": [],
+    "missing_bars": 0
+   },
+   "last_candle": "2026-12-12T00:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 124
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2017-08-17T00:00:00+00:00",
+    "gap_bars_missing": 0,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T00:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 0,
+    "ohlc_violations": 0,
+    "ok": true,
+    "rows": 3405,
+    "symbol": "ETHUSDT",
+    "timeframe": "1d",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [],
+   "rows": 3405,
+   "sha256": "d4be56d3a307df5f40d8ce31d8a3df7991f53c10a9097cc9075a4379a0c1739f",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "ETHUSDT",
+   "timeframe": "1d",
+   "usage_history": []
+  },
+  "ETHUSDT|1h": {
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2017-08-17T04:00:00+00:00",
+   "gaps": {
+    "count": 28,
+    "first_20": [
+     {
+      "after": "2017-09-06T15:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2017-09-06T23:00:00+00:00"
+     },
+     {
+      "after": "2018-01-04T03:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-01-04T05:00:00+00:00"
+     },
+     {
+      "after": "2018-02-08T00:00:00+00:00",
+      "missing_bars": 32,
+      "resumes": "2018-02-09T09:28:14.800000+00:00"
+     },
+     {
+      "after": "2018-06-26T01:00:00+00:00",
+      "missing_bars": 10,
+      "resumes": "2018-06-26T12:00:00+00:00"
+     },
+     {
+      "after": "2018-06-27T12:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-06-27T14:00:00+00:00"
+     },
+     {
+      "after": "2018-07-04T00:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2018-07-04T08:00:00+00:00"
+     },
+     {
+      "after": "2018-10-19T05:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2018-10-19T09:00:00+00:00"
+     },
+     {
+      "after": "2018-11-14T01:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2018-11-14T09:00:00+00:00"
+     },
+     {
+      "after": "2019-03-12T01:00:00+00:00",
+      "missing_bars": 6,
+      "resumes": "2019-03-12T08:00:00+00:00"
+     },
+     {
+      "after": "2019-05-15T02:00:00+00:00",
+      "missing_bars": 10,
+      "resumes": "2019-05-15T13:00:00+00:00"
+     },
+     {
+      "after": "2019-08-15T01:00:00+00:00",
+      "missing_bars": 8,
+      "resumes": "2019-08-15T10:00:00+00:00"
+     },
+     {
+      "after": "2019-11-13T01:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2019-11-13T04:00:00+00:00"
+     },
+     {
+      "after": "2019-11-25T01:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2019-11-25T04:00:00+00:00"
+     },
+     {
+      "after": "2020-02-09T01:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-02-09T03:00:00+00:00"
+     },
+     {
+      "after": "2020-02-19T11:00:00+00:00",
+      "missing_bars": 5,
+      "resumes": "2020-02-19T17:00:00+00:00"
+     },
+     {
+      "after": "2020-03-04T09:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-03-04T11:00:00+00:00"
+     },
+     {
+      "after": "2020-04-25T01:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2020-04-25T04:00:00+00:00"
+     },
+     {
+      "after": "2020-06-28T01:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2020-06-28T05:00:00+00:00"
+     },
+     {
+      "after": "2020-11-30T05:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-11-30T07:00:00+00:00"
+     },
+     {
+      "after": "2020-12-21T14:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2020-12-21T18:00:00+00:00"
+     }
+    ],
+    "missing_bars": 127
+   },
+   "last_candle": "2026-12-12T23:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 124
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2017-08-17T04:00:00+00:00",
+    "gap_bars_missing": 127,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T23:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 43,
+    "ohlc_violations": 0,
+    "ok": false,
+    "rows": 81589,
+    "symbol": "ETHUSDT",
+    "timeframe": "1h",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [
+    "OFF_GRID_TIMESTAMPS",
+    "GAPS_PRESENT"
+   ],
+   "rows": 81589,
+   "sha256": "2d90fbee6d6c36ad870cc2292f3439ae6095391627d0bd19863650e570677781",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "ETHUSDT",
+   "timeframe": "1h",
+   "usage_history": []
+  },
+  "ETHUSDT|4h": {
+   "aggregation_checks": {
+    "from_1h": {
+     "compared": 20375,
+     "mismatches": {
+      "close": 10,
+      "high": 4,
+      "low": 4,
+      "open": 12,
+      "volume": 14
+     },
+     "ok": false
+    }
+   },
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2017-08-17T04:00:00+00:00",
+   "gaps": {
+    "count": 9,
+    "first_20": [
+     {
+      "after": "2017-09-06T12:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2017-09-06T20:00:00+00:00"
+     },
+     {
+      "after": "2018-02-08T00:00:00+00:00",
+      "missing_bars": 7,
+      "resumes": "2018-02-09T08:00:00+00:00"
+     },
+     {
+      "after": "2018-06-26T00:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2018-06-26T12:00:00+00:00"
+     },
+     {
+      "after": "2018-07-04T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-07-04T08:00:00+00:00"
+     },
+     {
+      "after": "2018-11-14T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2018-11-14T08:00:00+00:00"
+     },
+     {
+      "after": "2019-03-12T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2019-03-12T08:00:00+00:00"
+     },
+     {
+      "after": "2019-05-15T00:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2019-05-15T12:00:00+00:00"
+     },
+     {
+      "after": "2019-08-15T00:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2019-08-15T08:00:00+00:00"
+     },
+     {
+      "after": "2020-02-19T08:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-02-19T16:00:00+00:00"
+     }
+    ],
+    "missing_bars": 17
+   },
+   "last_candle": "2026-12-12T20:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 124
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2017-08-17T04:00:00+00:00",
+    "gap_bars_missing": 17,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T20:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 0,
+    "ohlc_violations": 0,
+    "ok": false,
+    "rows": 20412,
+    "symbol": "ETHUSDT",
+    "timeframe": "4h",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [
+    "GAPS_PRESENT"
+   ],
+   "rows": 20412,
+   "sha256": "e23a5d82fa2ef73a4b57e511e8798a8fd04433a4432e9438f611cfbf8cebf04d",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "ETHUSDT",
+   "timeframe": "4h",
+   "usage_history": []
+  },
+  "SOLUSDT|1d": {
+   "aggregation_checks": {
+    "from_1h": {
+     "compared": 2304,
+     "mismatches": {
+      "close": 0,
+      "high": 0,
+      "low": 0,
+      "open": 0,
+      "volume": 3
+     },
+     "ok": false
+    },
+    "from_4h": {
+     "compared": 2314,
+     "mismatches": {
+      "close": 0,
+      "high": 0,
+      "low": 0,
+      "open": 0,
+      "volume": 0
+     },
+     "ok": true
+    }
+   },
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2020-08-11T00:00:00+00:00",
+   "gaps": {
+    "count": 0,
+    "first_20": [],
+    "missing_bars": 0
+   },
+   "last_candle": "2026-12-12T00:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 88
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2020-08-11T00:00:00+00:00",
+    "gap_bars_missing": 0,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T00:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 0,
+    "ohlc_violations": 0,
+    "ok": true,
+    "rows": 2315,
+    "symbol": "SOLUSDT",
+    "timeframe": "1d",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [],
+   "rows": 2315,
+   "sha256": "5df83780f209a8a7238dc61b259d7b0f0d95f673175b54cb4071ba947b5555a6",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "SOLUSDT",
+   "timeframe": "1d",
+   "usage_history": []
+  },
+  "SOLUSDT|1h": {
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2020-08-11T06:00:00+00:00",
+   "gaps": {
+    "count": 10,
+    "first_20": [
+     {
+      "after": "2020-11-30T05:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-11-30T07:00:00+00:00"
+     },
+     {
+      "after": "2020-12-21T14:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2020-12-21T18:00:00+00:00"
+     },
+     {
+      "after": "2020-12-25T01:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2020-12-25T03:00:00+00:00"
+     },
+     {
+      "after": "2021-02-11T03:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2021-02-11T05:00:00+00:00"
+     },
+     {
+      "after": "2021-03-06T01:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2021-03-06T03:00:00+00:00"
+     },
+     {
+      "after": "2021-04-20T01:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2021-04-20T04:00:00+00:00"
+     },
+     {
+      "after": "2021-04-25T04:00:00+00:00",
+      "missing_bars": 3,
+      "resumes": "2021-04-25T08:00:00+00:00"
+     },
+     {
+      "after": "2021-08-13T01:00:00+00:00",
+      "missing_bars": 4,
+      "resumes": "2021-08-13T06:00:00+00:00"
+     },
+     {
+      "after": "2021-09-29T06:00:00+00:00",
+      "missing_bars": 2,
+      "resumes": "2021-09-29T09:00:00+00:00"
+     },
+     {
+      "after": "2023-03-24T12:00:00+00:00",
+      "missing_bars": 1,
+      "resumes": "2023-03-24T14:00:00+00:00"
+     }
+    ],
+    "missing_bars": 19
+   },
+   "last_candle": "2026-12-12T23:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 88
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2020-08-11T06:00:00+00:00",
+    "gap_bars_missing": 19,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T23:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 0,
+    "ohlc_violations": 0,
+    "ok": false,
+    "rows": 55535,
+    "symbol": "SOLUSDT",
+    "timeframe": "1h",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [
+    "GAPS_PRESENT"
+   ],
+   "rows": 55535,
+   "sha256": "0920dbd981a2a472edf1f450b71e0686126fbabb4bdb445772f2107fc86261ff",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "SOLUSDT",
+   "timeframe": "1h",
+   "usage_history": []
+  },
+  "SOLUSDT|4h": {
+   "aggregation_checks": {
+    "from_1h": {
+     "compared": 13875,
+     "mismatches": {
+      "close": 0,
+      "high": 0,
+      "low": 0,
+      "open": 0,
+      "volume": 3
+     },
+     "ok": true
+    }
+   },
+   "collected_at": "2026-12-13T16:17:51.564757+00:00",
+   "exchange": "Binance Spot",
+   "first_candle": "2020-08-11T04:00:00+00:00",
+   "gaps": {
+    "count": 0,
+    "first_20": [],
+    "missing_bars": 0
+   },
+   "last_candle": "2026-12-12T20:00:00+00:00",
+   "limitations": [
+    "float64 storage of 8-decimal prices/volumes",
+    "no fills for missing bars (gaps preserved)",
+    "timestamps normalised to UTC; 2025+ microsecond files converted to milliseconds",
+    "exchange-published candles are not guaranteed free of upstream errors"
+   ],
+   "provenance": {
+    "conflicting_duplicates": 0,
+    "exact_duplicates_dropped": 0,
+    "files_missing_404": [],
+    "files_missing_total": 0,
+    "files_used": 88
+   },
+   "quality": {
+    "duplicates_conflicting": 0,
+    "duplicates_identical": 0,
+    "first_candle": "2020-08-11T04:00:00+00:00",
+    "gap_bars_missing": 0,
+    "invalid_volume": 0,
+    "last_candle": "2026-12-12T20:00:00+00:00",
+    "monotonic": true,
+    "nonpositive_prices": 0,
+    "off_grid_timestamps": 0,
+    "ohlc_violations": 0,
+    "ok": true,
+    "rows": 13889,
+    "symbol": "SOLUSDT",
+    "timeframe": "4h",
+    "timezone_aware_utc": true
+   },
+   "quality_flags": [],
+   "rows": 13889,
+   "sha256": "3c848165bb0dc5f39375295d909e596c0b4d191bb1e253860d4b4bd0b30fa28b",
+   "source": "data.binance.vision public spot klines (monthly + daily files, SHA-256 verified)",
+   "symbol": "SOLUSDT",
+   "timeframe": "4h",
+   "usage_history": []
+  }
+ }
+}

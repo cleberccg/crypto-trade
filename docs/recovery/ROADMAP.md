@@ -32,8 +32,8 @@ Testes: `python -B scripts/run_isolated_tests.py <arquivos>` copia código rastr
 | 1 | Segurança operacional | CONCLUÍDA (local); provisionamento produtivo PENDENTE | `cc0192df` | `ETAPA_01_SEGURANCA.md` |
 | 2 | Integridade financeira e execução confiável | CONCLUÍDA — GO técnico em simulação (semântica real da exchange NÃO validada) | `ca6a3cb6` `fix(execution): implement durable order intents and reconciliation` | `ETAPA_02_INTEGRIDADE_FINANCEIRA.md` |
 | 3 | Risco, capital e inventário | CONCLUÍDA — GO técnico (simulação). Capital da conta (~29,5 USDT) incompatível com os limites (mín. técnico 256–537 USDT) | `0c00289b` `fix(risk): enforce final exposure and exchange constraints` | `ETAPA_03_RISCO_E_CAPITAL.md` |
-| 4 | Backtesting e simulação confiável | CONCLUÍDA — GO técnico (novo pacote `simulation/`; motor legado e paper NÃO migrados) | `feat(backtesting): implement realistic execution and accounting` (hash na etapa seguinte) | `ETAPA_04_SIMULACAO_CONFIAVEL.md` |
-| 5 | Base histórica e protocolo de pesquisa | NÃO INICIADA | — | `ETAPA_05_DADOS_E_PROTOCOLO.md` |
+| 4 | Backtesting e simulação confiável | CONCLUÍDA — GO técnico (novo pacote `simulation/`; motor legado e paper NÃO migrados) | `01dd2101` `feat(backtesting): implement realistic execution and accounting` | `ETAPA_04_SIMULACAO_CONFIAVEL.md` |
+| 5 | Base histórica e protocolo de pesquisa | CONCLUÍDA — GO condicionado (1d/4h; 1h com anomalias conhecidas bloqueia pesquisa automática) | `feat(research): establish historical data and experiment protocol` (hash na etapa seguinte) | `ETAPA_05_DADOS_E_PROTOCOLO.md` |
 | 6 | Pesquisa quantitativa | NÃO INICIADA | — | `ETAPA_06_PESQUISA_QUANTITATIVA.md` |
 | 7 | Validação prospectiva / paper | NÃO INICIADA (depende de GO econômico da Etapa 6) | — | `ETAPA_07_VALIDACAO_PROSPECTIVA.md` |
 | 8 | Preparação para retorno ao LIVE | NÃO INICIADA (depende de 1–7) | — | `ETAPA_08_PREPARACAO_LIVE.md` |

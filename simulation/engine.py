@@ -48,7 +48,7 @@ def validate_frame(frame: pd.DataFrame) -> None:
 
 def frame_hash(frame: pd.DataFrame) -> str:
     digest = hashlib.sha256()
-    digest.update(frame.index.asi8.tobytes() if hasattr(frame.index, "asi8") else b"")
+    digest.update(frame.index.as_unit("ns").asi8.tobytes())
     digest.update(np.ascontiguousarray(frame[["open", "high", "low", "close", "volume"]].to_numpy(dtype="float64")).tobytes())
     return digest.hexdigest()
 
