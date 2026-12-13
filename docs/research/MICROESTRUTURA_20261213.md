@@ -31,3 +31,8 @@ Consulta de USDT mostra recompensa real do dia anterior; estimativas simples de 
 ## Decisão e continuidade
 
 Sem vantagem econômica demonstrada e sem piloto. Continuar comparando fluxo/imbalance em amostra prospectiva mais longa, com calendário e orçamento pré-definidos, timestamps de exchange, latência medida, filtros e controle de múltiplos testes. Investigar microestrutura em regimes diversos e prazo de retenção diferente apenas sob nova hipótese pré-registrada, sem buscar um parâmetro que transforme a amostra negativa em aprovação. Monitor ETH diário permanece ativo e isolado.
+
+
+## Análise adicional de fluxo agressor
+
+Amostra já observada, portanto estudo posterior, **não independente**: hipótese registrada separadamente exige compra agressora ≥1.000 USDT no segundo e volume comprador superior a 1,5× o vendedor; preço de entrada observado pelo menos 1 segundo após sinal, saída após 15 segundos, custo total assumido 0,13% por lado, sem ordens. BTC: três ciclos hipotéticos, PnL −0,1446 USDT; ETH: quatro ciclos, −0,1998 USDT; BNB: nenhum ciclo. Não houve ciclo positivo. A amostra é curta e insuficiente para concluir ausência geral de vantagem. [Plano posterior](orderflow_20261213_plan.json) e [resultados](orderflow_20261213_results.json); nenhum piloto autorizado.

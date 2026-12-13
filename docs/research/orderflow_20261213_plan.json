@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-13T21:52:01.138280+00:00",
+  "source_samples_sha256": "2f84f65939a5afd73f5cb928ebe207ce6fc6c5db4e311ac44552e65288652ba8",
+  "classification": "POST_HOC_PREVIOUSLY_OBSERVED_EXPLORATORY",
+  "hypothesis": "Taker-buy notional exceeds 1.5 times taker-sell with >=1000 USDT buy in last one-second sample; positive 15-second round trip after conservative costs.",
+  "latency_ms": 1000,
+  "holding_ms": 15000,
+  "capital_hypothetical_usdt": "20",
+  "fee_plus_slippage_per_side": ".0013",
+  "max_one_position": true,
+  "variants_budget": 1,
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT"
+  ],
+  "limitations": [
+    "Only two-minute observation already seen in prior experiment",
+    "Not independent, no significance or profitability claim",
+    "Top of book no historical filters, unknown actual latency and partial fills"
+  ],
+  "no_financial_authorization": true
+}

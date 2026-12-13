@@ -1,0 +1,31 @@
+{
+  "plan_sha256": "9b237b0bcace204c2bdd972182ec6c7588d36b2fda3e095734233083fbfce52a",
+  "results": [
+    {
+      "symbol": "BTCUSDT",
+      "signals": 3,
+      "roundtrips": 3,
+      "positive": 0,
+      "pnl_usdt": "-0.14461872257789366911521591",
+      "insufficient_data_or_depth": 0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "signals": 5,
+      "roundtrips": 4,
+      "positive": 0,
+      "pnl_usdt": "-0.19975031392473182842422364",
+      "insufficient_data_or_depth": 1
+    },
+    {
+      "symbol": "BNBUSDT",
+      "signals": 0,
+      "roundtrips": 0,
+      "positive": 0,
+      "pnl_usdt": "0",
+      "insufficient_data_or_depth": 0
+    }
+  ],
+  "decision": "INSUFFICIENT_DATA",
+  "no_orders": true
+}

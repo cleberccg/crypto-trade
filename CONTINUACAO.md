@@ -34,3 +34,6 @@ Pré-registrar cada hipótese e orçamento antes de testar, preservar períodos 
 
 
 Pesquisa retomada: 120 segundos de microestrutura WS, 28 ciclos hipotéticos negativos e 106 amostras FX sem oportunidade líquida teórica. APRs atuais verificadas somente leitura; detalhes e limitações em [microestrutura](docs/research/MICROESTRUTURA_20261213.md) e [rendimento privado](secrets/research-local/RENDIMENTOS_ATUAIS.md). Nenhuma ordem, resgate ou movimentação.
+
+
+Análise complementar de fluxo agressor pós-observação: sete ciclos hipotéticos BTC/ETH negativos, nenhum BNB; não é validação independente. Não repetir a mesma janela como OOS. Detalhes em [microestrutura](docs/research/MICROESTRUTURA_20261213.md).
