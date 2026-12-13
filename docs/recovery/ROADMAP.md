@@ -34,12 +34,20 @@ Testes: `python -B scripts/run_isolated_tests.py <arquivos>` copia código rastr
 | 3 | Risco, capital e inventário | CONCLUÍDA — GO técnico (simulação). Capital da conta (~29,5 USDT) incompatível com os limites (mín. técnico 256–537 USDT) | `0c00289b` `fix(risk): enforce final exposure and exchange constraints` | `ETAPA_03_RISCO_E_CAPITAL.md` |
 | 4 | Backtesting e simulação confiável | CONCLUÍDA — GO técnico (novo pacote `simulation/`; motor legado e paper NÃO migrados) | `01dd2101` `feat(backtesting): implement realistic execution and accounting` | `ETAPA_04_SIMULACAO_CONFIAVEL.md` |
 | 5 | Base histórica e protocolo de pesquisa | CONCLUÍDA — GO condicionado (1d/4h; 1h com anomalias conhecidas bloqueia pesquisa automática) | `a7aac44f` `feat(research): establish historical data and experiment protocol` | `ETAPA_05_DADOS_E_PROTOCOLO.md` |
-| 6 | Pesquisa quantitativa | CONCLUÍDA — **NO-GO econômico** (5 famílias/15 variantes; 0 aprovadas) | `research: evaluate preregistered quantitative hypotheses` (hash no relatório final) | `ETAPA_06_PESQUISA_QUANTITATIVA.md` |
+| 6 | Pesquisa quantitativa | CONCLUÍDA — **NO-GO econômico** (5 famílias/15 variantes; 0 aprovadas) | `ddfb3410` `research: evaluate preregistered quantitative hypotheses` | `ETAPA_06_PESQUISA_QUANTITATIVA.md` |
 | 7 | Validação prospectiva / paper | **BLOQUEADA pelo NO-GO da Etapa 6**; nenhuma estratégia qualificada | — | `ETAPA_07_VALIDACAO_PROSPECTIVA.md` |
-| 8 | Preparação para retorno ao LIVE | NÃO INICIADA (depende de 1–7) | — | `ETAPA_08_PREPARACAO_LIVE.md` |
-| C | Organização e qualidade | NÃO INICIADA | — | `QUALIDADE_E_MANUTENIBILIDADE.md` |
+| 8 | Preparação para retorno ao LIVE | **BLOQUEADA / INELEGÍVEL**; não emitir `READY_FOR_LIVE_APPROVAL` | — | `ETAPA_08_PREPARACAO_LIVE.md` |
+| C | Organização e qualidade | CONCLUÍDA, incremental | commit de documentação final | `QUALIDADE_E_MANUTENIBILIDADE.md` |
 
-Dependências: 2 → 3 → 4 → 5 → 6 → 7 → 8. A etapa 6 só aprova estratégia com evidência pré-registrada; sem aprovação, 7 e 8 não avançam.
+## Decisão final
+
+- GO técnico: parcial/local em simulação (Etapas 1–5).
+- GO econômico: **NO-GO** (Etapa 6).
+- GO prospectivo: **NO-GO** (Etapa 7 não iniciada por falta de candidato).
+- Elegibilidade para LIVE: **NÃO** (sem estratégia, prospectivo, capital mínimo ou provisionamento).
+- Relatório: `RELATORIO_EXECUTIVO_FINAL.md`; continuação: `CONTINUACAO.md`.
+
+Dependências: 2 → 3 → 4 → 5 → 6 → 7 → 8. A progressão automática encerrou-se no NO-GO de 6.
 
 ## Bloqueios e riscos globais
 
