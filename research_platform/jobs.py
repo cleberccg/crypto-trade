@@ -23,7 +23,7 @@ class Jobs:
         if not self.external:
             with engine.begin() as c:
                 c.execute(text("UPDATE research.experiments SET status='ERROR',error='Processo de pesquisa reiniciado; execução não retomada automaticamente.',updated_at=now() WHERE status IN ('RUNNING','QUEUED','CANCEL_REQUESTED')"))
-    def submit(self,user,config):
+    def submit(self,user,config,automatic=False):
         if config['strategy'] not in {'sma200','momentum90','buy_hold','cash'}: raise ValueError('Estratégia não permitida.')
         entry=self.lake.catalog.get(f'{config["symbol"]}|{config["timeframe"]}')
         if not entry: raise ValueError('Dataset indisponível.')
@@ -46,6 +46,12 @@ class Jobs:
             from research_platform.research_memory import summarize
             previous=c.execute(text("SELECT id,status,config FROM research.experiments WHERE user_id=:user AND strategy=:strategy AND symbol=:symbol AND timeframe=:tf ORDER BY created_at DESC LIMIT 200"),{'user':user['id'],'strategy':config['strategy'],'symbol':config['symbol'],'tf':config['timeframe']}).mappings().all()
             config['research_memory']=summarize(config,previous)
+            if automatic:
+                if config.get('automation_program')!='baseline_v1' or config.get('automation_plan') not in {'BTCUSDT_cash','BTCUSDT_buy_hold','ETHUSDT_cash','ETHUSDT_buy_hold'}: raise ValueError('Plano automático não autorizado.')
+                if config['research_memory']['blocking_match_count']: raise ValueError('Experimento equivalente já registrado.')
+                completed=c.execute(text("SELECT count(*) FROM research.experiments WHERE user_id=:user AND config->>'automation_program'='baseline_v1' AND config->>'automation_plan'=:plan AND status IN ('DONE','QUEUED','RUNNING','CANCEL_REQUESTED')"),{'user':user['id'],'plan':config['automation_plan']}).scalar()
+                daily=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'='baseline_v1' AND created_at>now()-interval '24 hours'")).scalar()
+                if completed or daily: raise ValueError('Plano concluído/em fila ou orçamento automático de 24h atingido.')
             count=c.execute(text("SELECT count(*) FROM research.experiments WHERE created_at>now()-interval '24 hours' AND user_id=:id"),{'id':user['id']}).scalar()
             queued=c.execute(text("SELECT count(*) FROM research.experiments WHERE status IN ('QUEUED','RUNNING','CANCEL_REQUESTED')")).scalar()
             if count>=20 or queued>=3: raise ValueError('Orçamento diário de 20 experimentos ou fila de 3 atingido.')

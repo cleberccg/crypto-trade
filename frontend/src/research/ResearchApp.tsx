@@ -1190,6 +1190,7 @@ function Opportunities() {
       "/opportunities",
     ),
     discovery = useApi<Row>("/discovery", 30000),
+    automation = useApi<Row>("/automation", 30000),
     [capital, setCapital] = useState(true),
     [market, setMarket] = useState("Todos os mercados");
   return (
@@ -1199,6 +1200,7 @@ function Opportunities() {
         description="Elegibilidade, qualidade, regime, custos, risco, capital e evidência antes do ranking."
       />
       <Panel title="Descoberta contínua — simulação isolada" meta="Sem ordens reais; valores em moeda de cotação">
+        <p>Agendador: {str(obj(automation.data?.scheduler).state)} · atualização: {date(obj(automation.data?.scheduler).heartbeat_at)} · limite: 1 benchmark por 24 horas. Regimes diários: {date(obj(automation.data?.regimes).at)}. Experimentos usam histórico já explorado e não autorizam negociação.</p>
         <p>Início: {date(discovery.data?.started_at)} · Atualizado: {date(discovery.data?.updated_at)} · Candidatas LIVE: 0</p>
         <p>Arbitragem indicativa: sentido 1: {str(obj(discovery.data?.triangle).samples)} observações / {str(obj(discovery.data?.triangle).positive_snapshots)} positivas; sentido 2: {str(obj(discovery.data?.triangle_reverse).samples)} / {str(obj(discovery.data?.triangle_reverse).positive_snapshots)}. Não incluem arredondamento nem latência.</p>
         <p>Maker: {Object.entries(obj(discovery.data?.maker_estimates)).map(([key,v])=>`${key}: ${str(obj(v).estimated_fills)} preenchimentos estimados, ${str(obj(v).cycles)} ciclos; patrimônio ${num(obj(v).equity,4)} FDUSD`).join(" · ") || "aguardando feed"}. Estimativas não comprovam execução ou elegibilidade. Grid adaptativo: ainda não validado.</p>

@@ -24,4 +24,4 @@ def equivalent(a,b):
 def summarize(config, previous):
     matches=[{'id':v['id'],'status':v['status']} for v in previous if equivalent(config,v['config'])]
     related=[v for v in NOTES if config.get('strategy') in v['keys'] or config.get('symbol') in v['keys']]
-    return {'consulted':True,'scope':'same user; latest 200 similar PostgreSQL experiments','matching_count':len(matches),'matches':matches[:5], 'related_notes':related,'automatic_repeat_allowed':False,'note':'Exact matches are flagged; explicitly requested manual runs remain permitted. Related notes are context, not equivalent results.'}
+    return {'consulted':True,'scope':'same user; latest 200 similar PostgreSQL experiments','matching_count':len(matches),'blocking_match_count':sum(v['status'] in {'DONE','QUEUED','RUNNING','CANCEL_REQUESTED'} for v in matches),'matches':matches[:5], 'related_notes':related,'automatic_repeat_allowed':False,'note':'Exact matches are flagged; explicitly requested manual runs remain permitted. Related notes are context, not equivalent results.'}

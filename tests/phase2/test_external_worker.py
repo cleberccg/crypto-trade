@@ -44,6 +44,20 @@ def test_two_claims_are_distinct_and_scoped(identity,app_engine):
     assert {v['id'] for v in jobs}==ids
     assert worker.claim(user['id']) is None
 
+def test_automatic_plan_has_transactional_daily_budget(identity,app_engine,migrator):
+    user,_=identity
+    with migrator.begin() as c:
+        c.execute(text("INSERT INTO research.instruments SELECT 'BTCUSDT','BTC','USDT',asset_class,market,status,metadata,observed_at FROM research.instruments WHERE symbol='TESTUSDT'"))
+        c.execute(text("UPDATE research.instruments SET metadata=jsonb_set(jsonb_set(jsonb_set(metadata,'{exchange_info,symbol}','\"BTCUSDT\"'),'{exchange_info,baseAsset}','\"BTC\"'),'{exchange_info,quoteAsset}','\"USDT\"') WHERE symbol='BTCUSDT'"))
+    try:
+        lake=SyntheticLake();lake.catalog={'BTCUSDT|1d':{'sha256':'0'*64,'quality_flags':[]}}
+        jobs=Jobs(app_engine,lake,external=True)
+        value={**config(),'symbol':'BTCUSDT','automation_program':'baseline_v1','automation_plan':'BTCUSDT_cash'}
+        jobs.submit(user,value,automatic=True)
+        with pytest.raises(ValueError):jobs.submit(user,{**value,'strategy':'buy_hold','automation_plan':'BTCUSDT_buy_hold'},automatic=True)
+    finally:
+        with migrator.begin() as c:c.execute(text("DELETE FROM research.instruments WHERE symbol='BTCUSDT'"))
+
 def test_external_cancel_of_queued_work_is_terminal_without_points(identity,app_engine):
     user,_=identity;worker=Worker(app_engine,SyntheticLake());job=worker.jobs.submit(user,config())
     assert worker.jobs.cancel(job,user)['status']=='CANCEL_REQUESTED'

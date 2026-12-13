@@ -167,6 +167,28 @@ services:
       timeout: 5s
       start_period: 60s
       retries: 3
+  crypto-trade-autonomous-research:
+    <<: *runtime
+    container_name: crypto-trade-autonomous-research
+    command: [python, -B, -m, research_platform.autonomous_research]
+    networks: [research_internal]
+    secrets: [{source: worker_config, target: /run/research-secrets/config.json}]
+    volumes:
+      - ./data/historical:/app/data/historical:ro
+      - ./data/research_phase2:/app/data/research_phase2:ro
+      - ./docs/recovery/evidence:/app/docs/recovery/evidence:ro
+      - ./docs/phase2:/app/docs/phase2:ro
+      - research_state:/app/.research-local
+    mem_limit: 320m
+    cpus: 0.35
+    depends_on:
+      crypto-trade-postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import json,datetime,pathlib; h=json.loads(pathlib.Path('/app/.research-local/automation/status.json').read_text()); assert h['state']!='DEGRADED' and (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(h['heartbeat_at'])).total_seconds()<180"]
+      interval: 30s
+      timeout: 5s
+      start_period: 120s
+      retries: 3
   crypto-trade-frontend:
     image: crypto-trade-frontend:local
     container_name: crypto-trade-frontend

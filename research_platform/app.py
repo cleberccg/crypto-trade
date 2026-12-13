@@ -175,6 +175,14 @@ def create_app(engine=None,lake=None,jobs_factory=Jobs):
             wallet['passive_benchmark_estimate']=wallet['capital_initial']*(1+.01167489*elapsed/(365*86400)) if wallet['symbol'].endswith('USDT') else None
         return data
 
+    @app.get('/api/v2/automation')
+    def automation(user=Depends(current_user)):
+        folder=RUNTIME/'automation'
+        def read(name):
+            path=folder/name
+            return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
+        return {'scheduler':read('status.json'),'regimes':read('regimes.json'),'mode':'OFFLINE_RESEARCH_ONLY','execution_allowed':False}
+
     @app.get('/api/v2/portfolio')
     def portfolio(user=Depends(current_user)):
         # Exact whitelisted local state, read only; never a wallet/API reconciliation.
