@@ -53,6 +53,11 @@ os.environ.update(TEMP=str(LAB/'tmp'),TMP=str(LAB/'tmp'),USERPROFILE=str(LAB/'ho
 tempfile.tempdir = str(LAB/'tmp')
 os.chdir(SOURCE)
 sys.path.insert(0,str(SOURCE))
+# Install the audited independent package only inside this disposable lab.
+sys.path.insert(0,str(PROJECT/'scripts'))
+from research_test_packages import install as install_own_package
+install_own_package(LAB/'own-packages')
+sys.path.remove(str(PROJECT/'scripts'))
 # Allow only the interpreter's internal socketpair, never arbitrary loopback services.
 local = threading.local()
 original_pair = socket.socketpair

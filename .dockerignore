@@ -1,0 +1,26 @@
+﻿# Explicit allowlist: secrets, Git history, operational code, databases and datasets never enter build context.
+**
+!infra/
+!infra/research/
+!infra/research/**
+!research_platform/
+!research_platform/*.py
+!research_protocol/
+!research_protocol/__init__.py
+!research_protocol/data_quality.py
+!simulation/
+!simulation/*.py
+!risk/
+!risk/__init__.py
+!risk/exchange_filters.py
+!scripts/
+!scripts/serve_research.py
+!scripts/run_research_service.py
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig*.json
+!frontend/vite.config.ts
+!frontend/src/
+!frontend/src/**

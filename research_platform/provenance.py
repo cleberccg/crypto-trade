@@ -1,9 +1,10 @@
-﻿"""Local code fingerprint without subprocesses or operational configuration."""
-import hashlib
+"""Local code fingerprint without subprocesses or operational configuration."""
+import hashlib,os
 from research_platform.config import ROOT
 
 def code_provenance():
-    head=(ROOT/'.git/HEAD').read_text(encoding='ascii').strip()
+    head=(ROOT/'.git/HEAD').read_text(encoding='ascii').strip() if (ROOT/'.git/HEAD').exists() else os.environ.get('RESEARCH_CODE_REVISION','')
+    if not head:raise RuntimeError('Explicit code revision required outside Git checkout')
     commit=head
     if head.startswith('ref: refs/heads/'):
         reference=head[5:]

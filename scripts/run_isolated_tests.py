@@ -60,6 +60,11 @@ os.environ.update(
 tempfile.tempdir = str(LAB / "tmp")
 os.chdir(SOURCE)
 sys.path.insert(0, str(SOURCE))
+# Install the audited independent package only inside this disposable lab.
+sys.path.insert(0,str(PROJECT/'scripts'))
+from research_test_packages import install as install_own_package
+install_own_package(LAB/'own-packages')
+sys.path.remove(str(PROJECT/'scripts'))
 
 violations: list[str] = []
 GUARD_ACTIVE = True

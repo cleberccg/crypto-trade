@@ -1,0 +1,167 @@
+name: crypto-trade
+x-logging: &logging
+  driver: json-file
+  options: {max-size: 5m, max-file: "2"}
+x-runtime: &runtime
+  image: crypto-trade-research:local
+  restart: unless-stopped
+  init: true
+  stop_grace_period: 30s
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  logging: *logging
+  pids_limit: 96
+  environment: &environment
+    RESEARCH_MODE: "1"
+    RESEARCH_CONTAINER_MODE: "1"
+    RESEARCH_EXTERNAL_WORKER: "1"
+    RESEARCH_PRIVATE_DIR: /run/research-secrets
+    PYTHON_DOTENV_DISABLED: "1"
+    POLARS_MAX_THREADS: "1"
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    ENABLE_REAL_ORDERS: "false"
+    API_ENABLE_PROCESS_CONTROL: "0"
+services:
+  crypto-trade-postgres:
+    image: postgres:17-alpine
+    container_name: crypto-trade-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: research_bootstrap
+      POSTGRES_DB: cryptotrade_research
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      TZ: UTC
+      PGTZ: UTC
+    command: [postgres, -c, shared_buffers=16MB, -c, work_mem=1MB, -c, max_connections=20, -c, timezone=UTC, -c, password_encryption=scram-sha-256]
+    ports: [127.0.0.1:55432:5432]
+    volumes: [research_pgdata:/var/lib/postgresql/data]
+    secrets: [postgres_password]
+    networks: [research_internal, localhost_access]
+    mem_limit: 192m
+    cpus: 0.50
+    logging: *logging
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U research_bootstrap -d cryptotrade_research]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  crypto-trade-backend:
+    <<: *runtime
+    container_name: crypto-trade-backend
+    build:
+      context: .
+      dockerfile: infra/research/Dockerfile.backend
+      args: {CODE_REVISION: "${RESEARCH_CODE_REVISION:?Set public Git code revision before build}"}
+    command: [python, -B, scripts/run_research_service.py, backend]
+    ports: [127.0.0.1:8010:8010]
+    networks: [research_internal, localhost_access]
+    secrets: [{source: app_config, target: /run/research-secrets/config.json}]
+    volumes:
+      - ./data/historical:/app/data/historical:ro
+      - ./data/research_phase2:/app/data/research_phase2:ro
+      - ./docs/recovery/evidence:/app/docs/recovery/evidence:ro
+      - ./docs/phase2:/app/docs/phase2:ro
+      - research_state:/app/.research-local:ro
+    mem_limit: 384m
+    cpus: 0.75
+    depends_on:
+      crypto-trade-postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request,json; assert json.load(urllib.request.urlopen('http://127.0.0.1:8010/health',timeout=3))['status']=='healthy'"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+  crypto-trade-research-worker:
+    <<: *runtime
+    container_name: crypto-trade-research-worker
+    command: [python, -B, scripts/run_research_service.py, research-worker]
+    networks: [research_internal]
+    secrets: [{source: worker_config, target: /run/research-secrets/config.json}]
+    volumes:
+      - ./data/historical:/app/data/historical:ro
+      - ./data/research_phase2:/app/data/research_phase2:ro
+      - ./docs/recovery/evidence:/app/docs/recovery/evidence:ro
+      - ./docs/phase2:/app/docs/phase2:ro
+      - research_state:/app/.research-local
+    mem_limit: 384m
+    cpus: 0.75
+    depends_on:
+      crypto-trade-postgres: {condition: service_healthy}
+      crypto-trade-backend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -B, -m, research_platform.services, research-worker]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+  crypto-trade-market-data:
+    <<: *runtime
+    container_name: crypto-trade-market-data
+    command: [python, -B, scripts/run_research_service.py, market-data]
+    environment:
+      <<: *environment
+      RESEARCH_COLLECT_HISTORY: "1"
+    networks: [research_internal, market_egress]
+    secrets: [{source: market_config, target: /run/research-secrets/config.json}]
+    volumes:
+      - ./data/historical:/app/data/historical:ro
+      - ./data/research_phase2:/app/data/research_phase2
+      - ./docs/recovery/evidence:/app/docs/recovery/evidence:ro
+      - ./docs/phase2:/app/docs/phase2:ro
+      - research_state:/app/.research-local
+    mem_limit: 384m
+    cpus: 0.50
+    depends_on:
+      crypto-trade-postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -B, -m, research_platform.services, market-data]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+  crypto-trade-frontend:
+    image: crypto-trade-frontend:local
+    container_name: crypto-trade-frontend
+    build: {context: ., dockerfile: infra/research/Dockerfile.frontend}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=16m,mode=1777", "/var/cache/nginx:size=16m,mode=1777"]
+    ports: [127.0.0.1:5173:8080]
+    networks: [research_internal, localhost_access]
+    mem_limit: 64m
+    cpus: 0.25
+    logging: *logging
+    pids_limit: 64
+    depends_on:
+      crypto-trade-backend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/health]
+      interval: 10s
+      timeout: 3s
+      start_period: 5s
+      retries: 6
+volumes:
+  research_pgdata:
+    external: true
+    name: cryptotrade_research_pgdata_v1
+  research_state:
+    name: crypto_trade_research_state_v1
+networks:
+  research_internal:
+    name: crypto_trade_internal
+    internal: true
+  localhost_access:
+    name: crypto_trade_localhost_access
+  market_egress:
+    name: crypto_trade_market_egress
+secrets:
+  postgres_password: {file: ./secrets/research-local/postgres-admin.key}
+  app_config: {file: ./secrets/research-local/docker-app.json}
+  worker_config: {file: ./secrets/research-local/docker-worker.json}
+  market_config: {file: ./secrets/research-local/docker-market.json}

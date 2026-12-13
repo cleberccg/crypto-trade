@@ -1,14 +1,15 @@
-﻿"""Consistent backup/restore test of research PostgreSQL ONLY; no MariaDB access."""
+"""Consistent backup/restore test of research PostgreSQL ONLY; no MariaDB access."""
 from pathlib import Path
 from datetime import datetime,timezone
-import hashlib,json,secrets,subprocess,sys
+import hashlib,json,secrets,subprocess,sys,os
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import psycopg
 from psycopg import sql
 from research_platform.config import ROOT,PRIVATE,connection_url
 from research_platform.common import dumps
 
-CONTAINER='cryptotrade-research-postgres-1'
+CONTAINER=os.environ.get('RESEARCH_PG_CONTAINER','crypto-trade-postgres')
+if CONTAINER not in {'crypto-trade-postgres','cryptotrade-research-postgres-1'}:raise RuntimeError('Unexpected research PostgreSQL container')
 
 def connect(database):
     if database!='cryptotrade_research' and not database.startswith('cryptotrade_research_restore_'):raise RuntimeError('Research backup boundary rejected')

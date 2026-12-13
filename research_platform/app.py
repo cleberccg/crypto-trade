@@ -1,9 +1,8 @@
 """Research-only API. Hard financial boundary, no operational app startup."""
 from __future__ import annotations
-import csv,io,json,os,time
+import csv,io,json,time
 from datetime import datetime,timezone
 from decimal import Decimal
-from pathlib import Path
 import psutil
 from fastapi import FastAPI,Depends,HTTPException,Request,Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -99,6 +98,10 @@ def create_app(engine=None,lake=None,jobs_factory=Jobs):
     def datasets(user=Depends(current_user)): return clean(lake.datasets())
     @app.get('/api/v2/downloads')
     def downloads(user=Depends(current_user)):
+        maintained=RUNTIME/'lake_maintenance/last_run.json'
+        if maintained.is_file():
+            report=json.loads(maintained.read_text(encoding='utf-8'));items=report.get('items',[])
+            return {**report,'status':'COMPLETED' if items and all(v['status'] in {'CURRENT','PUBLISHED'} for v in items) else 'COMPLETED_WITH_LIMITATIONS','total':len(items),'processed':sum(v['status'] in {'CURRENT','PUBLISHED'} for v in items),'downloaded':sum(v['status']=='PUBLISHED' for v in items)}
         path=RUNTIME/'download_progress.json'
         return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {'status':'NOT_STARTED','processed':0,'total':0}
     @app.get('/api/v2/markets')
@@ -213,6 +216,8 @@ def create_app(engine=None,lake=None,jobs_factory=Jobs):
     def infrastructure(user=Depends(current_user)):
         with engine.connect() as c:
             version=c.execute(text('SELECT version()')).scalar();privileges=c.execute(text('SELECT rolsuper,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user')).mappings().one()
+        from research_platform.services import service_status
+        worker_status=service_status('research-worker');market_status=service_status('market-data')
         memory=psutil.virtual_memory();disk=psutil.disk_usage(str(ROOT))
-        return {'services':[{'name':'Backend pesquisa','status':'healthy','port':8010},{'name':'Frontend','status':'verificar no navegador','port':5173},{'name':'PostgreSQL pesquisa','status':'healthy','port':55432},{'name':'Redis','status':'não necessário'},{'name':'Research executor','status':'limitado a um job offline'},{'name':'LIVE / paper operacional','status':'BLOQUEADOS'}],'postgres_version':version,'database_privileges':dict(privileges),'cpu_percent':psutil.cpu_percent(),'memory_available_mb':round(memory.available/1048576),'memory_used_percent':memory.percent,'disk_free_gb':round(disk.free/1073741824,2),'process_memory_mb':round(psutil.Process().memory_info().rss/1048576,1),'migration':rows(engine,'SELECT id,source_kind,validated,financially_trusted,report,at FROM research.migrations ORDER BY at DESC LIMIT 5'),'original_mariadb':'Preservado; migração real não executada','financial_integrity':'NÃO VERIFICADA no banco original; cópias não autorizam operações','live_enabled':False,'paper_operational_enabled':False,'at':datetime.now(timezone.utc).isoformat()}
+        return {'services':[{'name':'Backend pesquisa','status':'healthy','port':8010},{'name':'Frontend','status':'verificar no navegador','port':5173},{'name':'PostgreSQL pesquisa','status':'healthy','port':55432},{'name':'Redis','status':'não necessário'},{'name':'Research executor','status':worker_status['status'],'details':worker_status},{'name':'Public market data','status':market_status['status'],'details':market_status},{'name':'LIVE / paper operacional','status':'BLOQUEADOS'}],'postgres_version':version,'database_privileges':dict(privileges),'cpu_percent':psutil.cpu_percent(),'memory_available_mb':round(memory.available/1048576),'memory_used_percent':memory.percent,'disk_free_gb':round(disk.free/1073741824,2),'process_memory_mb':round(psutil.Process().memory_info().rss/1048576,1),'migration':rows(engine,'SELECT id,source_kind,validated,financially_trusted,report,at FROM research.migrations ORDER BY at DESC LIMIT 5'),'original_mariadb':'Preservado; migração real não executada','financial_integrity':'NÃO VERIFICADA no banco original; cópias não autorizam operações','live_enabled':False,'paper_operational_enabled':False,'at':datetime.now(timezone.utc).isoformat()}
     return app

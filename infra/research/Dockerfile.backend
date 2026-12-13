@@ -1,0 +1,19 @@
+FROM python:3.13-slim-bookworm
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHON_DOTENV_DISABLED=1 RESEARCH_MODE=1 RESEARCH_CONTAINER_MODE=1 RESEARCH_PRIVATE_DIR=/run/research-secrets POLARS_MAX_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+ENV DUCKDB_EXTENSION_DIRECTORY=/opt/duckdb_extensions
+WORKDIR /app
+COPY infra/research/requirements-runtime.txt /tmp/requirements-runtime.txt
+RUN pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements-runtime.txt && useradd --uid 10001 --create-home research
+RUN python -c "import duckdb; d=duckdb.connect(config={'extension_directory':'/opt/duckdb_extensions'}); d.execute('INSTALL icu'); d.execute('LOAD icu'); d.execute(\"SET TimeZone='UTC'\")"
+COPY infra/research/wheels/ /opt/research-wheels/
+RUN cd /opt/research-wheels && sha256sum -c SHA256SUMS && pip install --no-index --no-deps ccg_market_quality-0.1.0-py3-none-any.whl
+COPY research_platform/ /app/research_platform/
+COPY simulation/ /app/simulation/
+COPY research_protocol/__init__.py research_protocol/data_quality.py /app/research_protocol/
+COPY risk/__init__.py risk/exchange_filters.py /app/risk/
+COPY scripts/serve_research.py scripts/run_research_service.py /app/scripts/
+ARG CODE_REVISION
+ENV RESEARCH_CODE_REVISION=$CODE_REVISION
+RUN mkdir -p /app/.research-local /app/data/historical /app/data/research_phase2 /app/docs/phase2 /app/docs/recovery/evidence && chown -R 10001:10001 /app/.research-local
+USER 10001:10001
+CMD ["python", "-B", "scripts/run_research_service.py", "backend"]

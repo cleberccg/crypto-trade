@@ -1,4 +1,4 @@
-﻿"""Read-only runtime acceptance plus isolated research-only boundary probes."""
+"""Read-only runtime acceptance plus isolated research-only boundary probes."""
 import os,sys,json,hashlib,subprocess,time
 from pathlib import Path
 from datetime import datetime,timezone
@@ -34,8 +34,9 @@ listeners=[]
 for connection in psutil.net_connections(kind='tcp'):
  if connection.status=='LISTEN' and connection.laddr.port in {5173,8010,55432}:listeners.append({'address':connection.laddr.ip,'port':connection.laddr.port})
 assert listeners and all(v['address'] in {'127.0.0.1','::1'} for v in listeners);report['listeners']=listeners
-compose=subprocess.run(['docker','compose','-f','infra/research/compose.yaml','ps','--format','json'],cwd=ROOT,capture_output=True,text=True,check=True)
-report['container']=json.loads(compose.stdout);assert report['container']['Health']=='healthy'
+compose_env={**os.environ,'RESEARCH_CODE_REVISION':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()}
+compose=subprocess.run(['docker','compose','-f','compose.research.yaml','ps','--format','json'],cwd=ROOT,capture_output=True,text=True,check=True,env=compose_env)
+report['containers']=[json.loads(line) for line in compose.stdout.splitlines() if line.strip()];assert len(report['containers'])==5 and all(v['Health']=='healthy' for v in report['containers'])
 report['passed']=True
-(ROOT/'docs/phase2/runtime_validation.json').write_text(dumps(report),encoding='utf-8')
+(ROOT/'.research-local/runtime_validation.json').write_text(dumps(report),encoding='utf-8')
 print(dumps({k:report[k] for k in ['passed','datasets','daily_assets','approved_opportunities','evaluated_opportunities','macro_observations','duplicate_api_rejected_without_job_mutation','protected_artifacts_unchanged']}))

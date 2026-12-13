@@ -19,12 +19,15 @@ def boundary(event,args):
             raise PermissionError('Protected financial artifact blocked')
 
 sys.addaudithook(boundary)
-if __name__=='__main__':
+def serve():
     import uvicorn
     from research_platform.app import create_app
     # Bind before create_app/Jobs recovery: a duplicate API cannot alter active jobs.
     with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as listener:
-        listener.bind(('127.0.0.1',8010));listener.listen(128)
+        host='0.0.0.0' if os.environ.get('RESEARCH_CONTAINER_MODE')=='1' else '127.0.0.1'
+        listener.bind((host,8010));listener.listen(128)
         app=create_app()
-        server=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=8010,proxy_headers=False,access_log=False,log_level='warning'))
+        server=uvicorn.Server(uvicorn.Config(app,host=host,port=8010,proxy_headers=False,access_log=False,log_level='warning'))
         server.run(sockets=[listener])
+
+if __name__=='__main__':serve()

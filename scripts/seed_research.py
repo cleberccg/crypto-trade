@@ -1,4 +1,4 @@
-﻿"""Populate research metadata from preserved evidence; not a financial migration."""
+"""Populate research metadata from preserved evidence; not a financial migration."""
 import json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -14,7 +14,7 @@ def seed():
     evidence=json.loads((ROOT/'docs/recovery/evidence/stage6_results.json').read_text(encoding='utf-8'))
     with engine.begin() as c:
         for key,item in catalog.items():
-            c.execute(text('INSERT INTO research.datasets VALUES (:id,:symbol,:tf,:path,:hash,CAST(:meta AS jsonb)) ON CONFLICT(id) DO UPDATE SET metadata=EXCLUDED.metadata'),{'id':key,'symbol':item['symbol'],'tf':item['timeframe'],'path':item.get('relative_path',f'data/historical/{item["symbol"]}_{item["timeframe"]}.parquet'),'hash':item['sha256'],'meta':dumps(item)})
+            c.execute(text('INSERT INTO research.datasets VALUES (:id,:symbol,:tf,:path,:hash,CAST(:meta AS jsonb)) ON CONFLICT(id) DO UPDATE SET relative_path=EXCLUDED.relative_path,sha256=EXCLUDED.sha256,metadata=EXCLUDED.metadata'),{'id':key,'symbol':item['symbol'],'tf':item['timeframe'],'path':item.get('relative_path',f'data/historical/{item["symbol"]}_{item["timeframe"]}.parquet'),'hash':item['sha256'],'meta':dumps(item)})
         for family,variants in evidence['families'].items():
             for i,variant in enumerate(variants):
                 key=family+'_'+str(i+1)

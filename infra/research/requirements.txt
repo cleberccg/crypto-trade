@@ -15,3 +15,6 @@ pytest>=9,<10
 pytz>=2025.2
 
 playwright>=1.66,<2
+
+# Audited own package; install from repository root, never a homonymous remote package.
+./infra/research/wheels/ccg_market_quality-0.1.0-py3-none-any.whl

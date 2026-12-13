@@ -7,6 +7,16 @@ os.environ.update(RESEARCH_MODE='1',PYTHON_DOTENV_DISABLED='1',POLARS_MAX_THREAD
 for key in list(os.environ):
     if key.startswith('BINANCE_') or key in {'DATABASE_URL','API_PASSWORD','ORDER_INTENT_DB_PATH'}:os.environ.pop(key,None)
 tempfile.tempdir=str(LAB);sys.dont_write_bytecode=True;sys.path.insert(0,str(ROOT))
+# Bootstrap a fresh empty database before the audit hook; the actual research worker
+# remains connected only to cryptotrade_research and cannot claim synthetic test jobs.
+for key in ('RESEARCH_TEST_DB','RESEARCH_TEST_MODE','RESEARCH_CONTAINER_MODE'):os.environ.pop(key,None)
+from scripts.research_test_database import ResearchTestDatabase
+test_database=ResearchTestDatabase()
+try:
+    os.environ['RESEARCH_TEST_DB']=test_database.create()
+    os.environ['RESEARCH_TEST_MODE']='1'
+except Exception:
+    test_database.close();raise
 local=threading.local();original_pair=socket.socketpair
 def pair(*args,**kwargs):
     local.pair=True
@@ -28,5 +38,9 @@ def guard(event,args):
         if writing and LAB not in path.parents and path!=LAB:blocked.append('nonlab_write');raise PermissionError('Only temporary fixture writes allowed')
 sys.addaudithook(guard)
 import pytest
-code=pytest.main([str(ROOT/'tests/phase2'),'-q','--tb=short','--confcutdir='+str(ROOT/'tests/phase2'),'--basetemp='+str(LAB/'pytest'),'-p','no:cacheprovider','-o','addopts=','-o','log_file='+str(LAB/'pytest.log')])
+try:
+    code=pytest.main([str(ROOT/'tests/phase2'),'-q','--tb=short','--confcutdir='+str(ROOT/'tests/phase2'),'--basetemp='+str(LAB/'pytest'),'-p','no:cacheprovider','-o','addopts=','-o','log_file='+str(LAB/'pytest.log')])
+finally:
+    test_database.close()
+print('ISOLATED_POSTGRES_TEST_DB_REMOVED=True')
 print('PHASE2_TEST_LAB='+str(LAB));print('BLOCKED_UNEXPECTED_EVENTS='+str(blocked));raise SystemExit(code)

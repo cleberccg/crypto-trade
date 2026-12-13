@@ -1,6 +1,6 @@
 ﻿"""Causal currency conversion, exact cash events and conservative per-market costs."""
 from dataclasses import dataclass
-from datetime import datetime,timedelta,timezone
+from datetime import datetime,timedelta
 from decimal import Decimal,ROUND_CEILING,ROUND_DOWN,localcontext
 from fractions import Fraction
 from collections import defaultdict,deque

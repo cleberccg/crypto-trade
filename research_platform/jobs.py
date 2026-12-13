@@ -3,31 +3,43 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from datetime import datetime,timezone
-import hashlib,json,threading,uuid
+import threading,uuid,os
 import pandas as pd
 from sqlalchemy import text
+from risk.exchange_filters import SymbolFilters
 from simulation.engine import simulate,SimulationConfig,SimulationCancelled
 from simulation.execution_model import ExecutionModel
 from simulation.metrics import compute_metrics
 from research_platform.common import clean,dumps,rows,audit
 
 class Jobs:
-    def __init__(self,engine,lake):
+    def __init__(self,engine,lake,external=None):
         self.engine,self.lake=engine,lake
         from research_platform.provenance import code_provenance
         self.provenance=code_provenance()
-        self.pool=ThreadPoolExecutor(max_workers=1,thread_name_prefix='research-only')
+        self.external=(os.environ.get('RESEARCH_EXTERNAL_WORKER')=='1') if external is None else external
+        self.pool=None if self.external else ThreadPoolExecutor(max_workers=1,thread_name_prefix='research-only')
         self.events={};self.lock=threading.Lock()
-        with engine.begin() as c:
-            c.execute(text("UPDATE research.experiments SET status='ERROR',error='Processo de pesquisa reiniciado; execução não retomada automaticamente.',updated_at=now() WHERE status IN ('RUNNING','QUEUED','CANCEL_REQUESTED')"))
+        if not self.external:
+            with engine.begin() as c:
+                c.execute(text("UPDATE research.experiments SET status='ERROR',error='Processo de pesquisa reiniciado; execução não retomada automaticamente.',updated_at=now() WHERE status IN ('RUNNING','QUEUED','CANCEL_REQUESTED')"))
     def submit(self,user,config):
         if config['strategy'] not in {'sma200','momentum90','buy_hold','cash'}: raise ValueError('Estratégia não permitida.')
         entry=self.lake.catalog.get(f'{config["symbol"]}|{config["timeframe"]}')
         if not entry: raise ValueError('Dataset indisponível.')
+        if not config['symbol'].endswith('USDT'):raise ValueError('Simulador atual registra caixa em USDT; pares com outra cotação exigem motor multimoeda validado.')
         if config['timeframe']!='1d': raise ValueError('Pesquisa automática limitada a 1d até resolver anomalias intradiárias.')
         if entry.get('quality_flags'): raise ValueError('Dataset com flags de qualidade; execução automática bloqueada.')
         if not self.lake.verify(config['symbol'],config['timeframe']): raise ValueError('Checksum do dataset divergente.')
-        config={**config,'code_provenance':self.provenance,'dataset_sha256':entry['sha256'],'seed':7,'purpose':'EXPLORATORY_REUSED_HISTORY_NOT_INDEPENDENT_OOS','approval_allowed':False}
+        instrument=rows(self.engine,'SELECT metadata,observed_at FROM research.instruments WHERE symbol=:symbol',{'symbol':config['symbol']})
+        if not instrument or not instrument[0]['metadata'].get('exchange_info'):raise ValueError('Snapshot público completo dos filtros indisponível; atualize o catálogo antes de simular.')
+        captured=instrument[0]['observed_at']
+        if (datetime.now(timezone.utc)-captured).total_seconds()>21600:raise ValueError('Snapshot de filtros de pesquisa antigo; atualização pública necessária.')
+        snapshot=instrument[0]['metadata']['exchange_info']
+        filters=SymbolFilters.from_binance_symbol(snapshot,captured_at=captured,source='BINANCE_PUBLIC_CURRENT_SCENARIO')
+        if filters.quote_asset!='USDT' or filters.status!='TRADING':raise ValueError('Instrumento não elegível ao cenário Spot USDT atual.')
+        config={**config,'current_filter_snapshot':snapshot,'filters_captured_at':captured.isoformat(),'filters_are_historical':False}
+        config={**config,'code_provenance':self.provenance,'dataset_relative_path':entry.get('relative_path',f'data/historical/{config["symbol"]}_{config["timeframe"]}.parquet'),'dataset_sha256':entry['sha256'],'seed':7,'quote_currency':'USDT','purpose':'EXPLORATORY_REUSED_HISTORY_NOT_INDEPENDENT_OOS','approval_allowed':False}
         job_id=uuid.uuid4().hex
         with self.engine.begin() as c:
             c.execute(text("SELECT pg_advisory_xact_lock(2186132026)"))
@@ -38,15 +50,18 @@ class Jobs:
         event=threading.Event()
         with self.lock: self.events[job_id]=event
         audit(self.engine,user['id'],'RESEARCH_PREREGISTERED',{'id':job_id,'config':config})
-        self.pool.submit(self.run,job_id,user['id'],config,event)
+        if self.pool is not None:self.pool.submit(self.run,job_id,user['id'],config,event)
+        else:
+            with self.lock:self.events.pop(job_id,None)
         return job_id
     def status(self,job_id,status,progress=0,result=None,error=None):
-        with self.engine.begin() as c: c.execute(text('UPDATE research.experiments SET status=:status,progress=:p,result=CAST(:r AS jsonb),error=:err,updated_at=now() WHERE id=:id'),{'id':job_id,'status':status,'p':progress,'r':dumps(result) if result else None,'err':error})
+        with self.engine.begin() as c: c.execute(text('UPDATE research.experiments SET status=:status,progress=:p,result=CAST(:r AS jsonb),error=:err,updated_at=now() WHERE id=:id AND (status!=\'CANCEL_REQUESTED\' OR :status!=\'RUNNING\')'),{'id':job_id,'status':status,'p':progress,'r':dumps(result) if result else None,'err':error})
     def run(self,job_id,user_id,config,event):
         try:
             if event.is_set(): raise SimulationCancelled()
+            if not self.lake.verify(config['symbol'],config['timeframe'],config['dataset_sha256']):raise ValueError('Pinned dataset checksum changed before execution')
             self.status(job_id,'RUNNING',5)
-            frame=self.lake.frame(config['symbol'],config['timeframe'],config['start'],config['end'],max_rows=6000)
+            frame=self.lake.frame(config['symbol'],config['timeframe'],config['start'],config['end'],max_rows=6000,dataset_sha256=config['dataset_sha256'])
             if len(frame)<220: raise ValueError('Selecione pelo menos 220 candles para aquecimento e avaliação.')
             close=frame['close'];lookback=config['lookback']
             if config['strategy']=='sma200': target=(close>close.rolling(lookback).mean()).astype(float)
@@ -54,19 +69,22 @@ class Jobs:
             elif config['strategy']=='buy_hold': target=pd.Series(1.,index=frame.index)
             else: target=pd.Series(0.,index=frame.index)
             model=ExecutionModel(taker_fee=Decimal(str(config['fee_bps']))/10000*Decimal(str(config['cost_multiplier'])),spread_bps=Decimal(str(config['spread_bps']))*Decimal(str(config['cost_multiplier'])),slippage_bps=Decimal(str(config['slippage_bps']))*Decimal(str(config['cost_multiplier'])),latency_bars=config['latency_bars'],seed=7)
+            filters=SymbolFilters.from_binance_symbol(config['current_filter_snapshot'],captured_at=datetime.fromisoformat(config['filters_captured_at']),source='BINANCE_PUBLIC_CURRENT_SCENARIO')
             sim=SimulationConfig(initial_capital=Decimal(str(config['capital'])),max_weight=Decimal('1'),symbol=config['symbol'])
             self.status(job_id,'RUNNING',20)
-            result=simulate(frame,target,sim,model,cancel_check=event.is_set)
+            result=simulate(frame,target,sim,model,filters=filters,cancel_check=event.is_set)
             if event.is_set(): raise SimulationCancelled()
             self.status(job_id,'RUNNING',60)
-            benchmark=simulate(frame,pd.Series(1.,index=frame.index),sim,model,cancel_check=event.is_set)
+            benchmark=simulate(frame,pd.Series(1.,index=frame.index),sim,model,filters=filters,cancel_check=event.is_set)
             metrics=clean(compute_metrics(result,bootstrap_draws=100))
-            summary={'metrics':metrics,'cost_model':model.canonical(),'run_hash':result.run_hash,'dataset_hash':config['dataset_sha256'],'trades':clean(result.trades),'events':clean(result.events[-200:]),'economic_status':'INSUFFICIENT_DATA','reason':'Exploração com histórico já examinado. Sem holdout independente nem filtros históricos; não concede aprovação econômica.','final_cash':str(result.portfolio.cash),'final_base':str(result.portfolio.base),'benchmark_final':str(benchmark.final_equity),'gross_result_not_recomputed':True,'oos_independent':False,'execution_allowed':False}
+            summary={'metrics':metrics,'cost_model':model.canonical(),'run_hash':result.run_hash,'dataset_hash':config['dataset_sha256'],'trades':clean(result.trades),'events':clean(result.events[-200:]),'filters_are_historical':False,'filters_captured_at':config['filters_captured_at'],'quote_currency':'USDT','economic_status':'INSUFFICIENT_DATA','reason':'Exploração com histórico já examinado. Sem holdout independente nem filtros históricos; não concede aprovação econômica.','final_cash':str(result.portfolio.cash),'final_base':str(result.portfolio.base),'benchmark_final':str(benchmark.final_equity),'gross_result_not_recomputed':True,'oos_independent':False,'execution_allowed':False}
             points=[{'id':job_id,'seq':i,'at':ts.to_pydatetime(),'eq':str(value),'be':str(benchmark.equity.iloc[i])} for i,(ts,value) in enumerate(result.equity.items())]
             if event.is_set(): raise SimulationCancelled()
             with self.engine.begin() as c:
+                state=c.execute(text('SELECT status FROM research.experiments WHERE id=:id FOR UPDATE'),{'id':job_id}).scalar()
+                if state=='CANCEL_REQUESTED':raise SimulationCancelled()
                 c.execute(text('INSERT INTO research.equity_points VALUES (:id,:seq,:at,:eq,:be)'),points)
-            self.status(job_id,'DONE',100,summary)
+                c.execute(text("UPDATE research.experiments SET status='DONE',progress=100,result=CAST(:result AS jsonb),error=NULL,updated_at=now() WHERE id=:id"),{'id':job_id,'result':dumps(summary)})
             audit(self.engine,user_id,'RESEARCH_COMPLETED',{'id':job_id,'run_hash':result.run_hash,'classification':'INSUFFICIENT_DATA'})
         except SimulationCancelled: self.status(job_id,'CANCELLED',0,error='Cancelado pelo usuário; nenhuma operação financeira.')
         except Exception: self.status(job_id,'ERROR',0,error='Pesquisa não concluída. Verifique período, integridade e limites; detalhes sensíveis omitidos.')
@@ -81,4 +99,6 @@ class Jobs:
         # Conditional transition cannot overwrite a concurrently completed/cancelled job.
         with self.engine.begin() as c:
             c.execute(text("UPDATE research.experiments SET status='CANCEL_REQUESTED',error='Cancelamento solicitado.',updated_at=now() WHERE id=:id AND status IN ('RUNNING','QUEUED')"),{'id':job_id})
-        return {'status':'CANCEL_REQUESTED' if event else job[0]['status']}
+        refreshed=rows(self.engine,'SELECT status FROM research.experiments WHERE id=:id',{'id':job_id})
+        audit(self.engine,user['id'],'RESEARCH_CANCEL_REQUESTED',{'id':job_id,'status':refreshed[0]['status']})
+        return {'status':refreshed[0]['status']}
