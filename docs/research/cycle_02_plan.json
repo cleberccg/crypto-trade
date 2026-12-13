@@ -1,0 +1,152 @@
+{
+  "at": "2026-12-13T21:08:31.659228+00:00",
+  "commit": "8c63b8c491eaac5ec7fb8077eeda9239d1d0b65c",
+  "runner_sha256": "13ffae67721f5b22be8bc442ac43a603b669a8b28b64d5edc363ad954f0d1010",
+  "universe_requested": [
+    "ETHUSDT",
+    "BTCUSDT",
+    "SOLUSDT",
+    "BNBUSDT",
+    "XRPUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "AVAXUSDT",
+    "LINKUSDT",
+    "SUIUSDT",
+    "LTCUSDT"
+  ],
+  "included": [
+    "ETHUSDT",
+    "BTCUSDT",
+    "SOLUSDT",
+    "BNBUSDT",
+    "XRPUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "AVAXUSDT",
+    "LINKUSDT",
+    "SUIUSDT",
+    "LTCUSDT"
+  ],
+  "excluded": {},
+  "data_hashes": {
+    "ETHUSDT": "d4be56d3a307df5f40d8ce31d8a3df7991f53c10a9097cc9075a4379a0c1739f",
+    "BTCUSDT": "58a6667bb079529faf0cfa4d94a7b4da47b5f854c7f24def49ec053836370ab7",
+    "SOLUSDT": "5df83780f209a8a7238dc61b259d7b0f0d95f673175b54cb4071ba947b5555a6",
+    "BNBUSDT": "d7384b929e8b0fd28a8ea59721d4dfe7dc592641b1d4fd761b5f97f66c8cde1f",
+    "XRPUSDT": "ffa0b355b6a8e0c8aa4eea9e2b75516cf27fd382d0c6427cdadeb0cc8cd8ad17",
+    "DOGEUSDT": "ca7e6aba5e2f83309d35a259a7d72b41ae553199791f68d9af1be93f96e7ad93",
+    "ADAUSDT": "7b217b1c9e63e0dc8d2713f5c60119c426ae0a1bbcd15de75422a1da6b3153fe",
+    "AVAXUSDT": "3f063314f3706572f8c8566c666425a1ce3f3c3f014eed979b21d27e4c5441b7",
+    "LINKUSDT": "2e2579ee76eecb79e00ecfe50b261f57ea3a5b9e0163c3d722eb6903292e10f1",
+    "SUIUSDT": "c41bd9e19255cb5da846b10f43a7faaf333931ceb9c2e789c009549cfdab4e1d",
+    "LTCUSDT": "f85e929d6bb9e560218abd5ca5d37409b4d45a0f86920885439ddf93351b966b"
+  },
+  "start": "2023-06-01 00:00:00+00:00",
+  "end": "2026-12-12 00:00:00+00:00",
+  "prior_period_explored": true,
+  "independent_oos": false,
+  "hypotheses": [
+    "eth_reversal",
+    "scanner_reversal",
+    "scanner_volume",
+    "compression_breakout",
+    "relative_momentum"
+  ],
+  "definitions": "dip5 -8% and SMA200; exit SMA20/SMA200; volume variant >1.5x20d; compression 20d vol below prior90d median and 20d high breakout; 20d positive momentum above SMA200 weekly; scanner chooses ONE ranked position, deterministic fixed symbol order on ties. Daily rebalance except weekly momentum.",
+  "cost_multipliers": [
+    "1",
+    "2"
+  ],
+  "capitals": [
+    "20",
+    "35",
+    "50",
+    "100",
+    "250",
+    "500"
+  ],
+  "filters_snapshot_current_only": {
+    "BNBUSDT": {
+      "step": "0.00100000",
+      "minimum": "5.00000000",
+      "min_qty": "0.00100000",
+      "max_qty": "900000.00000000"
+    },
+    "LTCUSDT": {
+      "step": "0.00100000",
+      "minimum": "5.00000000",
+      "min_qty": "0.00100000",
+      "max_qty": "90000.00000000"
+    },
+    "BTCUSDT": {
+      "step": "0.00001000",
+      "minimum": "5.00000000",
+      "min_qty": "0.00001000",
+      "max_qty": "9000.00000000"
+    },
+    "ETHUSDT": {
+      "step": "0.00010000",
+      "minimum": "5.00000000",
+      "min_qty": "0.00010000",
+      "max_qty": "9000.00000000"
+    },
+    "ADAUSDT": {
+      "step": "0.10000000",
+      "minimum": "5.00000000",
+      "min_qty": "0.10000000",
+      "max_qty": "900000.00000000"
+    },
+    "XRPUSDT": {
+      "step": "0.10000000",
+      "minimum": "5.00000000",
+      "min_qty": "0.10000000",
+      "max_qty": "9222449.00000000"
+    },
+    "LINKUSDT": {
+      "step": "0.01000000",
+      "minimum": "5.00000000",
+      "min_qty": "0.01000000",
+      "max_qty": "90000.00000000"
+    },
+    "DOGEUSDT": {
+      "step": "1.00000000",
+      "minimum": "1.00000000",
+      "min_qty": "1.00000000",
+      "max_qty": "9000000.00000000"
+    },
+    "SOLUSDT": {
+      "step": "0.00100000",
+      "minimum": "5.00000000",
+      "min_qty": "0.00100000",
+      "max_qty": "90000.00000000"
+    },
+    "AVAXUSDT": {
+      "step": "0.01000000",
+      "minimum": "5.00000000",
+      "min_qty": "0.01000000",
+      "max_qty": "90000.00000000"
+    },
+    "SUIUSDT": {
+      "step": "0.10000000",
+      "minimum": "5.00000000",
+      "min_qty": "0.10000000",
+      "max_qty": "92141578.00000000"
+    }
+  },
+  "variants_budget": 5,
+  "scenarios": 60,
+  "execution": "signal close next open; shared cash; maker assumptions not used",
+  "criteria": {
+    "pf_min": 1.3,
+    "sharpe_min": 1,
+    "max_drawdown": 0.2,
+    "positive_expectancy": true,
+    "independent_oos_positive": true,
+    "robust_costs_2x": true,
+    "risk_adjusted_benchmark": true
+  },
+  "liquidity": "Curated preselected symbols; historical liquidity/spread and delisted membership NOT reconstructed, execution eligibility UNKNOWN",
+  "timeframes": "1d primary; intraday existing data gaps block comparison, 15m/30m unavailable",
+  "no_execution_authorized": true
+}

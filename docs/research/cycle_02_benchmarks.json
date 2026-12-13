@@ -1,0 +1,116 @@
+{
+  "plan_sha256": "fd0be58cec02731548ef2d52e6e258c12d2f24854f9e984119648d70f2c9cb5a",
+  "eth_buy_hold": [
+    {
+      "capital": "20",
+      "cost_multiplier": "1",
+      "capital_final": "15.65540156718160000",
+      "net_profit": "-4.34459843281840000",
+      "max_drawdown": 0.7240861411997666,
+      "sharpe": 0.20933407118030728,
+      "fees": "0.01992901441840000"
+    },
+    {
+      "capital": "20",
+      "cost_multiplier": "2",
+      "capital_final": "15.62748819752640000",
+      "net_profit": "-4.37251180247360000",
+      "max_drawdown": 0.7244768841520032,
+      "sharpe": 0.2089889000636613,
+      "fees": "0.03987396567360000"
+    },
+    {
+      "capital": "35",
+      "cost_multiplier": "1",
+      "capital_final": "27.40710367348560000",
+      "net_profit": "-7.59289632651440000",
+      "max_drawdown": 0.7237122470470351,
+      "sharpe": 0.20906689759036912,
+      "fees": "0.03482921211440000"
+    },
+    {
+      "capital": "35",
+      "cost_multiplier": "2",
+      "capital_final": "27.35832049474240000",
+      "net_profit": "-7.64167950525760000",
+      "max_drawdown": 0.7241025864611959,
+      "sharpe": 0.20872131467581787,
+      "fees": "0.06968627645760000"
+    },
+    {
+      "capital": "50",
+      "cost_multiplier": "1",
+      "capital_final": "39.11820205611840000",
+      "net_profit": "-10.88179794388160000",
+      "max_drawdown": 0.724608565082602,
+      "sharpe": 0.20970790870097206,
+      "fees": "0.04991566228160000"
+    },
+    {
+      "capital": "50",
+      "cost_multiplier": "2",
+      "capital_final": "39.08915279195840000",
+      "net_profit": "-10.91084720804160000",
+      "max_drawdown": 0.7239526955427973,
+      "sharpe": 0.20861424641179596,
+      "fees": "0.09949858724160000"
+    },
+    {
+      "capital": "100",
+      "cost_multiplier": "1",
+      "capital_final": "78.23640411223680000",
+      "net_profit": "-21.76359588776320000",
+      "max_drawdown": 0.724608565082602,
+      "sharpe": 0.20970790870097206,
+      "fees": "0.09983132456320000"
+    },
+    {
+      "capital": "100",
+      "cost_multiplier": "2",
+      "capital_final": "78.13744098763200000",
+      "net_profit": "-21.86255901236800000",
+      "max_drawdown": 0.7244768841520032,
+      "sharpe": 0.20898890006365994,
+      "fees": "0.19936982836800000"
+    },
+    {
+      "capital": "250",
+      "cost_multiplier": "1",
+      "capital_final": "195.59101028059200000",
+      "net_profit": "-54.40898971940800000",
+      "max_drawdown": 0.724608565082602,
+      "sharpe": 0.20970790870097183,
+      "fees": "0.24957831140800000"
+    },
+    {
+      "capital": "250",
+      "cost_multiplier": "2",
+      "capital_final": "195.28230557465280000",
+      "net_profit": "-54.71769442534720000",
+      "max_drawdown": 0.7247908207975419,
+      "sharpe": 0.20921357783020503,
+      "fees": "0.49898355174720000"
+    },
+    {
+      "capital": "500",
+      "cost_multiplier": "1",
+      "capital_final": "391.14141683751280000",
+      "net_profit": "-108.85858316248720000",
+      "max_drawdown": 0.7247129062643336,
+      "sharpe": 0.2097826475001466,
+      "fees": "0.49934287528720000"
+    },
+    {
+      "capital": "500",
+      "cost_multiplier": "2",
+      "capital_final": "390.56461114930560000",
+      "net_profit": "-109.43538885069440000",
+      "max_drawdown": 0.7247908207975419,
+      "sharpe": 0.20921357783020503,
+      "fees": "0.99796710349440000"
+    }
+  ],
+  "cash": "initial capital unchanged",
+  "equal_exposure": "NOT_COMPUTED",
+  "no_new_hypotheses": true
+}
