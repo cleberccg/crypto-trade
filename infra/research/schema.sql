@@ -18,3 +18,6 @@ CREATE INDEX IF NOT EXISTS ix_audit_recent ON audit(at DESC);
 CREATE TABLE IF NOT EXISTS market_cache(key TEXT PRIMARY KEY,value JSONB NOT NULL,updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
 CREATE TABLE IF NOT EXISTS migrations(id TEXT PRIMARY KEY, source_kind TEXT NOT NULL, source_hash TEXT NOT NULL,validated BOOLEAN NOT NULL, financially_trusted BOOLEAN NOT NULL DEFAULT false,report JSONB NOT NULL,at TIMESTAMPTZ NOT NULL DEFAULT now());
 INSERT INTO schema_migrations(version) VALUES ('phase2_001') ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS research.macro_observations(series TEXT NOT NULL,reference_date DATE NOT NULL,available_at TIMESTAMPTZ NOT NULL,published_at TIMESTAMPTZ,revision TEXT,value NUMERIC(38,18) NOT NULL,unit TEXT,source JSONB NOT NULL,PRIMARY KEY(series,reference_date,available_at));
+CREATE INDEX IF NOT EXISTS ix_macro_available ON research.macro_observations(series,available_at,reference_date);
+INSERT INTO research.schema_migrations(version) VALUES ('phase2_002_macro_pit') ON CONFLICT DO NOTHING;

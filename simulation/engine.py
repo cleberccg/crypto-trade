@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 import hashlib
 import json
-from typing import Any, Mapping
+from typing import Any, Callable, Mapping
 
 import numpy as np
 import pandas as pd
@@ -27,6 +27,10 @@ SATOSHI = Decimal("0.00000001")
 
 class DataError(ValueError):
     pass
+
+
+class SimulationCancelled(RuntimeError):
+    """Cooperative cancellation of a research simulation; no external side effects."""
 
 
 def validate_frame(frame: pd.DataFrame) -> None:
@@ -98,7 +102,8 @@ def _d(value: float) -> Decimal:
 
 
 def simulate(frame: pd.DataFrame, target: pd.Series, config: SimulationConfig | None = None,
-             model: ExecutionModel | None = None, filters: SymbolFilters | None = None) -> SimulationResult:
+             model: ExecutionModel | None = None, filters: SymbolFilters | None = None, *,
+             cancel_check: Callable[[], bool] | None = None) -> SimulationResult:
     config = config or SimulationConfig()
     model = model or ExecutionModel()
     validate_frame(frame)
@@ -220,6 +225,8 @@ def simulate(frame: pd.DataFrame, target: pd.Series, config: SimulationConfig | 
         close_cycle_if_flat(bar, price)
 
     for t in range(n):
+        if cancel_check is not None and t % 128 == 0 and cancel_check():
+            raise SimulationCancelled('Research simulation cancelled')
         o, h, low_price, c = _d(opens[t]), _d(highs[t]), _d(lows[t]), _d(closes[t])
         # (a) execute decisions taken `latency_bars` ago, at THIS bar's open
         if t in pending:

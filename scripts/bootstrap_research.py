@@ -1,4 +1,4 @@
-﻿"""Explicit bootstrap of the dedicated research database ONLY."""
+"""Explicit bootstrap of the dedicated research database ONLY."""
 import json,secrets,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -34,7 +34,7 @@ def bootstrap():
         c.execute(text('GRANT SELECT ON ALL TABLES IN SCHEMA research TO research_app'))
         c.execute(text('GRANT INSERT,UPDATE,DELETE ON sessions,login_attempts,experiments,equity_points,preferences,market_cache TO research_app'))
         c.execute(text('GRANT INSERT,UPDATE ON instruments TO research_app'))
-        c.execute(text('GRANT INSERT ON audit TO research_app'))
+        c.execute(text('GRANT INSERT ON audit,macro_observations TO research_app'))
         c.execute(text('GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA research TO research_app'))
     print('Dedicated PostgreSQL research schema ready; app role is not superuser. No original database accessed.')
 if __name__=='__main__': bootstrap()
