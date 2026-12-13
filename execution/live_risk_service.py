@@ -91,18 +91,21 @@ class LiveRiskService:
                 f"(stake={risk_params.stake_amount:.6f}, free={portfolio_value:.6f})."
             )
 
-        self._apply_small_account_adjustment(
+        adjusted = self._apply_small_account_adjustment(
             symbol=symbol,
             entry_price=entry_price,
             portfolio_value=portfolio_value,
             risk_params=risk_params,
         )
+        self._enforce_final_limits(risk_params, entry_price, stop_loss, portfolio_value, adjusted)
 
         order = self._order_executor.execute_market_buy(
             trade=trade,
             symbol=symbol,
             quantity=risk_params.quantity,
             price=entry_price,
+            available_quote=portfolio_value,
+            cash_floor=max(0.0, float(settings.trading.min_free_usdt_reserve)),
         )
         return LiveRiskExecutionResult(
             portfolio_value=portfolio_value,
@@ -110,15 +113,42 @@ class LiveRiskService:
             order=order,
         )
 
+    def _enforce_final_limits(
+        self,
+        risk_params: TradeRiskParams,
+        entry_price: float,
+        stop_loss: float | None,
+        portfolio_value: float,
+        adjusted: bool,
+    ) -> None:
+        """Recalcula o risco monetario com a quantidade FINAL; nenhum ajuste pode ultrapassar o risco aprovado."""
+        stop = Decimal(str(stop_loss if stop_loss is not None else risk_params.stop_loss))
+        entry = Decimal(str(entry_price))
+        distance = entry - stop
+        if distance <= 0:
+            raise ValueError("Invalid stop for final risk recomputation.")
+        capital = Decimal(str(portfolio_value))
+        risk_amount = Decimal(str(risk_params.quantity)) * distance
+        risk_pct = risk_amount / capital
+        limit = Decimal(str(settings.risk.max_risk_per_trade_pct))
+        risk_params.risk_amount = float(risk_amount)
+        risk_params.risk_pct = float(risk_pct)
+        if risk_pct > limit * Decimal("1.000000001"):
+            raise ValueError(
+                "Final risk exceeds the approved limit after sizing adjustments "
+                f"(risk={risk_amount:.6f} USDT = {risk_pct * 100:.4f}% > limit {limit * 100:.4f}%"
+                f"{', SMALL_ACCOUNT_MODE floor' if adjusted else ''}); order rejected."
+            )
+
     def _apply_small_account_adjustment(
         self,
         symbol: str,
         entry_price: float,
         portfolio_value: float,
         risk_params: TradeRiskParams,
-    ) -> None:
+    ) -> bool:
         if not settings.small_account_mode:
-            return
+            return False
 
         filters = self._fetch_symbol_filters(symbol)
         stake_calculated = float(risk_params.stake_amount)
@@ -137,7 +167,7 @@ class LiveRiskService:
 
         if stake_calculated >= stake_final and (portfolio_value - stake_calculated) >= reserve_usdt:
             logger.info("Stake calculado acima do minimo operacional.")
-            return
+            return False
 
         if portfolio_value < stake_final:
             raise ValueError(
@@ -166,6 +196,12 @@ class LiveRiskService:
                 f"(required_reserve={reserve_usdt:.6f}, free_after_order={portfolio_value - stake_adjusted:.6f})."
             )
 
+        if stake_adjusted > max_operational_stake:
+            raise ValueError(
+                "SMALL_ACCOUNT_MODE minimum notional exceeds the maximum operational stake "
+                f"(required={stake_adjusted:.6f}, max={max_operational_stake:.6f}); order rejected."
+            )
+
         logger.info(
             "Stake calculado: %.2f USDT | Stake minimo Binance: %.2f USDT | "
             "Stake minimo operacional: %.2f USDT | Buffer: %.2f%% | "
@@ -180,7 +216,7 @@ class LiveRiskService:
         risk_params.quantity = float(quantity)
         risk_params.stake_amount = float(stake_adjusted)
         risk_params.quantity_after_cap = float(quantity)
-
+        return True
     def _fetch_symbol_filters(self, symbol: str) -> SymbolTradingFilters:
         exchange = self._order_executor.exchange
 

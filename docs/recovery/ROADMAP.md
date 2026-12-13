@@ -30,8 +30,8 @@ Testes: `python -B scripts/run_isolated_tests.py <arquivos>` copia código rastr
 | # | Etapa | Status | Commit | Documento |
 |---|---|---|---|---|
 | 1 | Segurança operacional | CONCLUÍDA (local); provisionamento produtivo PENDENTE | `cc0192df` | `ETAPA_01_SEGURANCA.md` |
-| 2 | Integridade financeira e execução confiável | CONCLUÍDA — GO técnico em simulação (semântica real da exchange NÃO validada) | `fix(execution): implement durable order intents and reconciliation` (hash na etapa seguinte) | `ETAPA_02_INTEGRIDADE_FINANCEIRA.md` |
-| 3 | Risco, capital e inventário | NÃO INICIADA | — | `ETAPA_03_RISCO_E_CAPITAL.md` |
+| 2 | Integridade financeira e execução confiável | CONCLUÍDA — GO técnico em simulação (semântica real da exchange NÃO validada) | `ca6a3cb6` `fix(execution): implement durable order intents and reconciliation` | `ETAPA_02_INTEGRIDADE_FINANCEIRA.md` |
+| 3 | Risco, capital e inventário | CONCLUÍDA — GO técnico (simulação). Capital da conta (~29,5 USDT) incompatível com os limites (mín. técnico 256–537 USDT) | `fix(risk): enforce final exposure and exchange constraints` (hash na etapa seguinte) | `ETAPA_03_RISCO_E_CAPITAL.md` |
 | 4 | Backtesting e simulação confiável | NÃO INICIADA | — | `ETAPA_04_SIMULACAO_CONFIAVEL.md` |
 | 5 | Base histórica e protocolo de pesquisa | NÃO INICIADA | — | `ETAPA_05_DADOS_E_PROTOCOLO.md` |
 | 6 | Pesquisa quantitativa | NÃO INICIADA | — | `ETAPA_06_PESQUISA_QUANTITATIVA.md` |

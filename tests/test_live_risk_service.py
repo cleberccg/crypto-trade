@@ -29,7 +29,7 @@ class _FakeOrderExecutor:
         self.calls: list[dict[str, float | str | int]] = []
         self.exchange = exchange if exchange is not None else object()
 
-    def execute_market_buy(self, trade, symbol: str, quantity: float, price: float):
+    def execute_market_buy(self, trade, symbol: str, quantity: float, price: float, **_kwargs):
         self.calls.append(
             {
                 "trade_id": int(getattr(trade, "id", 0) or 0),
@@ -268,3 +268,95 @@ def test_small_account_mode_preserves_minimum_free_reserve() -> None:
         )
 
     assert executor.calls == []
+
+
+# ---------------------------------------------------------------------------
+# Etapa 3: nenhum piso operacional pode aumentar silenciosamente o risco aprovado
+# ---------------------------------------------------------------------------
+
+def test_small_account_floor_that_exceeds_approved_risk_is_rejected_not_sent() -> None:
+    settings.small_account_mode = True
+    exchange = _FakeExchangeWithFilters(min_notional=5.0, min_qty=0.00001, step_size=0.00001)
+    executor = _FakeOrderExecutor(exchange=exchange)
+    service = LiveRiskService(
+        order_executor=executor,
+        risk_manager=_FixedRiskManager(stake_amount=0.32, quantity=0.000005),
+        portfolio_value_provider=_StaticPortfolioProvider("20"),
+    )
+
+    # The 7+ USDT floor would risk ~2.8 USDT (14% of 20) against a 1% (0.20 USDT) approved limit.
+    with pytest.raises(ValueError, match="Final risk exceeds the approved limit"):
+        service.execute_market_buy_with_risk(
+            trade=_FakeTrade(),
+            symbol="BTC/USDT",
+            entry_price=63000.0,
+            stop_loss=40000.0,
+            take_profit=90000.0,
+        )
+
+    assert executor.calls == []
+
+
+def test_real_risk_manager_with_remote_stop_and_small_capital_never_sends_an_order() -> None:
+    settings.small_account_mode = True
+    exchange = _FakeExchangeWithFilters(min_notional=5.0, min_qty=0.001, step_size=0.001)
+    executor = _FakeOrderExecutor(exchange=exchange)
+    service = LiveRiskService(
+        order_executor=executor,
+        risk_manager=RiskManager(),
+        portfolio_value_provider=_StaticPortfolioProvider("29.5"),
+    )
+
+    with pytest.raises(ValueError):
+        service.execute_market_buy_with_risk(
+            trade=_FakeTrade(),
+            symbol="BNB/USDT",
+            entry_price=787.0,
+            stop_loss=7.87,
+            take_profit=1600.0,
+            min_risk_reward_ratio=0.01,
+        )
+
+    assert executor.calls == []
+
+
+def test_floor_above_max_operational_stake_is_rejected(monkeypatch) -> None:
+    settings.small_account_mode = True
+    from dataclasses import replace
+
+    monkeypatch.setattr(settings, "trading", replace(settings.trading, min_operational_stake_usdt=3.0,
+                                                     max_operational_stake_usdt=4.0, min_notional_buffer_pct=0.5))
+    exchange = _FakeExchangeWithFilters(min_notional=5.0, min_qty=0.00001, step_size=0.00001)
+    executor = _FakeOrderExecutor(exchange=exchange)
+    service = LiveRiskService(
+        order_executor=executor,
+        risk_manager=_FixedRiskManager(stake_amount=0.2, quantity=0.000005),
+        portfolio_value_provider=_StaticPortfolioProvider("100"),
+    )
+
+    with pytest.raises(ValueError, match="maximum operational stake"):
+        service.execute_market_buy_with_risk(
+            trade=_FakeTrade(), symbol="BTC/USDT", entry_price=63000.0, stop_loss=62900.0, take_profit=65000.0,
+        )
+
+    assert executor.calls == []
+
+
+def test_final_risk_is_recomputed_and_reported_after_adjustment() -> None:
+    settings.small_account_mode = True
+    exchange = _FakeExchangeWithFilters(min_notional=5.0, min_qty=0.00001, step_size=0.00001)
+    executor = _FakeOrderExecutor(exchange=exchange)
+    service = LiveRiskService(
+        order_executor=executor,
+        risk_manager=_FixedRiskManager(stake_amount=0.32, quantity=0.000005),
+        portfolio_value_provider=_StaticPortfolioProvider("20"),
+    )
+
+    result = service.execute_market_buy_with_risk(
+        trade=_FakeTrade(), symbol="BTC/USDT", entry_price=63000.0, stop_loss=62000.0, take_profit=65000.0,
+    )
+
+    expected_risk = result.risk_params.quantity * (63000.0 - 62000.0)
+    assert result.risk_params.risk_amount == pytest.approx(expected_risk)
+    assert result.risk_params.risk_pct == pytest.approx(expected_risk / 20.0)
+    assert result.risk_params.risk_pct <= float(settings.risk.max_risk_per_trade_pct) * (1 + 1e-6)
