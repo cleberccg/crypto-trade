@@ -134,3 +134,7 @@ private_exports/
 *.db-shm
 .venv-research/
 .research-local/
+
+docs/phase2/screenshots/
+frontend/test-results/
+frontend/playwright-report/
