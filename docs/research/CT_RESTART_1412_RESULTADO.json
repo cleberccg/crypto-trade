@@ -1,0 +1,743 @@
+{
+  "hashes": {
+    "BTCUSDT": "58a6667bb079529faf0cfa4d94a7b4da47b5f854c7f24def49ec053836370ab7",
+    "SOLUSDT": "5df83780f209a8a7238dc61b259d7b0f0d95f673175b54cb4071ba947b5555a6",
+    "XRPUSDT": "ffa0b355b6a8e0c8aa4eea9e2b75516cf27fd382d0c6427cdadeb0cc8cd8ad17",
+    "LINKUSDT": "2e2579ee76eecb79e00ecfe50b261f57ea3a5b9e0163c3d722eb6903292e10f1"
+  },
+  "rows": [
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "mult": 1,
+      "strategy": {
+        "final_usdt": 26.892738338084,
+        "drawdown_max_pct": 45.42769703218248,
+        "cash_usdt": "0.01071833808400000",
+        "base_remaining": "0.14200000",
+        "costs_usdt": {
+          "fees_quote": "0.30678199391600000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.12270966800000",
+          "gap": "0"
+        },
+        "fills": 17,
+        "rejections": {
+          "REJECTED_FILTERS": 112
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 112
+        },
+        "run_hash": "9d3302234a694d3bc7bc86055f047613918a7cea858ec838fd85ea24dac98c09"
+      },
+      "hold": {
+        "final_usdt": 37.139720057152,
+        "drawdown_max_pct": 38.19800796010661,
+        "cash_usdt": "0.03496005715200000",
+        "base_remaining": "0.19600000",
+        "costs_usdt": {
+          "fees_quote": "0.01994509484800000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.00797484800000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "d83dfef804e8c453700a014d8e80533dfe289b68148d34ffea59b2664e2f9883"
+      }
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "mult": 2,
+      "strategy": {
+        "final_usdt": 26.235670233472,
+        "drawdown_max_pct": 46.46498103676856,
+        "cash_usdt": "0.11089023347200000",
+        "base_remaining": "0.13800000",
+        "costs_usdt": {
+          "fees_quote": "0.60717282252800000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.24285694400000",
+          "gap": "0"
+        },
+        "fills": 17,
+        "rejections": {
+          "REJECTED_FILTERS": 111
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 111
+        },
+        "run_hash": "4a9fa33833c3d47144faca6103ba5ac5212d460e91fedae3663bc191c01e5557"
+      },
+      "hold": {
+        "final_usdt": 37.111784164608,
+        "drawdown_max_pct": 38.22489559128339,
+        "cash_usdt": "0.00702416460800000",
+        "base_remaining": "0.19600000",
+        "costs_usdt": {
+          "fees_quote": "0.03990613939200000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.01594969600000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "c0c8bf321be2a90514ea932c8376bb347643096fe2f1d2d408ea1b30705bf9cd"
+      }
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "mult": 1,
+      "strategy": {
+        "final_usdt": 16.79862890624,
+        "drawdown_max_pct": 39.138629663484835,
+        "cash_usdt": "16.79862890624000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.27640824576000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.11056284800000",
+          "gap": "0"
+        },
+        "fills": 19,
+        "rejections": {
+          "REJECTED_FILTERS": 20
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 20
+        },
+        "run_hash": "611ae2fba10bee4dee732ab12082ac5b610d5316be57b483bb0c66f00117841d"
+      },
+      "hold": {
+        "final_usdt": 13.18286347898,
+        "drawdown_max_pct": 59.5615156874556,
+        "cash_usdt": "0.09461347898000000",
+        "base_remaining": "0.10500000",
+        "costs_usdt": {
+          "fees_quote": "0.01988550102000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.00795102000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "ca8c0536a2223ac6fc11bac25a71233700158c3f80270c551eca0d2732ebfcb1"
+      }
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "mult": 2,
+      "strategy": {
+        "final_usdt": 16.9195578928,
+        "drawdown_max_pct": 38.63858506422429,
+        "cash_usdt": "16.91955789280000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.53460257120000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.21383953600000",
+          "gap": "0"
+        },
+        "fills": 17,
+        "rejections": {
+          "REJECTED_FILTERS": 21
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 21
+        },
+        "run_hash": "eb8339ebf664c07dfdd6c28cc69dd443a53ac55e8789a7040c83bd7c9fb8780c"
+      },
+      "hold": {
+        "final_usdt": 13.15501105592,
+        "drawdown_max_pct": 59.62167946251058,
+        "cash_usdt": "0.06676105592000000",
+        "base_remaining": "0.10500000",
+        "costs_usdt": {
+          "fees_quote": "0.03978690408000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.01590204000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "2afe3e072f6982597a3803dc7fa9f897a0e035d6f10a05c966d0e3dac1c8f404"
+      }
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "mult": 1,
+      "strategy": {
+        "final_usdt": 20.21186654118,
+        "drawdown_max_pct": 29.173661335590484,
+        "cash_usdt": "20.21186654118000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.04005958282000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.01602387600000",
+          "gap": "0"
+        },
+        "fills": 2,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "d0669716041caed83b7dbd09c2b00ce82f844c5263d515a4e07b4587adba3636"
+      },
+      "hold": {
+        "final_usdt": 11.64087266304,
+        "drawdown_max_pct": 57.52492851335398,
+        "cash_usdt": "0.02967266304000000",
+        "base_remaining": "0.16000000",
+        "costs_usdt": {
+          "fees_quote": "0.01995037696000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.00797696000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "b4769ee6b594d2719e401db547f7c799c44f5c09e37e35296a466eaab0ffbf7e"
+      }
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "mult": 2,
+      "strategy": {
+        "final_usdt": 20.15578329672,
+        "drawdown_max_pct": 29.301122063235695,
+        "cash_usdt": "20.15578329672000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.08011895128000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.03204775200000",
+          "gap": "0"
+        },
+        "fills": 2,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "94410a49e1ec43499879a1087ffee4009b280b37a9d7ce299e06f6533f621504"
+      },
+      "hold": {
+        "final_usdt": 11.61292937216,
+        "drawdown_max_pct": 57.593411256645545,
+        "cash_usdt": "0.00172937216000000",
+        "base_remaining": "0.16000000",
+        "costs_usdt": {
+          "fees_quote": "0.03991670784000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.01595392000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "ba48714f3712a2abf80c89ca9f8a8de876fb8e46060b3a488cfddae81d19f5dd"
+      }
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "mult": 1,
+      "strategy": {
+        "final_usdt": 42.522960272132,
+        "drawdown_max_pct": 33.652227262897746,
+        "cash_usdt": "0.0175202721320000000",
+        "base_remaining": "20.40000000",
+        "costs_usdt": {
+          "fees_quote": "0.3555806038680000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.1422291240000000",
+          "gap": "0"
+        },
+        "fills": 27,
+        "rejections": {
+          "REJECTED_FILTERS": 34
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 34
+        },
+        "run_hash": "0743b91bd9adfd7156620ac40d02b03f11a661454abe0273d7fa9875a10279ad"
+      },
+      "hold": {
+        "final_usdt": 67.53851294312,
+        "drawdown_max_pct": 41.92440596474205,
+        "cash_usdt": "0.0298729431200000000",
+        "base_remaining": "32.40000000",
+        "costs_usdt": {
+          "fees_quote": "0.0199501768800000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.0079768800000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "0c8270c77e841d500e5d16607c4ca43de1e28fdccea593986f6c7bbbf734c536"
+      }
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "mult": 2,
+      "strategy": {
+        "final_usdt": 41.599599348416,
+        "drawdown_max_pct": 34.563817545505046,
+        "cash_usdt": "0.1359593484160000000",
+        "base_remaining": "19.90000000",
+        "costs_usdt": {
+          "fees_quote": "0.7012948115840000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.2805058400000000",
+          "gap": "0"
+        },
+        "fills": 27,
+        "rejections": {
+          "REJECTED_FILTERS": 34
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 34
+        },
+        "run_hash": "dffeae941e9bc330bba98e5df73ea7da747a37e6e7507bf84a39b6701ca0c12b"
+      },
+      "hold": {
+        "final_usdt": 67.51056993248,
+        "drawdown_max_pct": 41.974411839355156,
+        "cash_usdt": "0.0019299324800000000",
+        "base_remaining": "32.40000000",
+        "costs_usdt": {
+          "fees_quote": "0.0399163075200000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.0159537600000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "62936d1368e2f74b54cbb1138fdd4249830804d4bfbf8a64b4c4b90b85123bd9"
+      }
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "mult": 1,
+      "strategy": {
+        "final_usdt": 21.985199748756,
+        "drawdown_max_pct": 36.877941242828214,
+        "cash_usdt": "21.9851997487560000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.3297784712440000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.1319117800000000",
+          "gap": "0"
+        },
+        "fills": 21,
+        "rejections": {
+          "REJECTED_FILTERS": 64
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 64
+        },
+        "run_hash": "ec14ced612d58f51d8025ba1559b8448ef078e4edf8dd71503ecb9c546a8161e"
+      },
+      "hold": {
+        "final_usdt": 17.67993020232,
+        "drawdown_max_pct": 48.82961776845265,
+        "cash_usdt": "0.1780802023200000000",
+        "base_remaining": "9.50000000",
+        "costs_usdt": {
+          "fees_quote": "0.0198021176800000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.0079176800000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "4d6f98f05db4dc8b9939e32b60b948e3f9fc9f43f47bbe6e6804b2d92f8bc01b"
+      }
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "mult": 2,
+      "strategy": {
+        "final_usdt": 21.550215252832,
+        "drawdown_max_pct": 37.142200664074885,
+        "cash_usdt": "21.5502152528320000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.6555736911680000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.2622310560000000",
+          "gap": "0"
+        },
+        "fills": 21,
+        "rejections": {
+          "REJECTED_FILTERS": 63
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 63
+        },
+        "run_hash": "e69f439e509b4c8328171e35c8972fb3aaa72ddec7b6445498dc1e40ec9a6691"
+      },
+      "hold": {
+        "final_usdt": 17.65219456928,
+        "drawdown_max_pct": 48.8695928143733,
+        "cash_usdt": "0.1503445692800000000",
+        "base_remaining": "9.50000000",
+        "costs_usdt": {
+          "fees_quote": "0.0396200707200000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.0158353600000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "aa1681f73e705c4b7a69e924861cec52d358e180222938e651454d0956cdabba"
+      }
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "mult": 1,
+      "strategy": {
+        "final_usdt": 16.576420286208,
+        "drawdown_max_pct": 22.103278542007445,
+        "cash_usdt": "16.5764202862080000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.0636430337920000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.0254566800000000",
+          "gap": "0"
+        },
+        "fills": 4,
+        "rejections": {
+          "REJECTED_FILTERS": 54
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 54
+        },
+        "run_hash": "b448186108b2ef3b2cddf341e88d6fb1e7a88ede39284052772f47b394dea6ff"
+      },
+      "hold": {
+        "final_usdt": 10.258614952832,
+        "drawdown_max_pct": 61.03186132056035,
+        "cash_usdt": "0.0742149528320000000",
+        "base_remaining": "10.80000000",
+        "costs_usdt": {
+          "fees_quote": "0.0199058791680000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.0079591680000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "8290334fdd99c1b9df39430e7dfbef048638c020d50ef72991a4e3f86d6a83c8"
+      }
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "mult": 2,
+      "strategy": {
+        "final_usdt": 16.494953435936,
+        "drawdown_max_pct": 22.40437570170436,
+        "cash_usdt": "16.4949534359360000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.1267919240640000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.0507146400000000",
+          "gap": "0"
+        },
+        "fills": 4,
+        "rejections": {
+          "REJECTED_FILTERS": 55
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 55
+        },
+        "run_hash": "92d8ddf74ed2fbf6505688c1b3c2ca52452a9866fa5d0452f3e5fababd00ea2f"
+      },
+      "hold": {
+        "final_usdt": 10.230733987328,
+        "drawdown_max_pct": 61.09884772992865,
+        "cash_usdt": "0.0463339873280000000",
+        "base_remaining": "10.80000000",
+        "costs_usdt": {
+          "fees_quote": "0.0398276766720000000",
+          "fees_base_value": "0E-8",
+          "spread_slippage": "0.0159183360000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "c11345251501a7f3240669028d67a2bfaa2babe9137e7e78660d5e0cf159985a"
+      }
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "mult": 1,
+      "strategy": {
+        "final_usdt": 26.52635027468,
+        "drawdown_max_pct": 41.652053000449854,
+        "cash_usdt": "15.120650274680000000",
+        "base_remaining": "0.57000000",
+        "costs_usdt": {
+          "fees_quote": "0.125750341320000000",
+          "fees_base_value": "0E-7",
+          "spread_slippage": "0.050299384000000",
+          "gap": "0"
+        },
+        "fills": 8,
+        "rejections": {
+          "REJECTED_FILTERS": 63
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 63
+        },
+        "run_hash": "1276f055da026145fa96eed100bc8cbfc943df3bcd9aea9478f6df699fe38fa2"
+      },
+      "hold": {
+        "final_usdt": 26.712610046856,
+        "drawdown_max_pct": 56.07991499784575,
+        "cash_usdt": "0.099310046856000000",
+        "base_remaining": "1.33000000",
+        "costs_usdt": {
+          "fees_quote": "0.019880809144000000",
+          "fees_base_value": "0E-7",
+          "spread_slippage": "0.007949144000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "23e7b2a16a0b299fcd5fbb2aade5b68971e9277ad01054708450d9ca4afc9690"
+      }
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "mult": 2,
+      "strategy": {
+        "final_usdt": 26.28748032576,
+        "drawdown_max_pct": 42.12538308060568,
+        "cash_usdt": "15.081880325760000000",
+        "base_remaining": "0.56000000",
+        "costs_usdt": {
+          "fees_quote": "0.251230426240000000",
+          "fees_base_value": "0E-7",
+          "spread_slippage": "0.100489248000000",
+          "gap": "0"
+        },
+        "fills": 8,
+        "rejections": {
+          "REJECTED_FILTERS": 65
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 65
+        },
+        "run_hash": "701e23b85457ac7980f21943ba631eeccd633c97df1c4ebeab8b1e2da745ecd9"
+      },
+      "hold": {
+        "final_usdt": 26.684764195424,
+        "drawdown_max_pct": 56.13393839499422,
+        "cash_usdt": "0.071464195424000000",
+        "base_remaining": "1.33000000",
+        "costs_usdt": {
+          "fees_quote": "0.039777516576000000",
+          "fees_base_value": "0E-7",
+          "spread_slippage": "0.015898288000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "1e99f8ee4a48fad457c153c4c8b88e6712d96dba9aeb4997380d1f28b832105e"
+      }
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "mult": 1,
+      "strategy": {
+        "final_usdt": 11.9907902152,
+        "drawdown_max_pct": 54.14328641831375,
+        "cash_usdt": "11.99079021520000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.17657930480000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.07063048000000",
+          "gap": "0"
+        },
+        "fills": 19,
+        "rejections": {
+          "REJECTED_FILTERS": 76
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 76
+        },
+        "run_hash": "41be65fcadd2ff2e91e5c582884bc36b87726207cda787e315fdbeb66e3dbd64"
+      },
+      "hold": {
+        "final_usdt": 12.24034435208,
+        "drawdown_max_pct": 58.67882968522207,
+        "cash_usdt": "0.15244435208000000",
+        "base_remaining": "0.99000000",
+        "costs_usdt": {
+          "fees_quote": "0.01982772792000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.00792792000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "86594ce6df8dd75b44a0218e343dee3fc3900e62408bd6695a718fbd8ad5e32a"
+      }
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "mult": 2,
+      "strategy": {
+        "final_usdt": 11.76906237328,
+        "drawdown_max_pct": 54.946915458978296,
+        "cash_usdt": "11.76906237328000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.34945898672000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.13977864000000",
+          "gap": "0"
+        },
+        "fills": 19,
+        "rejections": {
+          "REJECTED_FILTERS": 81
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 81
+        },
+        "run_hash": "712870fefb2c58a24293e2d7cca681d46148b92959edbbc4c84426c05b152750"
+      },
+      "hold": {
+        "final_usdt": 12.21257284832,
+        "drawdown_max_pct": 58.74025915623944,
+        "cash_usdt": "0.12467284832000000",
+        "base_remaining": "0.99000000",
+        "costs_usdt": {
+          "fees_quote": "0.03967131168000000",
+          "fees_base_value": "0.000000",
+          "spread_slippage": "0.01585584000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "a520e17203bb067796a347f9966a81810dedab811a82ee5312017e366a5156e2"
+      }
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "mult": 1,
+      "strategy": {
+        "final_usdt": 19.174091615552,
+        "drawdown_max_pct": 34.388349698786634,
+        "cash_usdt": "19.174091615552000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.039134648448000000",
+          "fees_base_value": "0E-7",
+          "spread_slippage": "0.015653736000000",
+          "gap": "0"
+        },
+        "fills": 2,
+        "rejections": {
+          "REJECTED_FILTERS": 9
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 9
+        },
+        "run_hash": "23e78afb4c45234d711e62b444f92d80ca2ef6ec0fb5e0c0ac302aaf9497e784"
+      },
+      "hold": {
+        "final_usdt": 15.1000816456,
+        "drawdown_max_pct": 48.78254137231243,
+        "cash_usdt": "0.0861516456000000",
+        "base_remaining": "1.63000000",
+        "costs_usdt": {
+          "fees_quote": "0.0198939544000000",
+          "fees_base_value": "0.00000",
+          "spread_slippage": "0.0079544000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "e5ac8bd3d71466ada7bc7919761f20c842913a649b07d55ab5968dd40a096719"
+      }
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "mult": 2,
+      "strategy": {
+        "final_usdt": 19.123962388736,
+        "drawdown_max_pct": 34.387879080988945,
+        "cash_usdt": "19.123962388736000000",
+        "base_remaining": "0E-8",
+        "costs_usdt": {
+          "fees_quote": "0.077855787264000000",
+          "fees_base_value": "0E-7",
+          "spread_slippage": "0.031141824000000",
+          "gap": "0"
+        },
+        "fills": 2,
+        "rejections": {
+          "REJECTED_FILTERS": 7
+        },
+        "filter_reasons": {
+          "BELOW_MIN_NOTIONAL": 7
+        },
+        "run_hash": "44b57b276a4bb3d04c9580c00725b22e138aacbb2fc2d1ad2eada3243e40e1dc"
+      },
+      "hold": {
+        "final_usdt": 15.0722173824,
+        "drawdown_max_pct": 48.84149331510764,
+        "cash_usdt": "0.0582873824000000",
+        "base_remaining": "1.63000000",
+        "costs_usdt": {
+          "fees_quote": "0.0398038176000000",
+          "fees_base_value": "0.00000",
+          "spread_slippage": "0.0159088000000",
+          "gap": "0"
+        },
+        "fills": 1,
+        "rejections": {},
+        "filter_reasons": {},
+        "run_hash": "c34cba8115d1cee29aa97f3da22f4dcb70125334149a1600f63c831e267346ff"
+      }
+    }
+  ],
+  "independent_oos": false,
+  "end": "2026-11-30",
+  "cash": 20
+}

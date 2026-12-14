@@ -123,6 +123,24 @@ services:
       timeout: 5s
       start_period: 20s
       retries: 3
+  crypto-trade-protect:
+    <<: *runtime
+    container_name: crypto-trade-protect
+    command: [python, -B, -m, scripts.watch_protect]
+    networks: [market_egress]
+    volumes:
+      - ./scripts/watch_protect.py:/app/scripts/watch_protect.py:ro
+      - ./scripts/ct_protect_1412.py:/app/scripts/ct_protect_1412.py:ro
+      - ./utils/atomic_io.py:/app/utils/atomic_io.py:ro
+      - protect_state:/app/.research-local
+    mem_limit: 256m
+    cpus: 0.25
+    healthcheck:
+      test: [CMD, python, -B, -c, "import json,datetime,pathlib; h=json.loads(pathlib.Path('/app/.research-local/protect/status.json').read_text()); assert h['status'] in ('checking','ok') and 0 <= (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(h['at'])).total_seconds() < 900"]
+      interval: 60s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
   crypto-trade-prospective-eth:
     <<: *runtime
     container_name: crypto-trade-prospective-eth
@@ -247,6 +265,8 @@ services:
       start_period: 5s
       retries: 6
 volumes:
+  protect_state:
+    name: crypto_trade_protect_state_v1
   night_research:
     name: crypto_trade_night_research_v1
   research_pgdata:
