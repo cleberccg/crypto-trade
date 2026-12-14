@@ -5,6 +5,7 @@ from sqlalchemy import text
 from research_platform.autonomous_research import config as base_config
 
 PROGRAM='quant_v1'
+WINDOW_LIMIT=4
 PLAN=('ETHUSDT','BTCUSDT','BNBUSDT')
 EXPANSION=(('SOLUSDT','sma200'),('SOLUSDT','momentum90'),('XRPUSDT','sma200'),('XRPUSDT','momentum90'),('LINKUSDT','sma200'),('LINKUSDT','momentum90'))
 
@@ -17,11 +18,12 @@ def cycle(engine,lake,jobs,path):
     if resources['paused']:return {'state':'PAUSED_OVERLOAD','resources':resources,'reason':'CPU, memória ou disco abaixo do limite de segurança.'}
     with engine.connect() as c:
         users=c.execute(text("SELECT id,role FROM research.users WHERE enabled=true AND role IN ('researcher','administrator') ORDER BY id LIMIT 2")).mappings().all()
-        used=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'='quant_v1' AND created_at>now()-interval '24 hours'")).scalar()
+        used=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'='quant_v1' AND created_at>now()-interval '6 hours'")).scalar()
         active=c.execute(text("SELECT count(*) FROM research.experiments WHERE status IN ('QUEUED','RUNNING','CANCEL_REQUESTED')")).scalar()
-        completed=set(c.execute(text("SELECT config->>'automation_plan' FROM research.experiments WHERE config->>'automation_program'='quant_v1' AND status IN ('DONE','RUNNING','QUEUED','CANCEL_REQUESTED')")).scalars().all())
+        attempted=set(c.execute(text("SELECT config->>'automation_plan' FROM research.experiments WHERE config->>'automation_program'='quant_v1'")).scalars().all())
+        completed=set(c.execute(text("SELECT config->>'automation_plan' FROM research.experiments WHERE config->>'automation_program'='quant_v1' AND status='DONE'")).scalars().all())
     if len(users)!=1:return {'state':'BLOCKED_OWNER','resources':resources,'reason':'Conta de pesquisa ambígua.'}
-    if used:return {'state':'WAITING_BUDGET','resources':resources,'reason':'Limite de um experimento quant_v1 por 24 horas.'}
+    if used>=WINDOW_LIMIT:return {'state':'WAITING_BUDGET','resources':resources,'reason':'Limite de quatro experimentos quant_v1 em seis horas.'}
     if active:return {'state':'WAITING_QUEUE','resources':resources,'reason':'Outro experimento está em execução ou na fila.'}
     checks=[]
     first=[(symbol,'shock_reversion') for symbol in PLAN]
@@ -29,7 +31,7 @@ def cycle(engine,lake,jobs,path):
     candidates=first+(list(EXPANSION) if earlier_complete else [])
     for symbol,strategy in candidates:
         name=symbol+'_'+strategy
-        if name in completed:continue
+        if name in attempted:continue
         entry=lake.catalog.get(symbol+'|1d')
         if not entry or entry.get('quality_flags'):
             checks.append({'plan':name,'reason':'Dataset ausente ou com flags.'});continue

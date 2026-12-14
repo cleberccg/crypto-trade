@@ -51,18 +51,24 @@ class Jobs:
                 allowed={'baseline_v1':{'BTCUSDT_cash','BTCUSDT_buy_hold','ETHUSDT_cash','ETHUSDT_buy_hold'},'quant_v1':{'ETHUSDT_shock_reversion','BTCUSDT_shock_reversion','BNBUSDT_shock_reversion','SOLUSDT_sma200','SOLUSDT_momentum90','XRPUSDT_sma200','XRPUSDT_momentum90','LINKUSDT_sma200','LINKUSDT_momentum90'}}
                 if program not in allowed or plan not in allowed[program] or plan!=config['symbol']+'_'+config['strategy']: raise ValueError('Plano automático não autorizado.')
                 if program=='quant_v1':
+                    from research_platform.quant_laboratory import load_state, WINDOW_LIMIT
+                    from research_platform.config import ROOT
+                    if load_state(ROOT)['paused']: raise ValueError('Recursos insuficientes para o lote quantitativo.')
                     frozen={'timeframe':'1d','start':'2023-06-01','end':'2026-11-30','capital':'20','lookback':90 if config['strategy']=='momentum90' else 200,'fee_bps':'10','spread_bps':'2','slippage_bps':'3','cost_multiplier':'1','latency_bars':1}
                     if any(str(config.get(k))!=str(v) for k,v in frozen.items()): raise ValueError('Parâmetros não correspondem ao protocolo congelado.')
                     originals={'ETHUSDT_shock_reversion','BTCUSDT_shock_reversion','BNBUSDT_shock_reversion'}
                     if plan not in originals:
-                        done=c.execute(text("SELECT count(DISTINCT config->>'automation_plan') FROM research.experiments WHERE user_id=:user AND config->>'automation_program'='quant_v1' AND config->>'automation_plan' IN ('ETHUSDT_shock_reversion','BTCUSDT_shock_reversion','BNBUSDT_shock_reversion') AND status IN ('DONE','QUEUED','RUNNING','CANCEL_REQUESTED')"),{'user':user['id']}).scalar()
-                        if done!=3: raise ValueError('Lote anterior ainda não concluído ou em fila.')
-                    attempts=c.execute(text("SELECT count(*) FROM research.experiments WHERE user_id=:user AND config->>'automation_program'='quant_v1' AND config->>'automation_plan'=:plan"),{'user':user['id'],'plan':plan}).scalar()
-                    if attempts>=2: raise ValueError('Limite de tentativas do plano atingido.')
-                if config['research_memory']['blocking_match_count']: raise ValueError('Experimento equivalente já registrado.')
+                        done=c.execute(text("SELECT count(DISTINCT config->>'automation_plan') FROM research.experiments WHERE user_id=:user AND config->>'automation_program'='quant_v1' AND config->>'automation_plan' IN ('ETHUSDT_shock_reversion','BTCUSDT_shock_reversion','BNBUSDT_shock_reversion') AND status='DONE'"),{'user':user['id']}).scalar()
+                        if done!=3: raise ValueError('Lote anterior ainda não concluído.')
+                    attempts=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'='quant_v1' AND config->>'automation_plan'=:plan"),{'plan':plan}).scalar()
+                    if attempts: raise ValueError('Plano já tentado; falhas não são repetidas automaticamente.')
+                    used=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'='quant_v1' AND created_at>now()-interval '6 hours'")).scalar()
+                    active=c.execute(text("SELECT count(*) FROM research.experiments WHERE status IN ('QUEUED','RUNNING','CANCEL_REQUESTED')")).scalar()
+                    if used>=WINDOW_LIMIT or active: raise ValueError('Orçamento da janela ou execução serial bloqueia o lote.')
+                if config['research_memory']['matching_count' if program=='quant_v1' else 'blocking_match_count']: raise ValueError('Experimento equivalente já registrado.')
                 completed=c.execute(text("SELECT count(*) FROM research.experiments WHERE user_id=:user AND config->>'automation_program'=:program AND config->>'automation_plan'=:plan AND status IN ('DONE','QUEUED','RUNNING','CANCEL_REQUESTED')"),{'user':user['id'],'program':program,'plan':plan}).scalar()
                 daily=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'=:program AND created_at>now()-interval '24 hours'"),{'program':program}).scalar()
-                if completed or daily: raise ValueError('Plano concluído/em fila ou orçamento automático de 24h atingido.')
+                if completed or (program!='quant_v1' and daily): raise ValueError('Plano concluído/em fila ou orçamento automático de 24h atingido.')
             count=c.execute(text("SELECT count(*) FROM research.experiments WHERE created_at>now()-interval '24 hours' AND user_id=:id"),{'id':user['id']}).scalar()
             queued=c.execute(text("SELECT count(*) FROM research.experiments WHERE status IN ('QUEUED','RUNNING','CANCEL_REQUESTED')")).scalar()
             if count>=20 or queued>=3: raise ValueError('Orçamento diário de 20 experimentos ou fila de 3 atingido.')
