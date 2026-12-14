@@ -189,6 +189,40 @@ services:
       timeout: 5s
       start_period: 120s
       retries: 3
+  crypto-trade-night-0:
+    <<: *runtime
+    container_name: crypto-trade-night-0
+    restart: "no"
+    command: [nice, -n, "15", timeout, -k, 10s, 600s, python, -B, -m, research_platform.night_batch]
+    environment: {NIGHT_PARTITION: "0", POLARS_MAX_THREADS: "1", OMP_NUM_THREADS: "1", OPENBLAS_NUM_THREADS: "1", PYTHON_DOTENV_DISABLED: "1"}
+    network_mode: none
+    volumes:
+      - ./data/historical:/app/data/historical:ro
+      - ./data/research_phase2:/app/data/research_phase2:ro
+      - ./docs/recovery/evidence:/app/docs/recovery/evidence:ro
+      - ./docs/phase2:/app/docs/phase2:ro
+      - ./docs/research/intraday_20261213_plan.json:/app/public_filters.json:ro
+      - night_research:/app/.research-night
+    mem_limit: 384m
+    cpus: 0.50
+    pids_limit: 32
+  crypto-trade-night-1:
+    <<: *runtime
+    container_name: crypto-trade-night-1
+    restart: "no"
+    command: [nice, -n, "15", timeout, -k, 10s, 600s, python, -B, -m, research_platform.night_batch]
+    environment: {NIGHT_PARTITION: "1", POLARS_MAX_THREADS: "1", OMP_NUM_THREADS: "1", OPENBLAS_NUM_THREADS: "1", PYTHON_DOTENV_DISABLED: "1"}
+    network_mode: none
+    volumes:
+      - ./data/historical:/app/data/historical:ro
+      - ./data/research_phase2:/app/data/research_phase2:ro
+      - ./docs/recovery/evidence:/app/docs/recovery/evidence:ro
+      - ./docs/phase2:/app/docs/phase2:ro
+      - ./docs/research/intraday_20261213_plan.json:/app/public_filters.json:ro
+      - night_research:/app/.research-night
+    mem_limit: 384m
+    cpus: 0.50
+    pids_limit: 32
   crypto-trade-frontend:
     image: crypto-trade-frontend:local
     container_name: crypto-trade-frontend
@@ -213,6 +247,8 @@ services:
       start_period: 5s
       retries: 6
 volumes:
+  night_research:
+    name: crypto_trade_night_research_v1
   research_pgdata:
     external: true
     name: cryptotrade_research_pgdata_v1

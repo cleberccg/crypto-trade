@@ -14,6 +14,6 @@ COPY risk/__init__.py risk/exchange_filters.py /app/risk/
 COPY scripts/serve_research.py scripts/run_research_service.py /app/scripts/
 ARG CODE_REVISION
 ENV RESEARCH_CODE_REVISION=$CODE_REVISION
-RUN mkdir -p /app/.research-local /app/data/historical /app/data/research_phase2 /app/docs/phase2 /app/docs/recovery/evidence && chown -R 10001:10001 /app/.research-local
+RUN mkdir -p /app/.research-local /app/.research-night /app/data/historical /app/data/research_phase2 /app/docs/phase2 /app/docs/recovery/evidence && chown -R 10001:10001 /app/.research-local /app/.research-night
 USER 10001:10001
 CMD ["python", "-B", "scripts/run_research_service.py", "backend"]
