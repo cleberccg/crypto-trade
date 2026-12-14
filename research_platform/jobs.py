@@ -24,7 +24,8 @@ class Jobs:
             with engine.begin() as c:
                 c.execute(text("UPDATE research.experiments SET status='ERROR',error='Processo de pesquisa reiniciado; execução não retomada automaticamente.',updated_at=now() WHERE status IN ('RUNNING','QUEUED','CANCEL_REQUESTED')"))
     def submit(self,user,config,automatic=False):
-        if config['strategy'] not in {'sma200','momentum90','buy_hold','cash','shock_reversion'}: raise ValueError('Estratégia não permitida.')
+        if config['strategy'] not in {'sma200','momentum90','buy_hold','cash','shock_reversion','weekly200','band200'}: raise ValueError('Estratégia não permitida.')
+        if config['strategy'] in {'weekly200','band200'} and (not automatic or config.get('automation_program')!='quant_v1'): raise ValueError('Estrategia reservada ao protocolo automatico quant_v1.')
         entry=self.lake.catalog.get(f'{config["symbol"]}|{config["timeframe"]}')
         if not entry: raise ValueError('Dataset indisponível.')
         if not config['symbol'].endswith('USDT'):raise ValueError('Simulador atual registra caixa em USDT; pares com outra cotação exigem motor multimoeda validado.')
@@ -48,7 +49,8 @@ class Jobs:
             config['research_memory']=summarize(config,previous)
             if automatic:
                 program=config.get('automation_program'); plan=config.get('automation_plan')
-                allowed={'baseline_v1':{'BTCUSDT_cash','BTCUSDT_buy_hold','ETHUSDT_cash','ETHUSDT_buy_hold'},'quant_v1':{'ETHUSDT_shock_reversion','BTCUSDT_shock_reversion','BNBUSDT_shock_reversion','SOLUSDT_sma200','SOLUSDT_momentum90','XRPUSDT_sma200','XRPUSDT_momentum90','LINKUSDT_sma200','LINKUSDT_momentum90'}}
+                from research_platform.quant_laboratory import ADDITIONAL_NAMES, ORIGINAL_NAMES, EXPANSION_NAMES
+                allowed={'baseline_v1':{'BTCUSDT_cash','BTCUSDT_buy_hold','ETHUSDT_cash','ETHUSDT_buy_hold'},'quant_v1':{'ETHUSDT_shock_reversion','BTCUSDT_shock_reversion','BNBUSDT_shock_reversion','SOLUSDT_sma200','SOLUSDT_momentum90','XRPUSDT_sma200','XRPUSDT_momentum90','LINKUSDT_sma200','LINKUSDT_momentum90'} | set(ADDITIONAL_NAMES)}
                 if program not in allowed or plan not in allowed[program] or plan!=config['symbol']+'_'+config['strategy']: raise ValueError('Plano automático não autorizado.')
                 if program=='quant_v1':
                     from research_platform.quant_laboratory import load_state, admission_state
@@ -61,6 +63,10 @@ class Jobs:
                     if plan not in originals:
                         done=c.execute(text("SELECT count(DISTINCT config->>'automation_plan') FROM research.experiments WHERE user_id=:user AND config->>'automation_program'='quant_v1' AND config->>'automation_plan' IN ('ETHUSDT_shock_reversion','BTCUSDT_shock_reversion','BNBUSDT_shock_reversion') AND status='DONE'"),{'user':user['id']}).scalar()
                         if done!=3: raise ValueError('Lote anterior ainda não concluído.')
+                    if plan in ADDITIONAL_NAMES:
+                        required=ORIGINAL_NAMES+EXPANSION_NAMES+ADDITIONAL_NAMES[:ADDITIONAL_NAMES.index(plan)]
+                        done=c.execute(text("SELECT count(DISTINCT config->>'automation_plan') FROM research.experiments WHERE user_id=:user AND config->>'automation_program'='quant_v1' AND config->>'automation_plan' = ANY(:plans) AND status='DONE'"),{'user':user['id'],'plans':list(required)}).scalar()
+                        if done!=len(required): raise ValueError('Planos anteriores ainda nao concluidos.')
                     attempts=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'='quant_v1' AND config->>'automation_plan'=:plan"),{'plan':plan}).scalar()
                     if attempts: raise ValueError('Plano já tentado; falhas não são repetidas automaticamente.')
                     used,limit,active=admission_state(c,resources)
@@ -95,6 +101,9 @@ class Jobs:
             elif config['strategy']=='shock_reversion':
                 from research_platform.quant_signals import shock_reversion
                 target=shock_reversion(close)
+            elif config['strategy'] in {'weekly200','band200'}:
+                from research_platform.quant_signals import weekly200, band200
+                target={'weekly200':weekly200,'band200':band200}[config['strategy']](close)
             elif config['strategy']=='buy_hold': target=pd.Series(1.,index=frame.index)
             else: target=pd.Series(0.,index=frame.index)
             model=ExecutionModel(taker_fee=Decimal(str(config['fee_bps']))/10000*Decimal(str(config['cost_multiplier'])),spread_bps=Decimal(str(config['spread_bps']))*Decimal(str(config['cost_multiplier'])),slippage_bps=Decimal(str(config['slippage_bps']))*Decimal(str(config['cost_multiplier'])),latency_bars=config['latency_bars'],seed=7)

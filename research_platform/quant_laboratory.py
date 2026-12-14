@@ -8,6 +8,10 @@ PROGRAM='quant_v1'
 GIB=1024**3
 PLAN=('ETHUSDT','BTCUSDT','BNBUSDT')
 EXPANSION=(('SOLUSDT','sma200'),('SOLUSDT','momentum90'),('XRPUSDT','sma200'),('XRPUSDT','momentum90'),('LINKUSDT','sma200'),('LINKUSDT','momentum90'))
+ADDITIONAL=tuple((symbol,strategy) for strategy in ('weekly200','band200') for symbol in ('SOLUSDT','XRPUSDT','LINKUSDT'))
+ORIGINAL_NAMES=tuple(symbol+'_shock_reversion' for symbol in PLAN)
+EXPANSION_NAMES=tuple(symbol+'_'+strategy for symbol,strategy in EXPANSION)
+ADDITIONAL_NAMES=tuple(symbol+'_'+strategy for symbol,strategy in ADDITIONAL)
 
 def load_state(path):
     cpu=psutil.cpu_percent(interval=.1); available=psutil.virtual_memory().available; disk=shutil.disk_usage(path).free
@@ -29,7 +33,7 @@ def cycle(engine,lake,jobs,path):
         attempted=set(c.execute(text("SELECT config->>'automation_plan' FROM research.experiments WHERE config->>'automation_program'='quant_v1'")).scalars().all())
         completed=set(c.execute(text("SELECT config->>'automation_plan' FROM research.experiments WHERE config->>'automation_program'='quant_v1' AND status='DONE'")).scalars().all())
         if len(users)!=1:return {'state':'BLOCKED_OWNER','resources':resources,'reason':'Conta de pesquisa ambígua.'}
-        all_plans={symbol+'_shock_reversion' for symbol in PLAN}|{symbol+'_'+strategy for symbol,strategy in EXPANSION}
+        all_plans=set(ORIGINAL_NAMES+EXPANSION_NAMES+ADDITIONAL_NAMES)
         if all_plans<=completed:return {'state':'COMPLETE','resources':resources,'reason':'Todos os planos congelados foram concluídos.'}
         if resources['paused']:return {'state':'PAUSED_OVERLOAD','resources':resources,'reason':'CPU, memória ou disco fora do limite de segurança.'}
         used,limit,active=admission_state(c,resources)
@@ -40,6 +44,12 @@ def cycle(engine,lake,jobs,path):
     first=[(symbol,'shock_reversion') for symbol in PLAN]
     earlier_complete=all(symbol+'_shock_reversion' in completed for symbol in PLAN)
     candidates=first+(list(EXPANSION) if earlier_complete else [])
+    if set(ORIGINAL_NAMES+EXPANSION_NAMES)<=completed:
+        for index, pair in enumerate(ADDITIONAL):
+            if ADDITIONAL_NAMES[index] not in completed:
+                # Each new hypothesis requires all previous hypotheses to be DONE.
+                candidates=[pair]
+                break
     for symbol,strategy in candidates:
         name=symbol+'_'+strategy
         if name in attempted:continue

@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from research_platform.quant_laboratory import cycle, load_state, GIB, PLAN, EXPANSION
+from research_platform.quant_laboratory import cycle, load_state, GIB, PLAN, EXPANSION, ADDITIONAL, ADDITIONAL_NAMES
 from research_platform.autonomous_research import quant_poll_seconds
 from types import SimpleNamespace
 import pytest
@@ -83,7 +83,7 @@ def test_resource_boundaries(cpu, memory, disk, paused, limit):
 
 
 def test_complete_precedes_budget_and_pause_but_failed_is_not_complete():
-    all_done=[s+'_shock_reversion' for s in PLAN]+[s+'_'+strategy for s,strategy in EXPANSION]
+    all_done=[s+'_shock_reversion' for s in PLAN]+[s+'_'+strategy for s,strategy in EXPANSION]+list(ADDITIONAL_NAMES)
     with patch('research_platform.quant_laboratory.load_state', return_value={'paused':True}):
         assert cycle(Engine(all_done,used=4,daily=20),Lake(),Jobs(),'.')['state']=='COMPLETE'
     with patch('research_platform.quant_laboratory.load_state', return_value={'paused':False,'cpu_percent':20,'available_memory_bytes':4*GIB}):
@@ -103,3 +103,25 @@ def test_reduced_window_in_cycle():
     with patch('research_platform.quant_laboratory.load_state', return_value=resources):
         assert cycle(Engine(used=1),Lake(),Jobs(),'.')['state']=='WAITING_BUDGET'
         assert cycle(Engine(used=0),Lake(),Jobs(),'.')['state']=='QUEUED'
+
+
+@pytest.mark.parametrize('index', range(6))
+def test_additional_order_and_prerequisites(index):
+    previous=[s+'_shock_reversion' for s in PLAN]+[s+'_'+strategy for s,strategy in EXPANSION]
+    completed=previous+list(ADDITIONAL_NAMES[:index])
+    resources={'paused':False,'cpu_percent':20,'available_memory_bytes':4*GIB}
+    with patch('research_platform.quant_laboratory.load_state', return_value=resources):
+        jobs=Jobs()
+        assert cycle(Engine(completed),Lake(),jobs,'.')['plan']==ADDITIONAL_NAMES[index]
+        assert jobs.configs[0]['lookback']==200
+        jobs=Jobs()
+        assert cycle(Engine(completed,attempted=completed+[ADDITIONAL_NAMES[index]]),Lake(),jobs,'.')['state']=='WAITING'
+        assert not jobs.configs
+
+
+def test_ninth_must_be_done_before_additional():
+    previous=[s+'_shock_reversion' for s in PLAN]+[s+'_'+strategy for s,strategy in EXPANSION]
+    with patch('research_platform.quant_laboratory.load_state', return_value={'paused':False,'cpu_percent':20,'available_memory_bytes':4*GIB}):
+        jobs=Jobs()
+        assert cycle(Engine(previous[:-1],attempted=previous),Lake(),jobs,'.')['state']=='WAITING'
+        assert not jobs.configs

@@ -13,3 +13,25 @@ def shock_reversion(close):
             held=True;bars=0
         target.append(float(held))
     return pd.Series(target,index=close.index)
+
+
+def weekly200(close):
+    """Rebalance only on the UTC Sunday daily close, after 200 closes."""
+    if not isinstance(close.index, pd.DatetimeIndex) or close.index.tz is None:
+        raise ValueError('UTC-aware daily candle index required')
+    mean=close.rolling(200, min_periods=200).mean()
+    sunday=close.index.tz_convert('UTC').dayofweek == 6
+    decisions=(close > mean).where(sunday & mean.notna())
+    return decisions.ffill().fillna(False).astype(float)
+
+
+def band200(close):
+    """Binary position with strict 2% SMA bands and cash warmup."""
+    mean=close.rolling(200, min_periods=200).mean()
+    target=[]; held=False
+    for price, average in zip(close, mean):
+        if pd.notna(average):
+            if not held and price > 1.02*average: held=True
+            elif held and price < 0.98*average: held=False
+        target.append(float(held))
+    return pd.Series(target, index=close.index)

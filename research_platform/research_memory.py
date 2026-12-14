@@ -19,7 +19,7 @@ def equivalent(a,b):
             except InvalidOperation: return False
         elif a[field] != b[field]: return False
     ah=a.get('code_provenance',{}).get('source_sha256',{}); bh=b.get('code_provenance',{}).get('source_sha256',{})
-    files=ENGINE_FILES + (('research_platform/quant_signals.py',) if a.get('strategy')=='shock_reversion' else ())
+    files=ENGINE_FILES + (('research_platform/quant_signals.py',) if a.get('strategy') in {'shock_reversion','weekly200','band200'} else ())
     return all(ah.get(k) and ah[k]==bh.get(k) for k in files)
 
 def summarize(config, previous):

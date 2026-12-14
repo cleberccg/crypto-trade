@@ -38,3 +38,5 @@ CT_WATCH_1412: frozen targets reused in public daily signal observer, isolated p
 
 CT_CAP_1412: 9 completed plans averaged 1.90s. Worker peak 133 MiB / 384 MiB, CPU throttling observed. Worker CPU cap 1, scheduler 0.5, unchanged memory. quant_v1 4/h under light Linux load, otherwise 1/h or paused, serial and 20/user/24h. Poll 60s queued, 900s idle. WSL metrics do not measure Windows free RAM. 51 focused tests passed. No new strategy or live execution.
 Pre-deploy review restored the original per-user daily scope in both SQL checks. 53 focused tests passed including scoped quota checks.
+
+CT_LOW_1412: prior plan a6306871. Reused causal engine, PostgreSQL admission mutex, prior-plan gate and frozen cost stress. Six serial experiments reserved for automatic research only. 72 focused tests passed with research venv and --noconftest. Reused history and current filters. No execution approval.
