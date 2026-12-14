@@ -27,7 +27,9 @@ class Connection:
         if 'SELECT id,status,config' in sql: return Result([])
         if "config->>'automation_plan'=:plan" in sql and 'status IN' not in sql: return Result(self.attempts)
         if "interval '1 hour'" in sql: return Result(self.used)
-        if "interval '24 hours'" in sql and "automation_program" not in sql: return Result(self.daily)
+        if "interval '24 hours'" in sql and "automation_program" not in sql:
+            assert 'user_id=:id' in sql and args[0]['id']==1
+            return Result(self.daily)
         if "status IN ('QUEUED','RUNNING','CANCEL_REQUESTED')" in sql: return Result(self.active)
         if 'INSERT INTO research.experiments' in sql: self.inserted = True
         return Result(0)

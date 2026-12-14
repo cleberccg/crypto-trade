@@ -19,7 +19,9 @@ class Connection:
         sql=str(query)
         if 'research.users' in sql:return Result([{'id':1,'role':'researcher'}])
         if "interval '1 hour'" in sql:return Result(self.used)
-        if "interval '24 hours'" in sql:return Result(self.daily)
+        if "interval '24 hours'" in sql:
+            assert 'user_id=:id' in sql and args[0]['id']==1
+            return Result(self.daily)
         if 'SELECT count(*)' in sql:return Result(self.active)
         if "status='DONE'" in sql:return Result(self.done)
         return Result(self.attempted)

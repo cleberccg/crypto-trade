@@ -37,3 +37,4 @@ CT_PROTECT_1412 - Execucao complementar em Docker isolado, 14/12/2026. Plano ori
 CT_WATCH_1412: frozen targets reused in public daily signal observer, isolated persistent volume, no execution. First signal persisted after restart. Focused research venv tests with --noconftest: 21 passed. CT_RESTART_1412: 5/9 calendar runs above cash, 2026 through November, 432 below-minimum rejections at base costs. Reused history, no LIVE approval.
 
 CT_CAP_1412: 9 completed plans averaged 1.90s. Worker peak 133 MiB / 384 MiB, CPU throttling observed. Worker CPU cap 1, scheduler 0.5, unchanged memory. quant_v1 4/h under light Linux load, otherwise 1/h or paused, serial and 20/user/24h. Poll 60s queued, 900s idle. WSL metrics do not measure Windows free RAM. 51 focused tests passed. No new strategy or live execution.
+Pre-deploy review restored the original per-user daily scope in both SQL checks. 53 focused tests passed including scoped quota checks.

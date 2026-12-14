@@ -69,7 +69,7 @@ class Jobs:
                 completed=c.execute(text("SELECT count(*) FROM research.experiments WHERE user_id=:user AND config->>'automation_program'=:program AND config->>'automation_plan'=:plan AND status IN ('DONE','QUEUED','RUNNING','CANCEL_REQUESTED')"),{'user':user['id'],'program':program,'plan':plan}).scalar()
                 daily=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'=:program AND created_at>now()-interval '24 hours'"),{'program':program}).scalar()
                 if completed or (program!='quant_v1' and daily): raise ValueError('Plano concluído/em fila ou orçamento automático de 24h atingido.')
-            count=c.execute(text("SELECT count(*) FROM research.experiments WHERE created_at>now()-interval '24 hours'")).scalar()
+            count=c.execute(text("SELECT count(*) FROM research.experiments WHERE created_at>now()-interval '24 hours' AND user_id=:id"),{'id':user['id']}).scalar()
             queued=c.execute(text("SELECT count(*) FROM research.experiments WHERE status IN ('QUEUED','RUNNING','CANCEL_REQUESTED')")).scalar()
             if count>=20 or queued>=3: raise ValueError('Orçamento diário de 20 experimentos ou fila de 3 atingido.')
             c.execute(text("INSERT INTO research.experiments(id,user_id,strategy,symbol,timeframe,status,config) VALUES (:id,:user,:strategy,:symbol,:tf,'QUEUED',CAST(:config AS jsonb))"),{'id':job_id,'user':user['id'],'strategy':config['strategy'],'symbol':config['symbol'],'tf':config['timeframe'],'config':dumps(config)})

@@ -33,7 +33,7 @@ def cycle(engine,lake,jobs,path):
         if all_plans<=completed:return {'state':'COMPLETE','resources':resources,'reason':'Todos os planos congelados foram concluídos.'}
         if resources['paused']:return {'state':'PAUSED_OVERLOAD','resources':resources,'reason':'CPU, memória ou disco fora do limite de segurança.'}
         used,limit,active=admission_state(c,resources)
-        daily=c.execute(text("SELECT count(*) FROM research.experiments WHERE created_at>now()-interval '24 hours'")).scalar()
+        daily=c.execute(text("SELECT count(*) FROM research.experiments WHERE created_at>now()-interval '24 hours' AND user_id=:id"),{'id':users[0]['id']}).scalar()
     if used>=limit or daily>=20:return {'state':'WAITING_BUDGET','resources':resources,'reason':f'Limite de {limit} experimento(s) quant_v1 em uma hora ou orçamento diário atingido.'}
     if active:return {'state':'WAITING_QUEUE','resources':resources,'reason':'Outro experimento está em execução ou na fila.'}
     checks=[]
