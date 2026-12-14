@@ -88,7 +88,7 @@ services:
       - ./docs/phase2:/app/docs/phase2:ro
       - research_state:/app/.research-local
     mem_limit: 384m
-    cpus: 0.75
+    cpus: 1.0
     depends_on:
       crypto-trade-postgres: {condition: service_healthy}
       crypto-trade-backend: {condition: service_healthy}
@@ -198,7 +198,7 @@ services:
       - ./docs/phase2:/app/docs/phase2:ro
       - research_state:/app/.research-local
     mem_limit: 320m
-    cpus: 0.35
+    cpus: 0.50
     depends_on:
       crypto-trade-postgres: {condition: service_healthy}
     healthcheck:

@@ -46,6 +46,9 @@ def run_once(engine,lake,jobs):
 def write(path,data):
     temp=path.with_suffix('.tmp');temp.write_text(json.dumps(data,ensure_ascii=False,default=str),encoding='utf-8');temp.replace(path)
 
+def quant_poll_seconds(result):
+    return 60 if result['state'] in ('QUEUED','WAITING_QUEUE') else 900
+
 def run():
     OUT.mkdir(parents=True,exist_ok=True); engine=engine_for();guard_database(engine);lake=Lake();jobs=Jobs(engine,lake,external=True)
     stopping=threading.Event()
@@ -75,7 +78,7 @@ def run():
                     state['economic_summary']='UNAVAILABLE';state['economic_error_type']=type(exc).__name__;next_summary=now+300
             if now>=next_quant:
                 from research_platform.quant_laboratory import cycle
-                state['quant_laboratory']=cycle(engine,lake,jobs,OUT);next_quant=now+900
+                state['quant_laboratory']=cycle(engine,lake,jobs,OUT);next_quant=now+quant_poll_seconds(state['quant_laboratory'])
             if now>=next_attempt:
                 with engine.connect() as c:
                     budget_used=c.execute(text("SELECT count(*) FROM research.experiments WHERE config->>'automation_program'='baseline_v1' AND created_at>now()-interval '24 hours'")).scalar()
@@ -91,7 +94,7 @@ def run():
             state['quant_recent']=[dict(v) for v in quant]
             state['heartbeat_at']=datetime.now(timezone.utc).isoformat();state['financial_orders']=False;write(status_path,state)
         except Exception as exc:
-            state.update({'state':'DEGRADED','error_type':type(exc).__name__,'heartbeat_at':datetime.now(timezone.utc).isoformat(),'financial_orders':False});write(status_path,state);next_attempt=time.time()+900
+            state.update({'state':'DEGRADED','error_type':type(exc).__name__,'heartbeat_at':datetime.now(timezone.utc).isoformat(),'financial_orders':False});write(status_path,state);next_attempt=time.time()+900;next_quant=time.time()+900
         stopping.wait(60)
 
 if __name__=='__main__':run()
