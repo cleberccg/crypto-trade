@@ -31,3 +31,13 @@ class MemoryAndTriageTests(unittest.TestCase):
         self.assertFalse(assess(state)['execution_allowed'])
 
 if __name__=='__main__': unittest.main()
+
+
+def test_new_signal_source_part_of_equivalence():
+    for strategy in ('weekly200','band200'):
+        a=config();a['strategy']=strategy
+        a['code_provenance']['source_sha256']['research_platform/quant_signals.py']='c'*64
+        b=copy.deepcopy(a)
+        assert equivalent(a,b)
+        b['code_provenance']['source_sha256']['research_platform/quant_signals.py']='d'*64
+        assert not equivalent(a,b)

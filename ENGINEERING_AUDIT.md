@@ -40,3 +40,5 @@ CT_CAP_1412: 9 completed plans averaged 1.90s. Worker peak 133 MiB / 384 MiB, CP
 Pre-deploy review restored the original per-user daily scope in both SQL checks. 53 focused tests passed including scoped quota checks.
 
 CT_LOW_1412: prior plan a6306871. Reused causal engine, PostgreSQL admission mutex, prior-plan gate and frozen cost stress. Six serial experiments reserved for automatic research only. 72 focused tests passed with research venv and --noconftest. Reused history and current filters. No execution approval.
+
+CT_LOW_1412 validation: 73 focused tests including source equivalence. Docker scheduler and worker 373e6f3d. First four new quant jobs DONE once, no rejected orders. Weekly SOL/XRP/LINK ended at 16.308/27.867/15.979 USDT, fails protocol. Band SOL 22.670, drawdown 62.38%, fails for SOL. XRP and LINK remain subject to rolling quota, no approval.
