@@ -141,7 +141,25 @@ class OrderExecutor:
         exact_quantity = self._exact_quantity(symbol, side, quantity, price)
         free = to_decimal(available) if available is not None else self._free_balance(quote if side == "BUY" else base)
         trade_id = getattr(trade, "id", None)
-        if side == "BUY":
+        context = {"trade_id": trade_id, "timeframe": getattr(trade, "timeframe", "")}
+        if side == "BUY" and getattr(trade, "strategy_name", "") == "Sma200Atr":
+            from datetime import date
+
+            signal_date = getattr(trade, "signal_date", None)
+            try:
+                valid_date = date.fromisoformat(signal_date).isoformat() == signal_date
+            except (ValueError, TypeError):
+                valid_date = False
+            if symbol != "SOL/USDT" or context["timeframe"] != "1d" or not valid_date:
+                raise EntryBlocked("INVALID_SOL_PILOT_CONTEXT")
+            decision_key = f"pilot:SOL/USDT:Sma200Atr:v1:1d:{signal_date}:BUY"
+            if self._ledger.find(decision_key=decision_key) is not None:
+                raise EntryBlocked("SOL_SIGNAL_ALREADY_REGISTERED")
+            if (exact_quantity * to_decimal(price) * to_decimal("1.002") > to_decimal("10")
+                    or not callable(getattr(self._exchange, "create_ioc_limit_buy", None))):
+                raise EntryBlocked("SOL_PILOT_CAP_OR_IOC_UNAVAILABLE")
+            context["ioc_limit_buy"] = True
+        elif side == "BUY":
             decision_key = f"trade:{trade_id}:BUY"
         else:
             prior = sum(1 for r in self._ledger.list_intents(symbol=symbol)
@@ -151,13 +169,15 @@ class OrderExecutor:
             IntentRequest(
                 symbol=symbol, side=side, quantity=exact_quantity, reference_price=to_decimal(price),
                 strategy=str(getattr(trade, "strategy_name", "") or "UNKNOWN"), decision_key=decision_key,
-                context={"trade_id": trade_id, "timeframe": getattr(trade, "timeframe", "")},
+                context=context,
                 cash_floor=to_decimal(cash_floor)),
             available=free)
 
     def _dispatch(self, record: IntentRecord, *, trade_id: int, symbol: str, side: str, quantity: float,
                   price: float) -> OrderExecution:
         """Persisted intent -> irreversible claim -> single send -> evidence. Never resends."""
+        if record.context.get("trade_id") != trade_id:
+            raise EntryBlocked("DECISION_ALREADY_OWNED")
         if record.state == OrderState.REJECTED:
             raise EntryBlocked(f"LOCAL_REJECTION:{record.reason}")
         claimed = self._ledger.claim_dispatch(record.id)
@@ -167,8 +187,12 @@ class OrderExecutor:
         try:
             # Send EXACTLY what was persisted (already rounded to the exchange steps).
             quantity = float(record.quantity)
-            raw_order = self._exchange.create_market_order(
-                symbol, side.lower(), quantity, client_order_id=record.client_order_id)
+            if record.context.get("ioc_limit_buy"):
+                raw_order = self._exchange.create_ioc_limit_buy(
+                    symbol, record.quantity, record.reference_price, client_order_id=record.client_order_id)
+            else:
+                raw_order = self._exchange.create_market_order(
+                    symbol, side.lower(), quantity, client_order_id=record.client_order_id)
         except BaseException as exc:
             definitive = is_definitive_rejection(exc)
             self._ledger.record_submission_error(

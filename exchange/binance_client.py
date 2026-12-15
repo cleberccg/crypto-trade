@@ -231,6 +231,20 @@ class BinanceClient(BaseExchange):
         logger.info("Market order placed - id=%s status=%s", order["id"], order["status"])
         return order
 
+    def create_ioc_limit_buy(self, symbol, quantity, price, *, client_order_id):
+        """Submit only at the persisted price and quantity or better."""
+        from decimal import Decimal
+
+        self._guard_live_trading()
+        symbol = validate_symbol(symbol)
+        exact_price = self._client.price_to_precision(symbol, str(price))
+        exact_quantity = self._client.amount_to_precision(symbol, str(quantity))
+        if (Decimal(exact_price) != price or Decimal(exact_quantity) != quantity):
+            raise ValueError("IOC order differs from the persisted price or quantity")
+        return self._client.create_order(
+            symbol, "limit", "buy", exact_quantity, exact_price,
+            {"timeInForce": "IOC", "clientOrderId": client_order_id})
+
     def create_limit_order(
         self,
         symbol: str,

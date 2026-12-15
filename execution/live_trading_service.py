@@ -193,12 +193,14 @@ class _LivePositionStore:
 class _TradeStub:
     """Objeto mínimo semelhante a Trade que contém somente o ID persistido."""
 
-    __slots__ = ("id", "strategy_name", "timeframe")
+    __slots__ = ("id", "strategy_name", "timeframe", "signal_date")
 
-    def __init__(self, trade_id: int, strategy_name: str = "", timeframe: str = "") -> None:
+    def __init__(self, trade_id: int, strategy_name: str = "", timeframe: str = "",
+                 signal_date: str | None = None) -> None:
         self.id = trade_id
         self.strategy_name = strategy_name
         self.timeframe = timeframe
+        self.signal_date = signal_date
 
 
 @dataclass(frozen=True)
@@ -1361,7 +1363,8 @@ class LiveTradingService:
             logger.error("Falha ao criar Trade no banco. Abortando entrada.")
             return None
 
-        trade_stub = _TradeStub(trade_id, cfg.strategy_name, cfg.timeframe)
+        trade_stub = _TradeStub(trade_id, cfg.strategy_name, cfg.timeframe,
+                                signal.metadata.get("sol_signal_date"))
 
         original_provider = getattr(live_risk_service, "_portfolio_value_provider", None)
 
