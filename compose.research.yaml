@@ -123,6 +123,26 @@ services:
       timeout: 5s
       start_period: 20s
       retries: 3
+  crypto-trade-atr:
+    <<: *runtime
+    container_name: crypto-trade-atr
+    command: [python, -B, -m, scripts.watch_atr]
+    networks: [market_egress]
+    volumes:
+      - ./scripts/watch_atr.py:/app/scripts/watch_atr.py:ro
+      - ./scripts/ct_exit_signals.py:/app/scripts/ct_exit_signals.py:ro
+      - ./scripts/watch_protect.py:/app/scripts/watch_protect.py:ro
+      - ./scripts/ct_protect_1412.py:/app/scripts/ct_protect_1412.py:ro
+      - ./utils/atomic_io.py:/app/utils/atomic_io.py:ro
+      - atr_state:/app/.research-local
+    mem_limit: 256m
+    cpus: 0.25
+    healthcheck:
+      test: [CMD, python, -B, -c, "import json,datetime,pathlib; h=json.loads(pathlib.Path('/app/.research-local/atr/status.json').read_text()); assert h['status'] in ('checking','ok') and 0 <= (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(h['at'])).total_seconds() < 900"]
+      interval: 60s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
   crypto-trade-protect:
     <<: *runtime
     container_name: crypto-trade-protect
@@ -265,6 +285,8 @@ services:
       start_period: 5s
       retries: 6
 volumes:
+  atr_state:
+    name: crypto_trade_atr_state_v1
   protect_state:
     name: crypto_trade_protect_state_v1
   night_research:
