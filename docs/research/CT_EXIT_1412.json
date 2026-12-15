@@ -1,0 +1,4231 @@
+{
+  "rows": [
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 70.697971853096,
+      "peak": 255.173571853096,
+      "giveback": 184.4756,
+      "dd": 76.25240285934385,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.01996524290400000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.00798290400000",
+        "gap": "0"
+      },
+      "run_hash": "e0f44b28d577cc7b3061fa27ac169c5fd8c61cb503ddba6e9fe0aa890c3ed139"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 24.531016849044,
+      "peak": 56.95171964646,
+      "giveback": 32.420702797416,
+      "dd": 58.64996706646804,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.76899446695600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.30759868400000",
+        "gap": "0"
+      },
+      "run_hash": "fc54225ce227377f104d91092ac9a36fe301e1ba893df99fb67ba012d9d2895c"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 27.902070213548,
+      "peak": 34.03897964646,
+      "giveback": 6.136909432911999,
+      "dd": 40.45395540710361,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.65485598245200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.26194380400000",
+        "gap": "0"
+      },
+      "run_hash": "1d70fa640c6483bca751be341ee0ebcf8317f701fe26b943085b543c5b98a709"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 33.173346505368,
+      "peak": 38.369420923168,
+      "giveback": 5.1960744177999985,
+      "dd": 50.034181839323175,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.61433660663200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.24573688800000",
+        "gap": "0"
+      },
+      "run_hash": "caada8bf2a9edf2956eebbca597c5f49ef30ba039c4b7a8ecd6a9002ed813b03"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 30.600084168324,
+      "peak": 54.96048103928,
+      "giveback": 24.360396870956,
+      "dd": 44.909156650495255,
+      "trades": 14,
+      "rejects": 107,
+      "costs": {
+        "fees_quote": "0.98265993967600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.39306589200000",
+        "gap": "0"
+      },
+      "run_hash": "1177fb20ef3135f54ba8591eff89d3b9c59ba743be4ae4498c1f8d94dc1ee317"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 29.2791882302,
+      "peak": 34.340988344524,
+      "giveback": 5.061800114324001,
+      "dd": 24.61990220402083,
+      "trades": 14,
+      "rejects": 17,
+      "costs": {
+        "fees_quote": "0.71879294580000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.28751882400000",
+        "gap": "0"
+      },
+      "run_hash": "60082ba372efb02627c314d6533eee651d79682c9fb1ef6e117de20917ecc2dc"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 33.793920792652,
+      "peak": 39.089283256652,
+      "giveback": 5.295362464,
+      "dd": 30.401534698607048,
+      "trades": 14,
+      "rejects": 44,
+      "costs": {
+        "fees_quote": "0.70907631534800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.28363289200000",
+        "gap": "0"
+      },
+      "run_hash": "c051120d112d9e484831d7033ca0324d4252e9722a1c21dcedfdce713478643a"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 70.617985145168,
+      "peak": 254.904185145168,
+      "giveback": 184.28619999999998,
+      "dd": 76.2546169609976,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.03990543883200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01594941600000",
+        "gap": "0"
+      },
+      "run_hash": "c3a696a31479f22849a2bc0278c1c9845b51e18d3ec613d5b22702c56a7f4ccb"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 23.60099851584,
+      "peak": 56.92382336584,
+      "giveback": 33.32282485,
+      "dd": 59.63795300409902,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "1.51171273216000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.60468875200000",
+        "gap": "0"
+      },
+      "run_hash": "ffef88f19768d001e98fb318de16574faa3104df2a7a58bb56aed30d1d9d2259"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 26.844717211568,
+      "peak": 34.01108336584,
+      "giveback": 7.166366154272001,
+      "dd": 41.823595568634374,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "1.28571946843200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.51429332000000",
+        "gap": "0"
+      },
+      "run_hash": "a6c02c211c63fcc041df6f1d579cb9356657590e65f3e7d82d04a9d102c48bd8"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 31.860380190544,
+      "peak": 36.902551292144,
+      "giveback": 5.0421711015999975,
+      "dd": 51.21316880030473,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "1.20442938545600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.48178042400000",
+        "gap": "0"
+      },
+      "run_hash": "907b3b9d042ea0ae1b9c9d74c0348f061f6764f03293d810c2b5aeb88c37764a"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 28.408112263856,
+      "peak": 52.026201035104,
+      "giveback": 23.618088771248,
+      "dd": 45.81933138751296,
+      "trades": 14,
+      "rejects": 159,
+      "costs": {
+        "fees_quote": "1.85663620814400000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.74266152800000",
+        "gap": "0"
+      },
+      "run_hash": "d6a3e636c0cae17dca209a42ffff7f210e819868d5dd4940cd5e06e0f1c584ed"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 28.217253030544,
+      "peak": 33.460159221136,
+      "giveback": 5.242906190592002,
+      "dd": 25.250829055777434,
+      "trades": 14,
+      "rejects": 17,
+      "costs": {
+        "fees_quote": "1.41023603345600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.56410093600000",
+        "gap": "0"
+      },
+      "run_hash": "fe1caa3f9c836527f15b5f7c964d834e144584e2ce24fca1288b86660c1e84a0"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 32.507802260176,
+      "peak": 37.650148946576,
+      "giveback": 5.142346686400003,
+      "dd": 31.384141103936038,
+      "trades": 14,
+      "rejects": 46,
+      "costs": {
+        "fees_quote": "1.39092749182400000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.55638024800000",
+        "gap": "0"
+      },
+      "run_hash": "19c3fba6d8891a80fd68ebb8fcdce974fa635f1bc21000dab269a917f3297f38"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "hold",
+      "final": 35.348985926548,
+      "peak": 127.586785926548,
+      "giveback": 92.2378,
+      "dd": 76.25240285934385,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.00998262145200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.00399145200000",
+        "gap": "0"
+      },
+      "run_hash": "9498517c390ee4e4435c3812bf93422b1f834931856116167ad97f00c9d3bb5f"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "sma",
+      "final": 12.251959131464,
+      "peak": 28.4101094324,
+      "giveback": 16.158150300936,
+      "dd": 58.58824286879166,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.38335744453600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.15334342400000",
+        "gap": "0"
+      },
+      "run_hash": "98046b0fcb781063d29d0967346dd0b5c14773ff635bf545e86c1d2cefd5a7ab"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 13.944888954748,
+      "peak": 16.9945094324,
+      "giveback": 3.0496204776520006,
+      "dd": 40.31047292417519,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.32641452925200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.13056651600000",
+        "gap": "0"
+      },
+      "run_hash": "a0fe6e4a17a622b8c5e96d325b690c29d29f4672f016ea2a43b56b69fb98eab1"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 16.552927096352,
+      "peak": 19.134416297552,
+      "giveback": 2.5814892012,
+      "dd": 49.89583587747316,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.30567984764800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.12227305600000",
+        "gap": "0"
+      },
+      "run_hash": "7c669db21a1d52a2825d43038cb46e3694fbc1cf495f3ba84d47e0673c26b7c0"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "protect",
+      "final": 16.760960990364,
+      "peak": 26.51452556918,
+      "giveback": 9.753564578816,
+      "dd": 40.66865155684465,
+      "trades": 14,
+      "rejects": 180,
+      "costs": {
+        "fees_quote": "0.47853415763600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.19141485200000",
+        "gap": "0"
+      },
+      "run_hash": "ea81693a800413116125e389149d69643aa5c38fa06805070fb9776acc6430c0"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 15.196346028132,
+      "peak": 17.786365156084,
+      "giveback": 2.590019127951999,
+      "dd": 24.478789597067895,
+      "trades": 14,
+      "rejects": 26,
+      "costs": {
+        "fees_quote": "0.36355932786800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.14542464400000",
+        "gap": "0"
+      },
+      "run_hash": "9fad63ca186da92fca10f2efb72eb64c93bca8779ee17264ef64b95bff00ad9a"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 18.281714561036,
+      "peak": 21.144519893136,
+      "giveback": 2.862805332099999,
+      "dd": 30.64286767008346,
+      "trades": 14,
+      "rejects": 70,
+      "costs": {
+        "fees_quote": "0.36133859496400000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.14453684400000",
+        "gap": "0"
+      },
+      "run_hash": "88782c888f0034df21d1eb2efece91a67f4626c8e407c0d0f5dcbdeb6c6d82bc"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "hold",
+      "final": 35.282981274976,
+      "peak": 127.331381274976,
+      "giveback": 92.04839999999999,
+      "dd": 76.2484621056101,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.01993221302400000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.00796651200000",
+        "gap": "0"
+      },
+      "run_hash": "816f3842a94021976c7488d61b8d58a664832637982953884ed08b206d9da266"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "sma",
+      "final": 11.795896858928,
+      "peak": 28.3962109296,
+      "giveback": 16.600314070672,
+      "dd": 59.5435557321597,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.75245094107200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.30098220000000",
+        "gap": "0"
+      },
+      "run_hash": "083ce8bf087e958d78b07afd58d2d1b28fd024dd89487c44765e35d01869cca5"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 13.412524417136,
+      "peak": 16.9806109296,
+      "giveback": 3.568086512464001,
+      "dd": 41.70816059451893,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.63977344686400000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.25591213600000",
+        "gap": "0"
+      },
+      "run_hash": "63e8dd6894007abaa4c315f55da7b6f9f08b178282a20436ffa4f0eaf6b6c5f6"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 15.89956324672,
+      "peak": 18.40395286672,
+      "giveback": 2.5043896200000013,
+      "dd": 51.10988588006262,
+      "trades": 14,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.59973745728000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.23989929600000",
+        "gap": "0"
+      },
+      "run_hash": "00ecc2aa2fd55bb99218af177dc0af92a2f75a7fd6e66cc05a91988d55fd407c"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "protect",
+      "final": 16.10101212352,
+      "peak": 26.35143833,
+      "giveback": 10.25042620648,
+      "dd": 41.4966377723337,
+      "trades": 14,
+      "rejects": 182,
+      "costs": {
+        "fees_quote": "0.93655938048000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.37462849600000",
+        "gap": "0"
+      },
+      "run_hash": "5497204b88e9950fdaf52e3e3469f1a8a0d39b210913246449f16ab618297f7d"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 14.621244303168,
+      "peak": 17.337739741296,
+      "giveback": 2.7164954381280015,
+      "dd": 25.23065015039274,
+      "trades": 14,
+      "rejects": 28,
+      "costs": {
+        "fees_quote": "0.71302292883200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.28521276800000",
+        "gap": "0"
+      },
+      "run_hash": "dd9d524df578474f9bc79fb8d584ec1bcfc95a942b28a70768d30a4120054daf"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 17.640718743504,
+      "peak": 20.428939187104,
+      "giveback": 2.7882204436,
+      "dd": 31.499973836114414,
+      "trades": 14,
+      "rejects": 71,
+      "costs": {
+        "fees_quote": "0.70818980849600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.28328144800000",
+        "gap": "0"
+      },
+      "run_hash": "19ede4beddf34cafa3064c9de6b17a483b2981d790b2958405a76f8a60b953fc"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 37.139720057152,
+      "peak": 50.387360057152,
+      "giveback": 13.247640000000004,
+      "dd": 38.19800796010661,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.01994509484800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.00797484800000",
+        "gap": "0"
+      },
+      "run_hash": "d83dfef804e8c453700a014d8e80533dfe289b68148d34ffea59b2664e2f9883"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 20.012132554644,
+      "peak": 39.715160057152,
+      "giveback": 19.703027502507997,
+      "dd": 58.64296216339648,
+      "trades": 9,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.38359324135600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.15343420400000",
+        "gap": "0"
+      },
+      "run_hash": "7166914c97459494d5d8f1ed00fda701c9182e14540d40a6dd75a8a279d56d2d"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 17.411454979736,
+      "peak": 25.803383616728,
+      "giveback": 8.391928636991999,
+      "dd": 36.40147631670585,
+      "trades": 10,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.38420382026400000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.15368120000000",
+        "gap": "0"
+      },
+      "run_hash": "2e3234a941efaf5c982295df6f94cba0d1332083b9f5d866f69b212d78d6974d"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 25.927890647224,
+      "peak": 39.715160057152,
+      "giveback": 13.787269409927998,
+      "dd": 50.79676491520273,
+      "trades": 10,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.47869164077600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.19147771200000",
+        "gap": "0"
+      },
+      "run_hash": "6f28aa7536908140c71c854ed26bb8c7593ed37ba235efab4138630c95c602e2"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 26.892738338084,
+      "peak": 40.389695914256,
+      "giveback": 13.496957576172,
+      "dd": 45.42769703218248,
+      "trades": 6,
+      "rejects": 112,
+      "costs": {
+        "fees_quote": "0.30678199391600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.12270966800000",
+        "gap": "0"
+      },
+      "run_hash": "9d3302234a694d3bc7bc86055f047613918a7cea858ec838fd85ea24dac98c09"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 23.826388660892,
+      "peak": 27.65417539444,
+      "giveback": 3.827786733547999,
+      "dd": 18.805216536818403,
+      "trades": 7,
+      "rejects": 29,
+      "costs": {
+        "fees_quote": "0.30060047110800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.12024086800000",
+        "gap": "0"
+      },
+      "run_hash": "583c132d41a6736332756e378b376fff55cffcb563b02b6df8911d7cbe42acd1"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 34.484765263892,
+      "peak": 43.0200234397,
+      "giveback": 8.535258175807996,
+      "dd": 35.55963759103871,
+      "trades": 7,
+      "rejects": 56,
+      "costs": {
+        "fees_quote": "0.39997309210800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.15999164400000",
+        "gap": "0"
+      },
+      "run_hash": "7a9650d0b9c81191f60d3c876b9eca3a13d22ac9c22146eaff5863bb7ea1418b"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 37.111784164608,
+      "peak": 50.359424164608,
+      "giveback": 13.247640000000004,
+      "dd": 38.22489559128339,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.03990613939200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01594969600000",
+        "gap": "0"
+      },
+      "run_hash": "c0c8bf321be2a90514ea932c8376bb347643096fe2f1d2d408ea1b30705bf9cd"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 19.531292125056,
+      "peak": 39.687224164608,
+      "giveback": 20.155932039551995,
+      "dd": 59.59692367747035,
+      "trades": 9,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.75772141094400000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.30307646400000",
+        "gap": "0"
+      },
+      "run_hash": "af1239a4d2fc651b73a28641d5c11335e826fda4f547a52f4f065d5cd4544dbd"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 16.938975560704,
+      "peak": 25.467290411168,
+      "giveback": 8.528314850464,
+      "dd": 37.16145096856401,
+      "trades": 10,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.75818979929600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.30327464000000",
+        "gap": "0"
+      },
+      "run_hash": "e972054645bf2cffe64ec5d6cda033381e20698af9e3a5e7926c27ad9c6ea293"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 25.238217854224,
+      "peak": 39.687224164608,
+      "giveback": 14.449006310383997,
+      "dd": 51.95813534647007,
+      "trades": 10,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.94511996177600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.37805218400000",
+        "gap": "0"
+      },
+      "run_hash": "3297db57ad02878f7e512b670b08e4419267f4fd9c2761d0459f5076b86f7c29"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 26.235670233472,
+      "peak": 40.256134790608,
+      "giveback": 14.020464557136002,
+      "dd": 46.46498103676856,
+      "trades": 6,
+      "rejects": 111,
+      "costs": {
+        "fees_quote": "0.60717282252800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.24285694400000",
+        "gap": "0"
+      },
+      "run_hash": "4a9fa33833c3d47144faca6103ba5ac5212d460e91fedae3663bc191c01e5557"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 23.382176820912,
+      "peak": 27.451076821264,
+      "giveback": 4.068900000351999,
+      "dd": 19.52161628740525,
+      "trades": 7,
+      "rejects": 29,
+      "costs": {
+        "fees_quote": "0.59527891508800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.23811426400000",
+        "gap": "0"
+      },
+      "run_hash": "4cd440a69ada40d7d80c1f3aa2d22e8a69dfe2359c98330dad8b32ce91eebb9f"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 33.776190914544,
+      "peak": 42.22201586112,
+      "giveback": 8.445824946575996,
+      "dd": 36.481431951291896,
+      "trades": 7,
+      "rejects": 57,
+      "costs": {
+        "fees_quote": "0.79134968545600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.31654940000000",
+        "gap": "0"
+      },
+      "run_hash": "c970ead3467a30529829b761993ad241ee055e98df0fac4498e0b85e8273cebd"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 13.18286347898,
+      "peak": 27.60146347898,
+      "giveback": 14.418600000000001,
+      "dd": 59.5615156874556,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.01988550102000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.00795102000000",
+        "gap": "0"
+      },
+      "run_hash": "ca8c0536a2223ac6fc11bac25a71233700158c3f80270c551eca0d2732ebfcb1"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 16.891531449232,
+      "peak": 27.60146347898,
+      "giveback": 10.709932029748,
+      "dd": 39.43786481779069,
+      "trades": 4,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.14396358276800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.05758496800000",
+        "gap": "0"
+      },
+      "run_hash": "3faa9e3843eef51be6476f4ce6d9dff797bd50d7cbdf3c4fdc779b85e63073a9"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 24.414554588388,
+      "peak": 26.91841828398,
+      "giveback": 2.503863695591999,
+      "dd": 14.159130899011618,
+      "trades": 4,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.17243904761200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.06897636400000",
+        "gap": "0"
+      },
+      "run_hash": "d0459873b000ac14392091d603ad2cdc64dc3369ed82e5dc012f5a364780e0de"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 24.565624964124,
+      "peak": 28.534104842784,
+      "giveback": 3.9684798786599984,
+      "dd": 31.37336773026793,
+      "trades": 4,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.16406019187600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.06562484400000",
+        "gap": "0"
+      },
+      "run_hash": "65ee4b7d8a9e606c4e23972100b6375366e5f98df8fb4d415b7447c41d965a8a"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 16.79862890624,
+      "peak": 27.60146347898,
+      "giveback": 10.80283457274,
+      "dd": 39.138629663484835,
+      "trades": 7,
+      "rejects": 20,
+      "costs": {
+        "fees_quote": "0.27640824576000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.11056284800000",
+        "gap": "0"
+      },
+      "run_hash": "611ae2fba10bee4dee732ab12082ac5b610d5316be57b483bb0c66f00117841d"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 20.305908456644,
+      "peak": 26.91841828398,
+      "giveback": 6.612509827335998,
+      "dd": 24.565001396353637,
+      "trades": 7,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.28621530735600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.11448623600000",
+        "gap": "0"
+      },
+      "run_hash": "9a0ccd72d21f5f4179425c6078d924c1fd08c2ea3110d74c78bdf56b7d48c1f2"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 21.954120051464,
+      "peak": 30.64729338602,
+      "giveback": 8.693173334556,
+      "dd": 28.365223724850885,
+      "trades": 7,
+      "rejects": 15,
+      "costs": {
+        "fees_quote": "0.31038540453600000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.12415454400000",
+        "gap": "0"
+      },
+      "run_hash": "e40b38a40f25fac3181e1bdbfb847a7ef40a67b3e5e62e02646e68dc75ad8d7c"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 13.15501105592,
+      "peak": 27.57361105592,
+      "giveback": 14.418600000000001,
+      "dd": 59.62167946251058,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.03978690408000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01590204000000",
+        "gap": "0"
+      },
+      "run_hash": "2afe3e072f6982597a3803dc7fa9f897a0e035d6f10a05c966d0e3dac1c8f404"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 16.700803211296,
+      "peak": 27.57361105592,
+      "giveback": 10.872807844623999,
+      "dd": 39.97785270804171,
+      "trades": 4,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.28661331670400000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.11464347200000",
+        "gap": "0"
+      },
+      "run_hash": "7ae8d03389dde0b714ecb34b6387352a5c7a9fec6ac0c7fc3f6df27c8c277621"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 24.142811029888,
+      "peak": 26.66162701696,
+      "giveback": 2.5188159870719993,
+      "dd": 14.39672679431576,
+      "trades": 4,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.34347572211200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.13739324800000",
+        "gap": "0"
+      },
+      "run_hash": "1db807802398f2f5df36905029d7139d980f277c898e6254432b4934842d010b"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 24.303589455936,
+      "peak": 28.27157271984,
+      "giveback": 3.967983263904003,
+      "dd": 31.953661485293004,
+      "trades": 4,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.32597678406400000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.13039376000000",
+        "gap": "0"
+      },
+      "run_hash": "b96b2c91703e091810cd815b7de4e16d45b3a0e1c030b92f7bd358f8dc8b609b"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 16.9195578928,
+      "peak": 27.57361105592,
+      "giveback": 10.65405316312,
+      "dd": 38.63858506422429,
+      "trades": 7,
+      "rejects": 21,
+      "costs": {
+        "fees_quote": "0.53460257120000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.21383953600000",
+        "gap": "0"
+      },
+      "run_hash": "eb8339ebf664c07dfdd6c28cc69dd443a53ac55e8789a7040c83bd7c9fb8780c"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 19.935637321632,
+      "peak": 26.66162701696,
+      "giveback": 6.725989695328,
+      "dd": 25.227228972370895,
+      "trades": 7,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.56813015036800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.22725252800000",
+        "gap": "0"
+      },
+      "run_hash": "ee293a3a091e9d2872f6196fd1790df4fdd9f6872da4e70d4b95fcff8a50dd78"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 21.555712370688,
+      "peak": 30.354859936784,
+      "giveback": 8.799147566096,
+      "dd": 28.987607204977405,
+      "trades": 7,
+      "rejects": 15,
+      "costs": {
+        "fees_quote": "0.61497577331200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.24599185600000",
+        "gap": "0"
+      },
+      "run_hash": "1dfed3e52f93d1546e511c4eebd0cdb3163a872cadbbe220e11a96d88370223e"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 11.64087266304,
+      "peak": 23.50007266304,
+      "giveback": 11.859200000000001,
+      "dd": 57.52492851335398,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.01995037696000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.00797696000000",
+        "gap": "0"
+      },
+      "run_hash": "b4769ee6b594d2719e401db547f7c799c44f5c09e37e35296a466eaab0ffbf7e"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 20.21186654118,
+      "peak": 28.537217823652,
+      "giveback": 8.325351282471999,
+      "dd": 29.173661335590484,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.04005958282000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01602387600000",
+        "gap": "0"
+      },
+      "run_hash": "d0669716041caed83b7dbd09c2b00ce82f844c5263d515a4e07b4587adba3636"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 22.617714596868,
+      "peak": 25.505887823652,
+      "giveback": 2.888173226783998,
+      "dd": 11.323554964065007,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.04246783913200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01698756400000",
+        "gap": "0"
+      },
+      "run_hash": "15b024a63feb7905953fa0aaf0d3c6a05c4e122e00ba4607ba1e75d40577103b"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 24.681532029552,
+      "peak": 28.537217823652,
+      "giveback": 3.855685794100001,
+      "dd": 13.51107812235417,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.04453372244800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01781424800000",
+        "gap": "0"
+      },
+      "run_hash": "d03e73f7be26fffea20f6191e24b7af19771f5e65e3453a2668a0314ccdbc97a"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 20.21186654118,
+      "peak": 28.537217823652,
+      "giveback": 8.325351282471999,
+      "dd": 29.173661335590484,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.04005958282000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01602387600000",
+        "gap": "0"
+      },
+      "run_hash": "d0669716041caed83b7dbd09c2b00ce82f844c5263d515a4e07b4587adba3636"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 22.617714596868,
+      "peak": 25.505887823652,
+      "giveback": 2.888173226783998,
+      "dd": 11.323554964065007,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.04246783913200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01698756400000",
+        "gap": "0"
+      },
+      "run_hash": "15b024a63feb7905953fa0aaf0d3c6a05c4e122e00ba4607ba1e75d40577103b"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 24.681532029552,
+      "peak": 28.537217823652,
+      "giveback": 3.855685794100001,
+      "dd": 13.51107812235417,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.04453372244800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01781424800000",
+        "gap": "0"
+      },
+      "run_hash": "d03e73f7be26fffea20f6191e24b7af19771f5e65e3453a2668a0314ccdbc97a"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 11.61292937216,
+      "peak": 23.47212937216,
+      "giveback": 11.859200000000001,
+      "dd": 57.593411256645545,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.03991670784000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01595392000000",
+        "gap": "0"
+      },
+      "run_hash": "ba48714f3712a2abf80c89ca9f8a8de876fb8e46060b3a488cfddae81d19f5dd"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 20.15578329672,
+      "peak": 28.509339730608,
+      "giveback": 8.353556433888002,
+      "dd": 29.301122063235695,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.08011895128000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.03204775200000",
+        "gap": "0"
+      },
+      "run_hash": "94410a49e1ec43499879a1087ffee4009b280b37a9d7ce299e06f6533f621504"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 22.558261335472,
+      "peak": 25.478009730608,
+      "giveback": 2.9197483951360006,
+      "dd": 11.459876285502634,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.08493353652800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.03397512800000",
+        "gap": "0"
+      },
+      "run_hash": "802a1a5727ba3baa20ee665e5622c5f0c86d3718816e6bbcb1430c07aa5707ee"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 24.619187854208,
+      "peak": 28.509339730608,
+      "giveback": 3.890151876400001,
+      "dd": 13.645184045505909,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.08906364979200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.03562849600000",
+        "gap": "0"
+      },
+      "run_hash": "82cb5b24d191398c19f936f893eeb2ce3849ab04eaf6114c2460b3408bb16957"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 20.15578329672,
+      "peak": 28.509339730608,
+      "giveback": 8.353556433888002,
+      "dd": 29.301122063235695,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.08011895128000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.03204775200000",
+        "gap": "0"
+      },
+      "run_hash": "94410a49e1ec43499879a1087ffee4009b280b37a9d7ce299e06f6533f621504"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 22.558261335472,
+      "peak": 25.478009730608,
+      "giveback": 2.9197483951360006,
+      "dd": 11.459876285502634,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.08493353652800000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.03397512800000",
+        "gap": "0"
+      },
+      "run_hash": "802a1a5727ba3baa20ee665e5622c5f0c86d3718816e6bbcb1430c07aa5707ee"
+    },
+    {
+      "asset": "SOLUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 24.619187854208,
+      "peak": 28.509339730608,
+      "giveback": 3.890151876400001,
+      "dd": 13.645184045505909,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.08906364979200000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.03562849600000",
+        "gap": "0"
+      },
+      "run_hash": "82cb5b24d191398c19f936f893eeb2ce3849ab04eaf6114c2460b3408bb16957"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 37.17015347756,
+      "peak": 139.90171347756,
+      "giveback": 102.73156,
+      "dd": 74.34089076877682,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0199640824400000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0079824400000000",
+        "gap": "0"
+      },
+      "run_hash": "58987a3bd7b7a8203789553f7ca8a33ef9318ef21bc7ae63e54c9a89b9099cfb"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 31.266205788236,
+      "peak": 70.155392767076,
+      "giveback": 38.889186978839994,
+      "dd": 55.43292603030046,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.7852730237640000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.3141111880000000",
+        "gap": "0"
+      },
+      "run_hash": "3d6ea502bbf053ad8e8467231e233e6805531e2edd528e6ac3f7a619dde48308"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 44.638052985392,
+      "peak": 80.048409151732,
+      "giveback": 35.41035616634,
+      "dd": 44.90343985157671,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.9681591826080000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.3872678320000000",
+        "gap": "0"
+      },
+      "run_hash": "ceb6130505fe09196926467310a91b6ab7bcaafb73d339c26d39f827470e7196"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 45.336743247536,
+      "peak": 77.245576809708,
+      "giveback": 31.908833562172,
+      "dd": 43.740993392964114,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.9872089124640000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.3948878400000000",
+        "gap": "0"
+      },
+      "run_hash": "3bdde7da0849ac6e3b84c79fb5ec9d6f07764bb9906625f382cdd2eec6920ca3"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 38.473421642508,
+      "peak": 74.572516381628,
+      "giveback": 36.099094739120005,
+      "dd": 48.40804158247975,
+      "trades": 20,
+      "rejects": 55,
+      "costs": {
+        "fees_quote": "1.2270322334920000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.4908161240000000",
+        "gap": "0"
+      },
+      "run_hash": "3a51ee7637716d1da6471793062ddabb132bd91fbe6292ef53322d7d47a7b994"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 50.431020328884,
+      "peak": 78.14910225726,
+      "giveback": 27.718081928375994,
+      "dd": 35.46820261239918,
+      "trades": 20,
+      "rejects": 40,
+      "costs": {
+        "fees_quote": "1.3258460751160000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.5303435960000000",
+        "gap": "0"
+      },
+      "run_hash": "b1def8e9d895655e7ad1e0a0ff7ed05165a8e958c683214325df76081bb25369"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 38.582290613348,
+      "peak": 63.387558448052,
+      "giveback": 24.805267834703997,
+      "dd": 39.13270749343132,
+      "trades": 20,
+      "rejects": 38,
+      "costs": {
+        "fees_quote": "1.1043401186520000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.4417392680000000",
+        "gap": "0"
+      },
+      "run_hash": "c95176f7db71f351ea5cb558689025f122a21ac2aaa72ca97a39b947e8ef16c4"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 37.09868289128,
+      "peak": 139.56950289128,
+      "giveback": 102.47082,
+      "dd": 74.32870924589463,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0398427487200000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0159243600000000",
+        "gap": "0"
+      },
+      "run_hash": "5f49c1d341328abe30061799cf564712e4cf2b3df8793cd521c8ed48bd130dd2"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 29.96345699752,
+      "peak": 68.48098055312,
+      "giveback": 38.51752355560001,
+      "dd": 56.245578326265864,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "1.5303466104800000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.6121463920000000",
+        "gap": "0"
+      },
+      "run_hash": "10d3cf975797fefad4bc9d6eac7022d6f1c103637e73f5e5a7e08d7a59643d3f"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 42.738012667888,
+      "peak": 78.05352361824,
+      "giveback": 35.31551095035201,
+      "dd": 45.24524878989482,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "1.8835007801120000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.7534165520000000",
+        "gap": "0"
+      },
+      "run_hash": "07d39cfca370ea8d7ad31e941fd1857adfee962081c4292148a27018556c8e3a"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 43.344957180704,
+      "peak": 74.796731183632,
+      "giveback": 31.451774002928005,
+      "dd": 44.74159958097941,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "1.9199758272960000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.7680069920000000",
+        "gap": "0"
+      },
+      "run_hash": "1627e6f3d941a3bd76b41a2cfdf46af0d5374c728386c2688d81f9e6ceb4df11"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 37.181694253904,
+      "peak": 72.9021606872,
+      "giveback": 35.720466433296,
+      "dd": 48.997815835063065,
+      "trades": 20,
+      "rejects": 56,
+      "costs": {
+        "fees_quote": "2.3960590020960000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.9584367440000000",
+        "gap": "0"
+      },
+      "run_hash": "e586e539a1d788a83d645ba5aa778b44d6dcb7014cf1d922c111bc9366cb33ef"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 48.04837499992,
+      "peak": 75.394032454272,
+      "giveback": 27.345657454351993,
+      "dd": 36.27032082537526,
+      "trades": 20,
+      "rejects": 40,
+      "costs": {
+        "fees_quote": "2.5743248160800000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "1.0297501840000000",
+        "gap": "0"
+      },
+      "run_hash": "2e328306b773553b13b843eba5a77750719bddbcc8b7d0950c5120fcb9052766"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 36.717358947856,
+      "peak": 61.07603601512,
+      "giveback": 24.358677067264004,
+      "dd": 39.882544212977024,
+      "trades": 20,
+      "rejects": 39,
+      "costs": {
+        "fees_quote": "2.1446703081440000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.8578807440000000",
+        "gap": "0"
+      },
+      "run_hash": "e8d93b9231f42f3f73df4abcb652066b21ffbe98b61db5e2565e4cb656b93715"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "hold",
+      "final": 18.58507673878,
+      "peak": 69.95085673878,
+      "giveback": 51.36578,
+      "dd": 74.34089076877682,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0099820412200000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0039912200000000",
+        "gap": "0"
+      },
+      "run_hash": "f326291b97e231e30053c5da427e201448c7e6ef3206b14c2cedeee99effb191"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "sma",
+      "final": 15.596082271052,
+      "peak": 34.949146790788,
+      "giveback": 19.353064519736,
+      "dd": 55.37492699202928,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.3903905329480000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1561571960000000",
+        "gap": "0"
+      },
+      "run_hash": "cb6c871386c16a7c5bf0889328c70716b41d28e0ed5296d9b44e66a6c0db4b67"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 22.399085704516,
+      "peak": 40.168624054676,
+      "giveback": 17.76953835016,
+      "dd": 44.91579663586644,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.4837158594840000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1934884360000000",
+        "gap": "0"
+      },
+      "run_hash": "9bb038b52398f20b111e1157e765dd133dced948f573ec000b922243d44236c2"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 22.60796599286,
+      "peak": 38.494955749428,
+      "giveback": 15.886989756568003,
+      "dd": 43.65366984243999,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.4922727711400000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1969112360000000",
+        "gap": "0"
+      },
+      "run_hash": "7caf3cacefadd2bb0612ed65da7a86dd1f84ff9484d2a90ab8f8255a3f0093c2"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "protect",
+      "final": 20.997998888016,
+      "peak": 39.914557308972,
+      "giveback": 18.916558420956,
+      "dd": 47.39262989822496,
+      "trades": 20,
+      "rejects": 167,
+      "costs": {
+        "fees_quote": "0.6228851519840000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2491559600000000",
+        "gap": "0"
+      },
+      "run_hash": "fb2f41da704883210247fc5d92261afafb68609cfab00acf130e2df14eec77d8"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 27.513863008684,
+      "peak": 42.67951996064,
+      "giveback": 15.165656951955999,
+      "dd": 35.53380395548522,
+      "trades": 20,
+      "rejects": 72,
+      "costs": {
+        "fees_quote": "0.7020314513160000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2808155400000000",
+        "gap": "0"
+      },
+      "run_hash": "6df0816e2767c726a8dbd0fcc2bd8dd004e8ec6da94139d939160930765cdef6"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 19.045614212936,
+      "peak": 31.128849083412,
+      "giveback": 12.083234870475998,
+      "dd": 38.81683784099469,
+      "trades": 20,
+      "rejects": 162,
+      "costs": {
+        "fees_quote": "0.5190887310640000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2076370560000000",
+        "gap": "0"
+      },
+      "run_hash": "9463e3d24000ac9570b0136e7e80c8e140d3e41d991f345a9627d290fe83844e"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "hold",
+      "final": 18.52758739616,
+      "peak": 69.63262739616,
+      "giveback": 51.10504,
+      "dd": 74.30154790174294,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0198706838400000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0079419200000000",
+        "gap": "0"
+      },
+      "run_hash": "b7a2d0d3a425af47520b9fa7a3fd294ff383a853ead0314d5a455f1ad57d21f6"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "sma",
+      "final": 14.97910429456,
+      "peak": 34.248325296064,
+      "giveback": 19.269221001504,
+      "dd": 56.2632503485317,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.7642798814400000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.3057158240000000",
+        "gap": "0"
+      },
+      "run_hash": "e3d8f385ce19f032326c9b8520d8b335839d54575ca191bb443eea1e142956a9"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 21.28132663648,
+      "peak": 38.890936454528,
+      "giveback": 17.609609818048003,
+      "dd": 45.27946977732841,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.9367609315200000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.3747124320000000",
+        "gap": "0"
+      },
+      "run_hash": "34c96f4f30167cd0d547842496a3cd1a15daf68c85f61cdf21008a2bd1838ddd"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 21.600114788368,
+      "peak": 37.304289455984,
+      "giveback": 15.704174667615998,
+      "dd": 44.67838553025749,
+      "trades": 16,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.9572192356320000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.3828959760000000",
+        "gap": "0"
+      },
+      "run_hash": "2693b8093306d7881f2dc584280a7c13684218c168087cbb20d2f92bd1f215bc"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "protect",
+      "final": 19.998578872768,
+      "peak": 38.48812064552,
+      "giveback": 18.489541772752,
+      "dd": 48.039606669919785,
+      "trades": 20,
+      "rejects": 168,
+      "costs": {
+        "fees_quote": "1.2120668872320000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.4848342400000000",
+        "gap": "0"
+      },
+      "run_hash": "2a102607b9f97d8b9a76a12146be91d9d5593ed7f3c5f10d9be5dfe8104fd2cc"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 26.149143163872,
+      "peak": 41.229419358368,
+      "giveback": 15.080276194495998,
+      "dd": 36.57649423441438,
+      "trades": 20,
+      "rejects": 77,
+      "costs": {
+        "fees_quote": "1.3630466281280000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.5452302080000000",
+        "gap": "0"
+      },
+      "run_hash": "726b84ca2b2d9bd0beb60d95eedff2977a243c3982737f839a5f60d73270acd2"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 18.99935472216,
+      "peak": 31.415004232944,
+      "giveback": 12.415649510784,
+      "dd": 39.52140008870051,
+      "trades": 20,
+      "rejects": 147,
+      "costs": {
+        "fees_quote": "1.0424918458400000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.4170034320000000",
+        "gap": "0"
+      },
+      "run_hash": "60284dc13c4c64da0e0c4d58bdb1f00bb99b055cefacc2a30bb9234880debd26"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 67.53851294312,
+      "peak": 88.30367294312,
+      "giveback": 20.76516000000001,
+      "dd": 41.92440596474205,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0199501768800000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0079768800000000",
+        "gap": "0"
+      },
+      "run_hash": "0c8270c77e841d500e5d16607c4ca43de1e28fdccea593986f6c7bbbf734c536"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 44.00225365654,
+      "peak": 57.52524365654,
+      "giveback": 13.52299,
+      "dd": 47.1417388215693,
+      "trades": 9,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.2843281954600000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1137281480000000",
+        "gap": "0"
+      },
+      "run_hash": "8397b193e4ef54aec3ac3649882c069995acf5161588c27b5945c013163be441"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 50.257453268316,
+      "peak": 65.703143268316,
+      "giveback": 15.445689999999999,
+      "dd": 37.43992249873376,
+      "trades": 9,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.2950713276840000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1180254040000000",
+        "gap": "0"
+      },
+      "run_hash": "338f7d3affea5b4254fee441085b30190f757b1c3abf37ad5f369d5c8361ec47"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 47.074912192356,
+      "peak": 61.324857495456,
+      "giveback": 14.249945303099999,
+      "dd": 43.713831723040855,
+      "trades": 10,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.3435524276440000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1374253800000000",
+        "gap": "0"
+      },
+      "run_hash": "c27b46d8deabf9af211b7fca7c2375e506a73eacfc00729daa9bd39f2b3f404c"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 42.522960272132,
+      "peak": 49.37800351692,
+      "giveback": 6.855043244788,
+      "dd": 33.652227262897746,
+      "trades": 9,
+      "rejects": 34,
+      "costs": {
+        "fees_quote": "0.3555806038680000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1422291240000000",
+        "gap": "0"
+      },
+      "run_hash": "0743b91bd9adfd7156620ac40d02b03f11a661454abe0273d7fa9875a10279ad"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 43.7973614424,
+      "peak": 50.813075641076,
+      "giveback": 7.015714198675994,
+      "dd": 27.36565583815398,
+      "trades": 9,
+      "rejects": 26,
+      "costs": {
+        "fees_quote": "0.3530297656000000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1412087920000000",
+        "gap": "0"
+      },
+      "run_hash": "79a42d319dab8d8b90aa4c453540a11faf04d2fa30b19a97399b121400e7fb5a"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 45.450378187612,
+      "peak": 52.55790320526,
+      "giveback": 7.107525017647994,
+      "dd": 29.395112222406638,
+      "trades": 10,
+      "rejects": 34,
+      "costs": {
+        "fees_quote": "0.4026054643880000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1610463480000000",
+        "gap": "0"
+      },
+      "run_hash": "db8e5da0f0be5ef0c44153a6e9533bff05ca626395aa25040c925c5cf29797ac"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 67.51056993248,
+      "peak": 88.27572993248,
+      "giveback": 20.76516000000001,
+      "dd": 41.974411839355156,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0399163075200000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0159537600000000",
+        "gap": "0"
+      },
+      "run_hash": "62936d1368e2f74b54cbb1138fdd4249830804d4bfbf8a64b4c4b90b85123bd9"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 42.938185199696,
+      "peak": 56.140725199696,
+      "giveback": 13.202539999999999,
+      "dd": 48.06287638046427,
+      "trades": 9,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.5616407763040000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2246440240000000",
+        "gap": "0"
+      },
+      "run_hash": "4f9f1903c7de3f3c70c0fe071b0b37832d38f728d717a47662b47a26e81cf6a7"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 48.996586129008,
+      "peak": 64.057736129008,
+      "giveback": 15.061150000000005,
+      "dd": 38.54378191125525,
+      "trades": 9,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.5829686629920000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2331752080000000",
+        "gap": "0"
+      },
+      "run_hash": "ab991b5589610429747771f6cb58a098dc2f0fc81593666ef4e74c24caa4f16d"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 45.757849890496,
+      "peak": 59.691946725232,
+      "giveback": 13.934096834736003,
+      "dd": 44.746551470814346,
+      "trades": 10,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.6776378695040000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2710722400000000",
+        "gap": "0"
+      },
+      "run_hash": "7c161ce2efe29214161749970894dfe8e2ebee06e1c626b2991e1e27cee926f1"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 41.599599348416,
+      "peak": 48.338569460528,
+      "giveback": 6.738970112112,
+      "dd": 34.563817545505046,
+      "trades": 9,
+      "rejects": 34,
+      "costs": {
+        "fees_quote": "0.7012948115840000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2805058400000000",
+        "gap": "0"
+      },
+      "run_hash": "dffeae941e9bc330bba98e5df73ea7da747a37e6e7507bf84a39b6701ca0c12b"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 42.793372450928,
+      "peak": 49.694225162592,
+      "giveback": 6.900852711664001,
+      "dd": 28.721483501635714,
+      "trades": 9,
+      "rejects": 26,
+      "costs": {
+        "fees_quote": "0.6962640530720000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2784934960000000",
+        "gap": "0"
+      },
+      "run_hash": "b819c24c91a60c1c1a3d20e98c837422a33814c651dc7e4e6242a5312a342fa8"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 44.1924862964,
+      "peak": 51.168961426288,
+      "giveback": 6.9764751298880014,
+      "dd": 30.361265874048648,
+      "trades": 10,
+      "rejects": 33,
+      "costs": {
+        "fees_quote": "0.7930339356000000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.3172297680000000",
+        "gap": "0"
+      },
+      "run_hash": "43896af563d820628d41fba46e1bfeedc166374013f3bde8139d58eb7dc9b8fd"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 17.67993020232,
+      "peak": 33.90688020232,
+      "giveback": 16.226950000000002,
+      "dd": 48.82961776845265,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0198021176800000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0079176800000000",
+        "gap": "0"
+      },
+      "run_hash": "4d6f98f05db4dc8b9939e32b60b948e3f9fc9f43f47bbe6e6804b2d92f8bc01b"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 17.585870777964,
+      "peak": 31.45398020232,
+      "giveback": 13.868109424356,
+      "dd": 47.624586906248226,
+      "trades": 5,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.1814568340360000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0725823880000000",
+        "gap": "0"
+      },
+      "run_hash": "3cd78e12f2f9d614bd9ef68701f10ee43db82f4aba2c6728cda31dd03541cd26"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 29.809685817008,
+      "peak": 38.045284015668,
+      "giveback": 8.235598198660004,
+      "dd": 25.020542903640298,
+      "trades": 5,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.2734518229920000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1093823600000000",
+        "gap": "0"
+      },
+      "run_hash": "2b08d29c7819f49b821321006249cfb2234d00c80c96a40b3a2d30fcf7e6fd21"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 29.404532495456,
+      "peak": 40.134647262912,
+      "giveback": 10.730114767455998,
+      "dd": 26.735291074481637,
+      "trades": 5,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.2743613845440000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1097461200000000",
+        "gap": "0"
+      },
+      "run_hash": "6a0af8dffaff2afcf73c1c9fc154e85727377a1bd41db24cc0a09c6b9e12754d"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 21.985199748756,
+      "peak": 34.829662057336,
+      "giveback": 12.844462308580002,
+      "dd": 36.877941242828214,
+      "trades": 9,
+      "rejects": 64,
+      "costs": {
+        "fees_quote": "0.3297784712440000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1319117800000000",
+        "gap": "0"
+      },
+      "run_hash": "ec14ced612d58f51d8025ba1559b8448ef078e4edf8dd71503ecb9c546a8161e"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 28.697778886496,
+      "peak": 36.383318267624,
+      "giveback": 7.685539381127999,
+      "dd": 27.638353332306554,
+      "trades": 9,
+      "rejects": 37,
+      "costs": {
+        "fees_quote": "0.3488997455040000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1395613680000000",
+        "gap": "0"
+      },
+      "run_hash": "d16667904182594a1f58c6e75cff980b972c3e785dcbc603eb3e56f4ea0dcdb2"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 25.79071379278,
+      "peak": 34.947076836104,
+      "giveback": 9.156363043324003,
+      "dd": 27.638353332306554,
+      "trades": 9,
+      "rejects": 51,
+      "costs": {
+        "fees_quote": "0.3330251472200000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1332110600000000",
+        "gap": "0"
+      },
+      "run_hash": "837025bea37efe3f12a9d7930093bc46dce2fccbb9d19b2d10db437b0f7868e9"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 17.65219456928,
+      "peak": 33.87914456928,
+      "giveback": 16.226950000000002,
+      "dd": 48.8695928143733,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0396200707200000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0158353600000000",
+        "gap": "0"
+      },
+      "run_hash": "aa1681f73e705c4b7a69e924861cec52d358e180222938e651454d0956cdabba"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 17.349180062976,
+      "peak": 31.42624456928,
+      "giveback": 14.077064506304001,
+      "dd": 47.818555661600946,
+      "trades": 5,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.3608437930240000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.1443361440000000",
+        "gap": "0"
+      },
+      "run_hash": "0af7b7d9c826b266ab1b89816d4c8c367e3aa38b4ac1b6dff5efd338598dddb3"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 29.389952189936,
+      "peak": 37.76311565928,
+      "giveback": 8.373163469343996,
+      "dd": 25.260648437313037,
+      "trades": 5,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.5437509380640000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2175068720000000",
+        "gap": "0"
+      },
+      "run_hash": "98fd1b360aefdde520ed2c61d8531e535f7ce5f476d08a041d7034d156022c5c"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 29.008391361248,
+      "peak": 39.848492124256,
+      "giveback": 10.840100763007996,
+      "dd": 27.2032897235014,
+      "trades": 5,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.5445588467520000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2178297920000000",
+        "gap": "0"
+      },
+      "run_hash": "378534517c4beda9e3c8c75f15c28dea2ff1599d22fd41012ea66b11662d8f60"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 21.550215252832,
+      "peak": 34.28407529456,
+      "giveback": 12.733860041727997,
+      "dd": 37.142200664074885,
+      "trades": 9,
+      "rejects": 63,
+      "costs": {
+        "fees_quote": "0.6555736911680000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2622310560000000",
+        "gap": "0"
+      },
+      "run_hash": "e69f439e509b4c8328171e35c8972fb3aaa72ddec7b6445498dc1e40ec9a6691"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 28.205131983568,
+      "peak": 35.99058842248,
+      "giveback": 7.785456438912004,
+      "dd": 28.158862773771297,
+      "trades": 9,
+      "rejects": 36,
+      "costs": {
+        "fees_quote": "0.6907801044320000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2763179120000000",
+        "gap": "0"
+      },
+      "run_hash": "1479d472af92465a10d198196c58da71316196aa6e291e4a61e06776bb05eaa8"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 25.338914180928,
+      "peak": 34.568174370224,
+      "giveback": 9.229260189296,
+      "dd": 28.158862773771297,
+      "trades": 9,
+      "rejects": 50,
+      "costs": {
+        "fees_quote": "0.6601155790720000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.2640502400000000",
+        "gap": "0"
+      },
+      "run_hash": "e8affe8932ffca0a97fd9ca799fad36035a6ad2824d76fec9fda3b4925c69d81"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 10.258614952832,
+      "peak": 25.430454952832,
+      "giveback": 15.171840000000001,
+      "dd": 61.03186132056035,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0199058791680000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0079591680000000",
+        "gap": "0"
+      },
+      "run_hash": "8290334fdd99c1b9df39430e7dfbef048638c020d50ef72991a4e3f86d6a83c8"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 16.017593484052,
+      "peak": 21.594178556436,
+      "giveback": 5.576585072383999,
+      "dd": 25.82448347275491,
+      "trades": 2,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0696693839480000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0278671320000000",
+        "gap": "0"
+      },
+      "run_hash": "fa47863720fe60505ab74b9d15a9b16fe2937949c59028f8f45badfc4e865417"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 16.017593484052,
+      "peak": 21.594178556436,
+      "giveback": 5.576585072383999,
+      "dd": 25.82448347275491,
+      "trades": 2,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0696693839480000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0278671320000000",
+        "gap": "0"
+      },
+      "run_hash": "fa47863720fe60505ab74b9d15a9b16fe2937949c59028f8f45badfc4e865417"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 16.017593484052,
+      "peak": 21.594178556436,
+      "giveback": 5.576585072383999,
+      "dd": 25.82448347275491,
+      "trades": 2,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0696693839480000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0278671320000000",
+        "gap": "0"
+      },
+      "run_hash": "fa47863720fe60505ab74b9d15a9b16fe2937949c59028f8f45badfc4e865417"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 16.576420286208,
+      "peak": 21.27999738108,
+      "giveback": 4.703577094872003,
+      "dd": 22.103278542007445,
+      "trades": 2,
+      "rejects": 54,
+      "costs": {
+        "fees_quote": "0.0636430337920000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0254566800000000",
+        "gap": "0"
+      },
+      "run_hash": "b448186108b2ef3b2cddf341e88d6fb1e7a88ede39284052772f47b394dea6ff"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 16.576420286208,
+      "peak": 21.27999738108,
+      "giveback": 4.703577094872003,
+      "dd": 22.103278542007445,
+      "trades": 2,
+      "rejects": 54,
+      "costs": {
+        "fees_quote": "0.0636430337920000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0254566800000000",
+        "gap": "0"
+      },
+      "run_hash": "b448186108b2ef3b2cddf341e88d6fb1e7a88ede39284052772f47b394dea6ff"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 16.576420286208,
+      "peak": 21.27999738108,
+      "giveback": 4.703577094872003,
+      "dd": 22.103278542007445,
+      "trades": 2,
+      "rejects": 54,
+      "costs": {
+        "fees_quote": "0.0636430337920000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0254566800000000",
+        "gap": "0"
+      },
+      "run_hash": "b448186108b2ef3b2cddf341e88d6fb1e7a88ede39284052772f47b394dea6ff"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 10.230733987328,
+      "peak": 25.402573987328,
+      "giveback": 15.171840000000001,
+      "dd": 61.09884772992865,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0398276766720000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0159183360000000",
+        "gap": "0"
+      },
+      "run_hash": "c11345251501a7f3240669028d67a2bfaa2babe9137e7e78660d5e0cf159985a"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 15.920053860208,
+      "peak": 21.566261173744,
+      "giveback": 5.646207313535999,
+      "dd": 26.180742540621804,
+      "trades": 2,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.1393418757920000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0557342640000000",
+        "gap": "0"
+      },
+      "run_hash": "70922a2e3075a69e02e5644dfc59006c56557fb6ef9f5647ed1a607176eb558d"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 15.920053860208,
+      "peak": 21.566261173744,
+      "giveback": 5.646207313535999,
+      "dd": 26.180742540621804,
+      "trades": 2,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.1393418757920000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0557342640000000",
+        "gap": "0"
+      },
+      "run_hash": "70922a2e3075a69e02e5644dfc59006c56557fb6ef9f5647ed1a607176eb558d"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 15.920053860208,
+      "peak": 21.566261173744,
+      "giveback": 5.646207313535999,
+      "dd": 26.180742540621804,
+      "trades": 2,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.1393418757920000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0557342640000000",
+        "gap": "0"
+      },
+      "run_hash": "70922a2e3075a69e02e5644dfc59006c56557fb6ef9f5647ed1a607176eb558d"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 16.494953435936,
+      "peak": 21.25758196432,
+      "giveback": 4.762628528383999,
+      "dd": 22.40437570170436,
+      "trades": 2,
+      "rejects": 55,
+      "costs": {
+        "fees_quote": "0.1267919240640000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0507146400000000",
+        "gap": "0"
+      },
+      "run_hash": "92d8ddf74ed2fbf6505688c1b3c2ca52452a9866fa5d0452f3e5fababd00ea2f"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 16.494953435936,
+      "peak": 21.25758196432,
+      "giveback": 4.762628528383999,
+      "dd": 22.40437570170436,
+      "trades": 2,
+      "rejects": 55,
+      "costs": {
+        "fees_quote": "0.1267919240640000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0507146400000000",
+        "gap": "0"
+      },
+      "run_hash": "92d8ddf74ed2fbf6505688c1b3c2ca52452a9866fa5d0452f3e5fababd00ea2f"
+    },
+    {
+      "asset": "XRPUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 16.494953435936,
+      "peak": 21.25758196432,
+      "giveback": 4.762628528383999,
+      "dd": 22.40437570170436,
+      "trades": 2,
+      "rejects": 55,
+      "costs": {
+        "fees_quote": "0.1267919240640000000",
+        "fees_base_value": "0E-8",
+        "spread_slippage": "0.0507146400000000",
+        "gap": "0"
+      },
+      "run_hash": "92d8ddf74ed2fbf6505688c1b3c2ca52452a9866fa5d0452f3e5fababd00ea2f"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 28.974483807936,
+      "peak": 91.928343807936,
+      "giveback": 62.953860000000006,
+      "dd": 75.3470117385281,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.019928128064000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.007968064000000",
+        "gap": "0"
+      },
+      "run_hash": "622fa411799f05a9f774ae26798e92ea92ce84b7babddbd5f1595fcd3e89b767"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 14.09506319314,
+      "peak": 39.575903767728,
+      "giveback": 25.480840574588,
+      "dd": 67.79843562758991,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.394848330860000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.157938476000000",
+        "gap": "0"
+      },
+      "run_hash": "b16ca453efe3da5cd9197f75a4ec2c49fb220e680b8e94bfdd4ec7c11b1f4e4c"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 24.875519331732,
+      "peak": 31.47430961878,
+      "giveback": 6.598790287048001,
+      "dd": 35.26034548931967,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.513435552268000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.205375116000000",
+        "gap": "0"
+      },
+      "run_hash": "17dad42d93cfb8468868986b64982a1c60c2be4c43c8103edd073e5c19e4479b"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 37.782365152524,
+      "peak": 54.727361973976,
+      "giveback": 16.944996821452,
+      "dd": 48.34104899625945,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.745672739476000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.298272108000000",
+        "gap": "0"
+      },
+      "run_hash": "d0a6723ddb2379411b05daa13fc231e559eb8847bd9e7544150b3716eefb014c"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 14.786249161312,
+      "peak": 34.524731725672,
+      "giveback": 19.738482564359998,
+      "dd": 57.17200852188752,
+      "trades": 12,
+      "rejects": 132,
+      "costs": {
+        "fees_quote": "0.397879702688000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.159151136000000",
+        "gap": "0"
+      },
+      "run_hash": "4af70ff63313639aef24e658ccec340e45b714aeb3ae8e4ffda4ac9fc1441234"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 25.528210824808,
+      "peak": 32.789704972996,
+      "giveback": 7.2614941481879995,
+      "dd": 26.033022520056083,
+      "trades": 12,
+      "rejects": 34,
+      "costs": {
+        "fees_quote": "0.459862991192000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.183946184000000",
+        "gap": "0"
+      },
+      "run_hash": "ec47c016d27dbf4e17af8ae99cb863898e725fbc624fe02425b3eea7f757224f"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 40.471070235028,
+      "peak": 50.264750745252,
+      "giveback": 9.793680510224,
+      "dd": 31.19992096461107,
+      "trades": 12,
+      "rejects": 81,
+      "costs": {
+        "fees_quote": "0.686783096972000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.274716668000000",
+        "gap": "0"
+      },
+      "run_hash": "41714d368340a5ae1150efb0e73aa12d4b537ef9fec1c8863acf13c146873d79"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 28.946571679744,
+      "peak": 91.900431679744,
+      "giveback": 62.953860000000006,
+      "dd": 75.36989623876481,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.039872192256000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.015936128000000",
+        "gap": "0"
+      },
+      "run_hash": "8a9e4cdd13c0818ba994a8728885038dad13a839c1f36ea854702307a3b90e7d"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 13.638134853904,
+      "peak": 39.239714128816,
+      "giveback": 25.601579274911998,
+      "dd": 68.47432845885194,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.777184658096000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.310870488000000",
+        "gap": "0"
+      },
+      "run_hash": "aa6ff3ede2efbe1c15f722606dddc40d9ccee4f4cce020cbdbc435b24294217c"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 24.074161966016,
+      "peak": 30.86847314792,
+      "giveback": 6.794311181904,
+      "dd": 35.94010142412098,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "1.010424657984000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.404173376000000",
+        "gap": "0"
+      },
+      "run_hash": "d5902f7be196ea7c435777343ccc6abe9f302da30a8142bcf0ffee0da398f85e"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 36.535473200032,
+      "peak": 54.172966628576,
+      "giveback": 17.637493428543998,
+      "dd": 48.80643715689197,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "1.463953503968000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.585593296000000",
+        "gap": "0"
+      },
+      "run_hash": "f4f86750f02a0afb9a2df37e383afe177ffe51005ca1b8d3c4fb70f696adfbec"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 14.36434594464,
+      "peak": 34.195656153728,
+      "giveback": 19.831310209088002,
+      "dd": 57.99365311177396,
+      "trades": 12,
+      "rejects": 134,
+      "costs": {
+        "fees_quote": "0.786469255360000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.314584800000000",
+        "gap": "0"
+      },
+      "run_hash": "2dd0393e43f2797381202711a40933c00b9adca5c4e2d4278cc0b128455ef30f"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 24.506429812624,
+      "peak": 31.684943455504,
+      "giveback": 7.178513642880002,
+      "dd": 26.309775685182444,
+      "trades": 12,
+      "rejects": 35,
+      "costs": {
+        "fees_quote": "0.902826067376000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.361134120000000",
+        "gap": "0"
+      },
+      "run_hash": "e14c4a9b990e8f060385cc53e268c5f9fcd8ce7fd6129b57d57045b0d1737d2a"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 38.368935384928,
+      "peak": 48.13746762856,
+      "giveback": 9.768532243632002,
+      "dd": 33.4385903715326,
+      "trades": 12,
+      "rejects": 92,
+      "costs": {
+        "fees_quote": "1.301165495072000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.520479120000000",
+        "gap": "0"
+      },
+      "run_hash": "e97f23549d197d99a669f7d6879b03c32323a7293a95ff60fb0ac3dcfc88f35a"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "hold",
+      "final": 14.487241903968,
+      "peak": 45.964171903968,
+      "giveback": 31.476930000000003,
+      "dd": 75.3470117385281,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.009964064032000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.003984032000000",
+        "gap": "0"
+      },
+      "run_hash": "4501d72a85308c91ecf344c8c05d6d3f735d20ede632c0873c8559b665e3357a"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "sma",
+      "final": 7.047018620848,
+      "peak": 19.710197741244,
+      "giveback": 12.663179120395998,
+      "dd": 67.65004106609452,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.196501291152000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.078600088000000",
+        "gap": "0"
+      },
+      "run_hash": "bb268d5acfaa134a2bf1c5a6a8cc65c5096c1555b424b36c8ae9e475914cd427"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 12.4312312836,
+      "peak": 15.692879175864,
+      "giveback": 3.2616478922639995,
+      "dd": 35.11929100426895,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.255548764400000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.102219952000000",
+        "gap": "0"
+      },
+      "run_hash": "16a34819ca0cc945174c9278b594f9d897ee01c48fc2138271a33e056c23ef93"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 18.852067614684,
+      "peak": 27.285714694192,
+      "giveback": 8.433647079507999,
+      "dd": 48.28547314366084,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.371172061316000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.148470324000000",
+        "gap": "0"
+      },
+      "run_hash": "d04f2ec572a1b2afcbdfd39ec5dcd9403ea4710201fde971c01848e38894c721"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "protect",
+      "final": 8.433053477964,
+      "peak": 17.69060695074,
+      "giveback": 9.257553472776001,
+      "dd": 52.3303326932418,
+      "trades": 12,
+      "rejects": 141,
+      "costs": {
+        "fees_quote": "0.204897662036000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.081958860000000",
+        "gap": "0"
+      },
+      "run_hash": "9fb442336fa63e92c05c68bc5199fbf667f1186910ed58c04ca49a134b65db6d"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 12.776913887776,
+      "peak": 16.788217989304,
+      "giveback": 4.011304101528001,
+      "dd": 27.673274055411568,
+      "trades": 12,
+      "rejects": 33,
+      "costs": {
+        "fees_quote": "0.230375440224000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.092150672000000",
+        "gap": "0"
+      },
+      "run_hash": "543c71c3c33c2eecf3ec4f60b7cfe65e751732f6efb8cbdf0d82c4314cc01549"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 19.296883835008,
+      "peak": 24.76158136406,
+      "giveback": 5.464697529052,
+      "dd": 33.12584675319582,
+      "trades": 12,
+      "rejects": 100,
+      "costs": {
+        "fees_quote": "0.321881860992000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.128754304000000",
+        "gap": "0"
+      },
+      "run_hash": "1f4ac9f2b74520fec6d55670669f9491685b2fc895c38faf25e1c10a36b35d88"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "hold",
+      "final": 14.473285839872,
+      "peak": 45.950215839872,
+      "giveback": 31.476930000000003,
+      "dd": 75.36989623876481,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.019936096128000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.007968064000000",
+        "gap": "0"
+      },
+      "run_hash": "cb1ed84243ebc217214308a3d8297f651bdad016783560760a7010467e8191f9"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "sma",
+      "final": 6.842073080464,
+      "peak": 19.62163648784,
+      "giveback": 12.779563407376,
+      "dd": 68.35994106644759,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.386227567536000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.154489352000000",
+        "gap": "0"
+      },
+      "run_hash": "d7658abf5ffdcd5278eaa62b29fa334a2babc09af738427a808dfe277bd9912c"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 12.030631081424,
+      "peak": 15.390582500464,
+      "giveback": 3.3599514190399997,
+      "dd": 35.73710053296671,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.501969406576000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.200789512000000",
+        "gap": "0"
+      },
+      "run_hash": "da877c03f1e28ea310c8c8eeae6073c4e1442a6a21109122db61469fb949c14e"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 18.20435309464,
+      "peak": 27.008825083808,
+      "giveback": 8.804471989168,
+      "dd": 48.71465275388034,
+      "trades": 12,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.730207857360000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.292089048000000",
+        "gap": "0"
+      },
+      "run_hash": "316f71cccab3d7bc9441cbbb4d84eae7089ffccf5b243d86c04be9dabb11c44d"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "protect",
+      "final": 8.037670974288,
+      "peak": 17.59085839896,
+      "giveback": 9.553187424671998,
+      "dd": 54.30768191071789,
+      "trades": 12,
+      "rejects": 140,
+      "costs": {
+        "fees_quote": "0.402685657712000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.161073368000000",
+        "gap": "0"
+      },
+      "run_hash": "29436332cf1925e5a07e16bd979fab805131b803636c5f6d78cc1e57d606c0e7"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 12.100726558064,
+      "peak": 16.129768121008,
+      "giveback": 4.029041562943998,
+      "dd": 28.502447888833604,
+      "trades": 12,
+      "rejects": 32,
+      "costs": {
+        "fees_quote": "0.450401209936000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.180162232000000",
+        "gap": "0"
+      },
+      "run_hash": "1cbcbcb885ec39d42db864e34cb3c022a1413653faab1e27aa1f146966782965"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 0,
+      "capital": 10,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 18.737203931504,
+      "peak": 24.295006512272,
+      "giveback": 5.557802580768001,
+      "dd": 33.452744798863364,
+      "trades": 12,
+      "rejects": 99,
+      "costs": {
+        "fees_quote": "0.633914220496000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.253571848000000",
+        "gap": "0"
+      },
+      "run_hash": "6de60675ea4a086609797009999cf4d18510f3fa2c9c73313e3d5cae115c422a"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 26.712610046856,
+      "peak": 39.015110046856,
+      "giveback": 12.302500000000002,
+      "dd": 56.07991499784575,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.019880809144000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.007949144000000",
+        "gap": "0"
+      },
+      "run_hash": "23e7b2a16a0b299fcd5fbb2aade5b68971e9277ad01054708450d9ca4afc9690"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 25.441812793464,
+      "peak": 37.189312793464,
+      "giveback": 11.747499999999999,
+      "dd": 42.83791201791912,
+      "trades": 3,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.124678838536000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.049868368000000",
+        "gap": "0"
+      },
+      "run_hash": "ea09d2c4ae8c4f08c7c227281c25d64be79d917739e24f378b71bdd1027bc71e"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 26.010333597156,
+      "peak": 28.933710046856,
+      "giveback": 2.923376449700001,
+      "dd": 18.179139216650697,
+      "trades": 4,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.191110998844000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.076445404000000",
+        "gap": "0"
+      },
+      "run_hash": "76507f1420cc62591da322c34e7359518273ef92aa5da3f5cae638147a7c5c93"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 36.691663713312,
+      "peak": 51.268001041312,
+      "giveback": 14.576337327999994,
+      "dd": 28.431647483689314,
+      "trades": 4,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.201152550688000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.080463736000000",
+        "gap": "0"
+      },
+      "run_hash": "bdc8b86c6f5cfd6950c70e465e05415dcc9a57c71f34a1bd014a31697bbeb5d0"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 26.52635027468,
+      "peak": 31.79885027468,
+      "giveback": 5.272500000000001,
+      "dd": 41.652053000449854,
+      "trades": 3,
+      "rejects": 63,
+      "costs": {
+        "fees_quote": "0.125750341320000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.050299384000000",
+        "gap": "0"
+      },
+      "run_hash": "1276f055da026145fa96eed100bc8cbfc943df3bcd9aea9478f6df699fe38fa2"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 25.86558184422,
+      "peak": 28.799368542392,
+      "giveback": 2.9337866981719998,
+      "dd": 17.680984776692842,
+      "trades": 4,
+      "rejects": 24,
+      "costs": {
+        "fees_quote": "0.171405127780000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.068563028000000",
+        "gap": "0"
+      },
+      "run_hash": "0e52a9878d2a65dfa63b4750dcc383b247e1b8dcd85b974a9b2a442d0d05e085"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 37.17415897778,
+      "peak": 43.67104075826,
+      "giveback": 6.496881780479995,
+      "dd": 22.174965366339848,
+      "trades": 4,
+      "rejects": 61,
+      "costs": {
+        "fees_quote": "0.182348738220000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.072942284000000",
+        "gap": "0"
+      },
+      "run_hash": "99181e4bfefd762b5b120fbe0e2fa55dbdf90991845ab4540cbc010ada0609ac"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 26.684764195424,
+      "peak": 38.987264195424,
+      "giveback": 12.302499999999998,
+      "dd": 56.13393839499422,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.039777516576000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.015898288000000",
+        "gap": "0"
+      },
+      "run_hash": "1e99f8ee4a48fad457c153c4c8b88e6712d96dba9aeb4997380d1f28b832105e"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 25.141648226528,
+      "peak": 36.704148226528,
+      "giveback": 11.562499999999996,
+      "dd": 43.336244452705444,
+      "trades": 3,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.248174477472000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.099257296000000",
+        "gap": "0"
+      },
+      "run_hash": "f494334c27fae65f37baa7e4e53df0ad41d491a9f895d54f1de3e607c6a96b1e"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 25.732359091824,
+      "peak": 28.905864195424,
+      "giveback": 3.1735051036,
+      "dd": 18.532407249100835,
+      "trades": 4,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.380376356176000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.152154552000000",
+        "gap": "0"
+      },
+      "run_hash": "c6f320168db63c56fe672ad277ac2298e6d492c1e1f9a96fe4c36de3373c833d"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 36.270160019472,
+      "peak": 50.730632242192,
+      "giveback": 14.46047222272,
+      "dd": 28.504419486996678,
+      "trades": 4,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.399642292528000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.159867688000000",
+        "gap": "0"
+      },
+      "run_hash": "023f97880d1507de329eae2ba95b48b2f83bfda4d529146ad4e18aca700e43a8"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 26.28748032576,
+      "peak": 31.46748032576,
+      "giveback": 5.18,
+      "dd": 42.12538308060568,
+      "trades": 3,
+      "rejects": 65,
+      "costs": {
+        "fees_quote": "0.251230426240000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.100489248000000",
+        "gap": "0"
+      },
+      "run_hash": "701e23b85457ac7980f21943ba631eeccd633c97df1c4ebeab8b1e2da745ecd9"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 25.611667999808,
+      "peak": 28.771941425568,
+      "giveback": 3.16027342576,
+      "dd": 17.99946393069568,
+      "trades": 4,
+      "rejects": 25,
+      "costs": {
+        "fees_quote": "0.341577216192000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.136634784000000",
+        "gap": "0"
+      },
+      "run_hash": "1e62350ba752132f06565e57878015de1ab3e5d190cd85e4c4d115c07f7cd350"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2024,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 36.850710829664,
+      "peak": 43.286874766944,
+      "giveback": 6.43616393728,
+      "dd": 22.196103855282068,
+      "trades": 4,
+      "rejects": 62,
+      "costs": {
+        "fees_quote": "0.362727186336000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.145101984000000",
+        "gap": "0"
+      },
+      "run_hash": "c5a99df712633aacd9ccb43063aeb961bc3a27a4a855c7cff9ac771b1d199580"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 12.24034435208,
+      "peak": 26.67454435208,
+      "giveback": 14.434200000000002,
+      "dd": 58.67882968522207,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.01982772792000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.00792792000000",
+        "gap": "0"
+      },
+      "run_hash": "86594ce6df8dd75b44a0218e343dee3fc3900e62408bd6695a718fbd8ad5e32a"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 9.40049682896,
+      "peak": 26.55574435208,
+      "giveback": 17.155247523120003,
+      "dd": 64.60089122591776,
+      "trades": 8,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.19421773104000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.07768544000000",
+        "gap": "0"
+      },
+      "run_hash": "8508c49fc74848b7eeda950d206050ad31a2f76b2a8416b87462b6a650b33e7a"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 18.64636129316,
+      "peak": 28.8099578304,
+      "giveback": 10.16359653724,
+      "dd": 35.27806808004234,
+      "trades": 8,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.31181346684000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.12472524000000",
+        "gap": "0"
+      },
+      "run_hash": "53df38aa0c5fde86eb2c2730bff83b0e847747ea16a90cd16739b6e9dc160199"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 14.65961438804,
+      "peak": 26.55574435208,
+      "giveback": 11.896129964040002,
+      "dd": 49.56126022176112,
+      "trades": 8,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.25749029196000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.10299532000000",
+        "gap": "0"
+      },
+      "run_hash": "765107c83f2f16a19eb7fe910e027c4e11db7a04c8c8d83ca6e62e26f6ef8f35"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 11.9907902152,
+      "peak": 26.14838543508,
+      "giveback": 14.157595219880001,
+      "dd": 54.14328641831375,
+      "trades": 8,
+      "rejects": 76,
+      "costs": {
+        "fees_quote": "0.17657930480000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.07063048000000",
+        "gap": "0"
+      },
+      "run_hash": "41be65fcadd2ff2e91e5c582884bc36b87726207cda787e315fdbeb66e3dbd64"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 22.14809678524,
+      "peak": 29.78640274608,
+      "giveback": 7.63830596084,
+      "dd": 25.643599953825337,
+      "trades": 8,
+      "rejects": 24,
+      "costs": {
+        "fees_quote": "0.26071629476000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.10428692000000",
+        "gap": "0"
+      },
+      "run_hash": "1714e100a20f27dfdeb56d752f3c5f0439b10cc364c608d543f7e7689eb6cf53"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 17.813714185,
+      "peak": 26.14838543508,
+      "giveback": 8.334671250080003,
+      "dd": 43.65697442276927,
+      "trades": 8,
+      "rejects": 53,
+      "costs": {
+        "fees_quote": "0.21341865500000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.08536716000000",
+        "gap": "0"
+      },
+      "run_hash": "36859344d86392675a8db812573e23d2cdd8bc3b5c49551b1b4ca8a6d3499f10"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 12.21257284832,
+      "peak": 26.64677284832,
+      "giveback": 14.4342,
+      "dd": 58.74025915623944,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.03967131168000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.01585584000000",
+        "gap": "0"
+      },
+      "run_hash": "a520e17203bb067796a347f9966a81810dedab811a82ee5312017e366a5156e2"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 9.2134018808,
+      "peak": 26.52797284832,
+      "giveback": 17.31457096752,
+      "dd": 65.26910694051212,
+      "trades": 8,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.38364619920000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.15345192000000",
+        "gap": "0"
+      },
+      "run_hash": "4b9645b145d4c0d55abcc3f2156eb6fdb75a3c13c249058f2ac8fa8670da6f1d"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 18.27037933376,
+      "peak": 28.50524238768,
+      "giveback": 10.234863053919998,
+      "dd": 35.905195664442125,
+      "trades": 8,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.61658658624000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.24663408000000",
+        "gap": "0"
+      },
+      "run_hash": "2bb60d7eb0d116b9622416cdfb9aa2c06fd0f5c86b200fedc96efb5ca649bcce"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 14.34679341584,
+      "peak": 26.52797284832,
+      "giveback": 12.18117943248,
+      "dd": 50.03101752450911,
+      "trades": 8,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.50936410416000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.20374248000000",
+        "gap": "0"
+      },
+      "run_hash": "d681a89eb333b5c3082a6e775a1ec1af28c61e178d9b1bbc76eca2b20d0a5b08"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 11.76906237328,
+      "peak": 26.12265618032,
+      "giveback": 14.35359380704,
+      "dd": 54.946915458978296,
+      "trades": 8,
+      "rejects": 81,
+      "costs": {
+        "fees_quote": "0.34945898672000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.13977864000000",
+        "gap": "0"
+      },
+      "run_hash": "712870fefb2c58a24293e2d7cca681d46148b92959edbbc4c84426c05b152750"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 21.59797387648,
+      "peak": 29.50787578288,
+      "giveback": 7.909901906399998,
+      "dd": 26.806070232236767,
+      "trades": 8,
+      "rejects": 25,
+      "costs": {
+        "fees_quote": "0.51773188352000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.20709424000000",
+        "gap": "0"
+      },
+      "run_hash": "f37665f632a960c6b73b912b5a68f6ceb61b4e65f99e8cc4491de62999d723c7"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2025,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 17.52048749936,
+      "peak": 26.12265618032,
+      "giveback": 8.602168680959998,
+      "dd": 44.138207957146406,
+      "trades": 8,
+      "rejects": 53,
+      "costs": {
+        "fees_quote": "0.42258122064000000",
+        "fees_base_value": "0.000000",
+        "spread_slippage": "0.16903128000000",
+        "gap": "0"
+      },
+      "run_hash": "d0c73fd17309d4bf4f3aae5fd0df00cc09b66a99fb97dc8f444b61ad2d0be1e5"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "hold",
+      "final": 15.1000816456,
+      "peak": 25.2729116456,
+      "giveback": 10.172830000000001,
+      "dd": 48.78254137231243,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0198939544000000",
+        "fees_base_value": "0.00000",
+        "spread_slippage": "0.0079544000000",
+        "gap": "0"
+      },
+      "run_hash": "e5ac8bd3d71466ada7bc7919761f20c842913a649b07d55ab5968dd40a096719"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma",
+      "final": 22.116256550016,
+      "peak": 34.677722405248,
+      "giveback": 12.561465855231997,
+      "dd": 36.22344543980487,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.041987929984000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.016795520000000",
+        "gap": "0"
+      },
+      "run_hash": "a978e2dee355a0c821c75014b082ac447880b0c03b538266134f2b2dd6636a7c"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_half",
+      "final": 24.420227392896,
+      "peak": 29.707162405248,
+      "giveback": 5.286935012352,
+      "dd": 17.796836130730618,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.044294207104000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.017718400000000",
+        "gap": "0"
+      },
+      "run_hash": "051a64883135f8fcee56388e6c88c204b11faaa99f92a331b9c1d4fc319ee6b6"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "sma_atr",
+      "final": 24.420227392896,
+      "peak": 29.707162405248,
+      "giveback": 5.286935012352,
+      "dd": 17.796836130730618,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.044294207104000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.017718400000000",
+        "gap": "0"
+      },
+      "run_hash": "051a64883135f8fcee56388e6c88c204b11faaa99f92a331b9c1d4fc319ee6b6"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect",
+      "final": 19.174091615552,
+      "peak": 29.223608196908,
+      "giveback": 10.049516581355999,
+      "dd": 34.388349698786634,
+      "trades": 1,
+      "rejects": 9,
+      "costs": {
+        "fees_quote": "0.039134648448000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.015653736000000",
+        "gap": "0"
+      },
+      "run_hash": "23e78afb4c45234d711e62b444f92d80ca2ef6ec0fb5e0c0ac302aaf9497e784"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_half",
+      "final": 21.052009597772,
+      "peak": 22.680428196908,
+      "giveback": 1.6284185991360012,
+      "dd": 7.179840631747869,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.041014446228000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.016405956000000",
+        "gap": "0"
+      },
+      "run_hash": "7d80fb77626cdc838c67eaa022c5165acfe944bb3e662db6e852370631bafc7a"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 1,
+      "rule": "protect_atr",
+      "final": 20.568846780236,
+      "peak": 25.029698196908,
+      "giveback": 4.460851416672,
+      "dd": 17.822234137937244,
+      "trades": 1,
+      "rejects": 3,
+      "costs": {
+        "fees_quote": "0.040530799764000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.016212420000000",
+        "gap": "0"
+      },
+      "run_hash": "f1583174eec07bacbe5a3076c45d21eea7360ad8608083993211cdbf94a5d231"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "hold",
+      "final": 15.0722173824,
+      "peak": 25.2450473824,
+      "giveback": 10.17283,
+      "dd": 48.84149331510764,
+      "trades": 0,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.0398038176000000",
+        "fees_base_value": "0.00000",
+        "spread_slippage": "0.0159088000000",
+        "gap": "0"
+      },
+      "run_hash": "c34cba8115d1cee29aa97f3da22f4dcb70125334149a1600f63c831e267346ff"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma",
+      "final": 22.057474840064,
+      "peak": 34.649828884992,
+      "giveback": 12.592354044927998,
+      "dd": 36.341749584749515,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.083974119936000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.033591040000000",
+        "gap": "0"
+      },
+      "run_hash": "10ab60839133f08632d6841fee4ed6f41539b347895d0e289bb3edbd7e43be0d"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_half",
+      "final": 24.358218371584,
+      "peak": 29.679268884992,
+      "giveback": 5.321050513407997,
+      "dd": 17.928509405090864,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.088584828416000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.035436800000000",
+        "gap": "0"
+      },
+      "run_hash": "99b61fb7dd61431106e55d7884ab5d52b6f92ee86941bbd80b8405873b908428"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "sma_atr",
+      "final": 24.358218371584,
+      "peak": 29.679268884992,
+      "giveback": 5.321050513407997,
+      "dd": 17.928509405090864,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.088584828416000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.035436800000000",
+        "gap": "0"
+      },
+      "run_hash": "99b61fb7dd61431106e55d7884ab5d52b6f92ee86941bbd80b8405873b908428"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect",
+      "final": 19.123962388736,
+      "peak": 29.146996196544,
+      "giveback": 10.023033807807998,
+      "dd": 34.387879080988945,
+      "trades": 1,
+      "rejects": 7,
+      "costs": {
+        "fees_quote": "0.077855787264000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.031141824000000",
+        "gap": "0"
+      },
+      "run_hash": "44b57b276a4bb3d04c9580c00725b22e138aacbb2fc2d1ad2eada3243e40e1dc"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_half",
+      "final": 20.989327701696,
+      "peak": 22.638436196544,
+      "giveback": 1.6491084948480008,
+      "dd": 7.284551284950302,
+      "trades": 1,
+      "rejects": 0,
+      "costs": {
+        "fees_quote": "0.081593994304000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.032638304000000",
+        "gap": "0"
+      },
+      "run_hash": "466ce6d9adad6009a9b4c49aa617b203ce78f3441dda4c3f6c6b41f8eb17c25e"
+    },
+    {
+      "asset": "LINKUSDT",
+      "year": 2026,
+      "capital": 20,
+      "mult": 2,
+      "rule": "protect_atr",
+      "final": 20.509394515648,
+      "peak": 24.975276196544,
+      "giveback": 4.4658816808960005,
+      "dd": 17.881210384828393,
+      "trades": 1,
+      "rejects": 3,
+      "costs": {
+        "fees_quote": "0.080632204352000000",
+        "fees_base_value": "0E-7",
+        "spread_slippage": "0.032253280000000",
+        "gap": "0"
+      },
+      "run_hash": "3580c85cb97aa4cf61f51f0e36f78f4eb4b411a0ee0db7c98a50ab12037ca076"
+    }
+  ],
+  "hashes": {
+    "BTCUSDT": "58a6667bb079529faf0cfa4d94a7b4da47b5f854c7f24def49ec053836370ab7",
+    "SOLUSDT": "5df83780f209a8a7238dc61b259d7b0f0d95f673175b54cb4071ba947b5555a6",
+    "XRPUSDT": "ffa0b355b6a8e0c8aa4eea9e2b75516cf27fd382d0c6427cdadeb0cc8cd8ad17",
+    "LINKUSDT": "2e2579ee76eecb79e00ecfe50b261f57ea3a5b9e0163c3d722eb6903292e10f1"
+  },
+  "filters": {
+    "SOLUSDT": {
+      "captured_at": "2026-12-14T13:56:14.394984+00:00",
+      "file_sha256": "ae863db5c5d1a79a8f1f5a1fd6d7ed4e2a9c13c7c18bb62c822d54f537546a42"
+    },
+    "XRPUSDT": {
+      "captured_at": "2026-12-14T19:59:09.067530+00:00",
+      "file_sha256": "ae863db5c5d1a79a8f1f5a1fd6d7ed4e2a9c13c7c18bb62c822d54f537546a42"
+    },
+    "LINKUSDT": {
+      "captured_at": "2026-12-14T21:00:06.741553+00:00",
+      "file_sha256": "ae863db5c5d1a79a8f1f5a1fd6d7ed4e2a9c13c7c18bb62c822d54f537546a42"
+    }
+  },
+  "code": {
+    "scripts/ct_exit_signals.py": "a4a1167676a2aa3de7b933ee39e8d8982611c7ca51c923e4d6a67150bc2fb313",
+    "scripts/ct_exit_batch.py": "73acbe4050291064a2a270589253fb859ea45d16e86acc1bd975399195e372f0",
+    "scripts/ct_protect_1412.py": "c22b15be2a2d2b90e36dcb7d2f9a93e0dd3f58595087b4e9cac561cec9d17e82"
+  },
+  "year_zero": "full period",
+  "independent_oos": false
+}
