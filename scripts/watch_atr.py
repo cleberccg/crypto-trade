@@ -128,17 +128,27 @@ def heartbeat(root, status, signal_date=None, signals=None, **details):
     atomic_write_text(root / 'status.json', json.dumps(payload, allow_nan=False, sort_keys=True) + '\n')
 
 
+def next_delay(now, failed=False):
+    """Wake just after the next daily close, even if the last check ran seconds before."""
+    start = closed_boundary(now)
+    until_close = (start + timedelta(days=1, seconds=5) - now).total_seconds()
+    retry = 60 if failed and (now-start).total_seconds() < 900 else POLL_SECONDS
+    return min(retry, max(1, until_close))
+
+
 def main():
     argparse.ArgumentParser(description=__doc__).parse_args()
     with httpx.Client(base_url=BASE_URL, timeout=15, trust_env=False, follow_redirects=False,
                       headers={'User-Agent': 'CryptoTrade-ATR-Public/1'}) as client:
         while True:
+            failed = False
             try:
                 result = observe(client)
                 heartbeat(ROOT, 'ok', result['signal_date'], result['signals'])
             except Exception as exc:
+                failed = True
                 heartbeat(ROOT, 'error', error_type=type(exc).__name__)
-            time.sleep(POLL_SECONDS)
+            time.sleep(next_delay(utc_now(), failed))
 
 
 if __name__ == '__main__':

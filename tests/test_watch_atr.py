@@ -155,3 +155,10 @@ def test_first_valid_sma_flat_allows_next_day_entry():
     for i in range(200):
         data[i][1:5] = ['100', '102', '98', '100']
     assert watch.signal(watch.validate_candles(data, BOUNDARY))['weight'] == 1.0
+
+
+def test_close_wakeup_and_retry():
+    assert watch.next_delay(BOUNDARY - timedelta(seconds=1)) == 6
+    assert watch.next_delay(BOUNDARY + timedelta(seconds=5), True) == 60
+    assert watch.next_delay(NOW) == 300
+    assert watch.next_delay(NOW, True) == 300
