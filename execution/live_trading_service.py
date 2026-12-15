@@ -743,8 +743,15 @@ class LiveTradingService:
         symbol: str,
         enable_real_orders: bool = False,
         state_dir: Path | None = None,
+        strategy_version: str | None = None,
     ) -> dict[str, Any]:
-        """Pré-visualiza ou fecha explicitamente somente a posição de BNB persistida e pertencente ao bot."""
+        """Pré-visualiza SOL autorizado ou mantém o fluxo existente de saída BNB."""
+        if symbol == "SOL/USDT":
+            if strategy_name != "Sma200Atr" or strategy_version != "v1":
+                raise ValueError("SOL preview requires Sma200Atr v1 on 1d.")
+            if enable_real_orders:
+                raise RuntimeError("SOL emergency exit real orders are disabled.")
+            return self._preview_sol_emergency_exit(state_dir=state_dir)
         if symbol != "BNB/USDT":
             raise ValueError("Emergency exit is restricted to BNB/USDT.")
 
@@ -832,6 +839,93 @@ class LiveTradingService:
             result["dry_run"] = False
             result["closed"] = bool(closed)
             return result
+        finally:
+            exchange.disconnect()
+
+    def _preview_sol_emergency_exit(self, *, state_dir: Path | None) -> dict[str, Any]:
+        """Prévia conservadora; não cria executor, altera estado ou envia ordens."""
+        exchange = self._exchange_factory()
+        try:
+            exchange.connect()
+            resolved = Path(state_dir or (self._base_dir / "optimization" / "results"))
+            store = self._position_store_factory(resolved / "live_positions.json")
+            positions = self._store_load_positions(store)
+            cfg = LiveTradingConfig(symbol="SOL/USDT", timeframe="1d", strategy_name="Sma200Atr",
+                                    strategy_version="v1", state_dir=resolved, poll_seconds=0)
+            db_states = self._db_load_all_open_trade_states_with_retry(cfg=cfg)
+            matching = [p for p in positions.values()
+                        if p.symbol == cfg.symbol and p.strategy == cfg.strategy_name]
+            if len(matching) > 1 or any(p.timeframe != "1d" for p in matching):
+                raise RuntimeError("SOL preview blocked: ambiguous or invalid timeframe.")
+            db_matching = [p for p in db_states.values()
+                           if p.symbol == cfg.symbol and p.strategy == cfg.strategy_name and p.timeframe == "1d"]
+            if not matching:
+                if db_matching:
+                    raise RuntimeError("SOL preview blocked: persisted state and database differ.")
+                return {"bot_position_quantity": 0.0, "would_sell": False,
+                        "real_order_sent": False, "dry_run": True}
+            position = matching[0]
+            db_position = db_states.get(position.trade_id)
+            quantity = Decimal(str(position.quantity))
+            if (not quantity.is_finite() or quantity <= 0 or position.status != "OPEN"
+                    or position.exit_pending or position.manual_close_pending
+                    or db_position is None or db_position.trade_id != position.trade_id
+                    or db_position.context_key != position.context_key or db_position.status != "OPEN"
+                    or Decimal(str(db_position.quantity)) != quantity or len(db_matching) != 1):
+                raise RuntimeError("SOL preview blocked: ownership, status or pending exit mismatch.")
+
+            # Inclui reservas de outros trades do mesmo ativo, sem contar duas vezes JSON e DB.
+            owned = dict(db_states)
+            for trade_id, saved in self._saved_positions.items():
+                existing = owned.get(trade_id)
+                if existing is not None and (existing.context_key != saved.context_key
+                        or Decimal(str(existing.quantity)) != Decimal(str(saved.quantity))
+                        or existing.status != saved.status):
+                    raise RuntimeError("SOL preview blocked: conflicting persisted ownership.")
+                owned[trade_id] = saved
+            total_owned = Decimal(0)
+            for p in owned.values():
+                if p.symbol.split("/")[0] != "SOL":
+                    continue
+                q = Decimal(str(p.quantity))
+                if not q.is_finite() or q <= 0 or p.status not in ("OPEN", "DUST"):
+                    raise RuntimeError("SOL preview blocked: invalid owned balance.")
+                total_owned += q
+            balance = exchange.fetch_balance()
+            if not isinstance(balance, dict):
+                raise RuntimeError("SOL preview blocked: balance unavailable.")
+            asset = balance.get("SOL")
+            if isinstance(asset, dict):
+                free_raw, used_raw = asset.get("free"), asset.get("used", 0)
+            else:
+                free_bucket, used_bucket = balance.get("free"), balance.get("used", {})
+                if not isinstance(free_bucket, dict) or not isinstance(used_bucket, dict):
+                    raise RuntimeError("SOL preview blocked: balance unavailable.")
+                free_raw, used_raw = free_bucket.get("SOL"), used_bucket.get("SOL", 0)
+            try:
+                free, used = Decimal(str(free_raw)), Decimal(str(used_raw))
+                if (not free.is_finite() or not used.is_finite() or free < 0 or used < 0
+                        or free < total_owned):
+                    raise ValueError("balance mismatch")
+            except (ValueError, ArithmeticError):
+                raise RuntimeError("SOL preview blocked: insufficient or invalid owned balance.") from None
+            if exchange.fetch_open_orders(cfg.symbol):
+                raise RuntimeError("SOL preview blocked: open orders require reconciliation.")
+            try:
+                filters = exchange.fetch_symbol_trading_filters(cfg.symbol)
+                step, minimum, notional = (Decimal(str(filters[k])) for k in
+                                           ("step_size", "min_qty", "min_notional"))
+                price = Decimal(str(exchange.fetch_ticker(cfg.symbol).get("last")))
+                if any(not v.is_finite() or v <= 0 for v in (step, minimum, notional, price)):
+                    raise ValueError("invalid filters or price")
+                rounded = (quantity / step).to_integral_value(rounding=ROUND_DOWN) * step
+            except (KeyError, TypeError, ValueError, ArithmeticError, AttributeError):
+                raise RuntimeError("SOL preview blocked: filters or price unavailable.") from None
+            estimated = rounded * price
+            would_sell = rounded > 0 and rounded >= minimum and estimated >= notional
+            return {"bot_position_quantity": float(quantity), "order_quantity": float(rounded),
+                    "current_price": float(price), "estimated_notional": float(estimated),
+                    "would_sell": would_sell, "real_order_sent": False, "dry_run": True}
         finally:
             exchange.disconnect()
 
