@@ -48,3 +48,7 @@ CT_EXIT_1412: protocol 2426f5f4. Reused offline simulation engine, public SMA200
 CT_ATRWATCH_1412: isolated public daily observer, no execution. 500 synchronized closed candles per asset, first valid SMA at index 199. First weights cross-checked against frozen signal. 44 focused tests passed, one runpy warning. CT_ATR_CHECK_1412: 54 offline scenarios. ATR above cash in 6/9 base windows, beats SMA in 4/9, including one large SOL gain. Current filters, correlated reused history. No independent validation. Pilot inactive: no fresh signal, unverified free quote, exit not assured near minimum.
 
 CT_SOLGUARD_1412: offline emergency preview only. SOL/USDT Sma200Atr v1 1d, ownership and exchange filter checks. 25 isolated mock tests passed. No authenticated calls or orders. Last-price estimate does not establish market order eligibility. No live signal adapter or validated stop execution.
+
+## 2026-12-15 CT_LOW_1512
+Discovery fixed intraday cohort retired at runtime, pending entries cancelled, exits and maker preserved. Six discovery tests passed. Only discovery recreated with read-only module mount, 11 healthy.
+Plan d53803b1. Reused Lake and simulate_rotation. Run python -B -m scripts.ct_low_1512 with local research lake and phase2 filter snapshot. Results docs/research/CT_LOW_1512.jsonl. Cash 20, breadth 36.53 (35.03 stressed), base 36.70, BTC 28.68. Exploratory only. DD 63.24%, 14 rejected adjustments (engine aggregates quantity and notional failures). Audit exit failures separately before considering prospective use. No LIVE.

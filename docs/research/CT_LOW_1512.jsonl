@@ -1,0 +1,6 @@
+{"rule": "breadth", "m": 1, "capital_final": 36.526502, "max_drawdown": 0.632372, "fees": 1.162598, "slippage_and_half_spread": 0.465036, "fills": 29.0, "rejected_orders": 14.0, "unrealized_pnl": -20.493468}
+{"rule": "breadth", "m": 2, "capital_final": 35.034532, "max_drawdown": 0.636215, "fees": 2.267383, "slippage_and_half_spread": 0.906942, "fills": 29.0, "rejected_orders": 14.0, "unrealized_pnl": -19.741942}
+{"rule": "base", "m": 1, "capital_final": 36.698158, "max_drawdown": 0.869825, "fees": 1.476186, "slippage_and_half_spread": 0.590472, "fills": 45.0, "rejected_orders": 23.0, "unrealized_pnl": -20.59697}
+{"rule": "base", "m": 2, "capital_final": 34.484388, "max_drawdown": 0.872863, "fees": 2.837959, "slippage_and_half_spread": 1.135173, "fills": 45.0, "rejected_orders": 23.0, "unrealized_pnl": -19.430227}
+{"rule": "btc", "m": 1, "capital_final": 28.684571, "max_drawdown": 0.764631, "fees": 0.01991, "slippage_and_half_spread": 0.007961, "fills": 1.0, "rejected_orders": 0.0, "unrealized_pnl": 8.684571}
+{"rule": "btc", "m": 2, "capital_final": 28.656685, "max_drawdown": 0.765288, "fees": 0.039835, "slippage_and_half_spread": 0.015921, "fills": 1.0, "rejected_orders": 0.0, "unrealized_pnl": 8.656685}
