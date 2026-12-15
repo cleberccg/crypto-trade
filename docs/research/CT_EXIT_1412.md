@@ -1,0 +1,7 @@
+# CT_EXIT_1412 | Exploratory exit screen, 2026-12-14
+
+Frozen before results. SOL, XRP, LINK vs USDT, daily June 1 2023 to November 30 2026. Compare daily SMA200 and CT_PROTECT_1412 separately to their own unchanged rules. No parameter search. Per positive signal episode, use next open as theoretical price reference, then high-water mark of closes. Arm at +10% on a close. Exit at next open after giving back at least half the peak gain (half) or closing at least 3 simple ATR14 below peak (atr). Stay flat until the underlying signal resets. No intraday execution. Reference is not a verified fill. Unchanged minimums and rounding.
+
+Each account separately starts at 20 USDT. Also check 10 USDT full period and 20 USDT annual restarts 2024, 2025, Jan-Nov 2026, prior Dec 31 close seeds entry. Indicators warmed on original data, no inherited trailing state. Base and double costs: 10 bps fee, 2 bps total spread and 3 bps slippage per side. Compare cash, passive holding, original rule, costs, rejections, drawdown and peak to final giveback. Use preserved public filters from original SMA200 jobs. No historical Earn series.
+
+Advance only to further research if at least two assets within one baseline show higher final equity than baseline and cash at both cost levels with lower base drawdown, and at least 5 of 9 annual asset windows beat baseline at base cost. Check minimum order sensitivity separately. No live approval. Overlapping, correlated, reused history with selection bias. Offline isolated batch only, not queue jobs.
