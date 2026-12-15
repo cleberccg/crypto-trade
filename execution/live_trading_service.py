@@ -234,6 +234,8 @@ class LiveTradingConfig:
     max_frame_bars: int = 3000
     hypothesis_config: dict[str, Any] | None = None
     startup_hold_file: Path | None = None
+    sol_signal_root: Path | None = None
+    sol_armed_at: datetime | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -286,6 +288,8 @@ class LiveTradingService:
     # ------------------------------------------------------------------
 
     def run(self, cfg: LiveTradingConfig) -> dict[str, Any]:
+        if cfg.strategy_name == "Sma200Atr" or cfg.sol_signal_root is not None or cfg.sol_armed_at is not None:
+            raise RuntimeError("SOL pilot order submission is disabled pending execution validation.")
         exchange = self._exchange_factory()
         try:
             startup = self._initialize_runtime_with_retry(cfg=cfg, exchange=exchange)
@@ -559,7 +563,7 @@ class LiveTradingService:
                     if not self._is_current_closed_candle(frame_for_signal, timeframe):
                         last_signals[context_key] = "HOLD"
                         continue
-                    signal = self._entry_signal(strategy=strategy_obj, frame=frame_for_signal)
+                    signal = self._runtime_entry_signal(cfg, symbol, timeframe, strategy_obj, frame_for_signal)
                     record_evaluation(self._base_dir, strategy_obj, frame_for_signal,
                                       symbol=symbol, timeframe=timeframe, version=cfg.strategy_version,
                                       signal=signal.signal.value if signal is not None else "NO_SIGNAL")
@@ -2702,6 +2706,30 @@ class LiveTradingService:
             return None, 0
         after_cols = set(str(col) for col in enriched.columns)
         return enriched, len(after_cols - before_cols)
+
+    def _runtime_entry_signal(
+        self, cfg: LiveTradingConfig, symbol: str, timeframe: str, strategy: Any,
+        frame: pd.DataFrame, *, now: datetime | None = None,
+    ) -> StrategySignal | None:
+        if cfg.strategy_name != "Sma200Atr":
+            return self._entry_signal(strategy, frame)
+        if ((symbol, timeframe, cfg.strategy_version) != ("SOL/USDT", "1d", "v1")
+                or cfg.sol_signal_root is None or cfg.sol_armed_at is None or frame.empty):
+            return None
+
+        from execution.sol_pilot_signal import sol_entry_signal
+
+        day = sol_entry_signal(cfg.sol_signal_root, now or datetime.now(timezone.utc), cfg.sol_armed_at)
+        candle = pd.Timestamp(frame.index[-1])
+        if day is None or candle.tzinfo is None or candle.tz_convert("UTC").date().isoformat() != day:
+            return None
+        price = float(frame["close"].iloc[-1])
+        if not 0 < price < float("inf"):
+            return None
+        return StrategySignal(
+            signal=SignalType.BUY, price=price, timestamp=candle.to_pydatetime(),
+            score=1.0, metadata={"sol_signal_date": day},
+        )
 
     def _entry_signal(self, strategy: Any, frame: pd.DataFrame) -> StrategySignal | None:
         entry_signal_fn = getattr(strategy, "entry_signal", None)
