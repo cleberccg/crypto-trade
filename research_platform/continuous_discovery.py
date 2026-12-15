@@ -47,6 +47,9 @@ def step(state, row):
     mid = (bid + ask) / 2
     for family in ('reversal', 'momentum'):
         key = family + ':' + symbol; w = state['wallets'][key]
+        if state.get('intraday_retired') and not w['position']:
+            w['pending'] = None
+            continue
         history = w['recent']; history.append([now, mid]); w['recent'] = [v for v in history if now-v[0] <= 12][-20:]
         pos = w['position']; pending = w['pending']
         if pos and now >= pos['entered'] + HORIZON:
@@ -118,6 +121,10 @@ def save(state):
 def run():
     DEST.mkdir(parents=True,exist_ok=True); path = DEST/'state.json'; files = sorted(SOURCE.glob('*.jsonl.gz'))
     state = json.loads(path.read_text(encoding='utf-8')) if path.exists() else initial(files)
+    # Retire the fixed 10s/30s cohort only. Keep exits and independent observers.
+    state['intraday_retired'] = True
+    for wallet in state['wallets'].values():
+        wallet['pending'] = None
     save(state)
     while True:
         try:

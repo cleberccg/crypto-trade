@@ -6,6 +6,22 @@ def book(seconds, bid='100', ask='100.01', bid_qty='10', ask_qty='10'):
     return {'symbol':'ETHUSDT','received_at':datetime.fromtimestamp(seconds,timezone.utc).isoformat(),'depth_age_ms':0,'bid':bid,'ask':ask,'bid_qty':bid_qty,'ask_qty':ask_qty}
 
 class DiscoveryTests(unittest.TestCase):
+    def test_retired_cohort_allows_exit_only(self):
+        s = initial([])
+        w = s['wallets']['momentum:ETHUSDT']
+        w['pending'] = {'at':1000}
+        step(s, book(1001))
+        self.assertTrue(w['position'])
+        s['intraday_retired'] = True
+        step(s, book(1032))
+        self.assertIsNone(w['position'])
+        w['pending'] = {'at':1032}
+        step(s, book(1033))
+        step(s, book(1043, '102', '102.01'))
+        self.assertIsNone(w['pending'])
+        self.assertIsNone(w['position'])
+        self.assertEqual(w['trades'], 1)
+
     def test_wallet_conservation_and_taker_costs(self):
         state=initial([]); key='momentum:ETHUSDT'; wallet=state['wallets'][key]
         wallet['pending']={'at':1000}; step(state,book(1001))
